@@ -44,7 +44,8 @@ describe('App shell', () => {
     window.localStorage.setItem(SEASON_STORAGE_KEY, SEASONS[1].id);
     render(<App />);
     await user.click(screen.getByRole('link', { name: 'Batting' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Batting' })).toBeInTheDocument();
+    // The statistics pages load on demand, so wait for the page heading.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Batting' })).toBeInTheDocument();
     expect(window.location.pathname).toBe('/batting');
     expect(screen.getByLabelText('Season')).toHaveValue(SEASONS[1].id);
     expect(screen.getByRole('link', { name: 'Batting' })).toHaveAttribute('aria-current', 'page');

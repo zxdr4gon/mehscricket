@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) **complete**: merged to `main` (PR #1 and PR #2, merge commit `61110a9`) and deployed to production. Real-data parsing is verified against the six published CSVs (copied as fixtures). Refresh behaviour (5-minute timer, manual refresh, last-good data) is verified in Chromium with the real fixtures. The temporary diagnostics page has been removed. Phase 3 (Statistics pages) is in progress on branch `phase-3-statistics`.
+**Stage:** Phase 1 and Phase 2 complete and deployed. Phase 3 (Statistics pages) is implemented on branch `phase-3-statistics` and awaiting review. Not merged to `main`. Phase 4 has not started.
 
 ## Project summary
 
@@ -96,8 +96,25 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
   - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
 - Live-sheet fetch was confirmed by the owner's browser diagnostics before the diagnostics page was removed. The sandbox cannot reach Google Sheets, so it has not been re-checked from the sandbox.
 
+### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`)
+- Batting page: season overview (total runs, calculated batting average and strike rate, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
+- Bowling page: season overview (total wickets, calculated bowling average, economy and strike rate); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
+- Spreadsheet averages, strike rates and economy are shown as supplied; team-level figures are calculated from table rows and labelled as such.
+- Sorting: first click sorts best first, a second click reverses; missing values stay at the bottom in both directions; the table scrolls sideways inside its own box on phones.
+- Leaderboards: no qualification thresholds; players with no valid value are left out; ties ordered by name.
+- Most boundaries = fours plus sixes only. The 10s column is shown separately and excluded until its meaning is confirmed. A player needs both 4s and 6s recorded; a blank cell counts as unavailable, not zero (see open decisions).
+- Charts use Recharts 3.11.3 (pinned). Charts with fewer than 2 valid points show an explanation instead.
+- The statistics pages load on demand, keeping the first-visit bundle at about 60 KB gzipped (Recharts is about 134 KB gzipped and loads only on those two pages).
+- Tests: 170 unit/component tests across 15 files; 40 Playwright tests (20 tests on desktop Chromium and the Pixel 7 viewport), including the new statistics browser tests.
+- Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually at desktop-dark and phone-dark only, not on real devices.
+
+### Open decisions for the owner (Phase 3)
+- Blank fours or sixes: spec §8 says blank "may mean none" for these columns, but the global rule says blank means unavailable. The site treats blank as unavailable, so only 3 of 13 players in 2025-26 are ranked on Most boundaries. Please confirm which rule applies.
+- The 10s column meaning (still open from Phase 2).
+- Whether team-level averages and strike rates should appear at all, or only per-player values.
+
 ### Not yet done (intentionally)
-- No statistics, match, or player content (Phases 3–5). Pages are placeholders.
+- No match, homepage, or player content (Phases 4–5). Home, Matches and Players remain placeholders.
 - No PWA manifest or icons (Phase 6).
 
 ### Tests and checks run (local)
@@ -137,3 +154,11 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Tests/checks (final Phase 2 run):** typecheck, lint, 112 unit/component/real-data tests (11 files), production build, 22 Playwright tests (desktop and mobile profiles).
 - **Known issues carried forward:** Data anomalies listed above await owner review. The live-sheet fetch could not be re-checked from the sandbox.
 - **Next:** Phase 3 — see the Phase 3 handoff below.
+
+### Phase 3 handoff
+
+- **Date:** 2026-12-28
+- **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`.
+- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`.
+- **Tests/checks:** typecheck, lint, 170 unit/component tests (15 files), 40 Playwright tests, production build.
+- **Next step:** Owner reviews PR and answers the open decisions above before merge. Phase 4 does not start until Phase 3 is approved.

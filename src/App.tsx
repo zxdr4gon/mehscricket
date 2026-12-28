@@ -1,16 +1,19 @@
+import { lazy, Suspense } from 'react';
 import { PreferencesProvider } from './app/PreferencesProvider';
 import { useRoute } from './app/useRoute';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { SeasonDataProvider } from './data/refresh/SeasonDataProvider';
 import {
-  BattingPage,
-  BowlingPage,
   HomePage,
   MatchesPage,
   NotFoundPage,
   PlayersPage,
 } from './pages/pages';
+
+// The statistics pages use Recharts. Loading them on demand keeps the first visit light.
+const BattingPage = lazy(() => import('./pages/BattingPage').then((m) => ({ default: m.BattingPage })));
+const BowlingPage = lazy(() => import('./pages/BowlingPage').then((m) => ({ default: m.BowlingPage })));
 
 export default function App() {
   return (
@@ -31,7 +34,7 @@ function AppShell() {
         </a>
         <Header currentPath={path} onNavigate={navigate} />
         <main id="main" className="container main">
-          {renderPage(path)}
+          <Suspense fallback={<p className="page-meta">Loading…</p>}>{renderPage(path)}</Suspense>
         </main>
         <Footer />
       </div>
