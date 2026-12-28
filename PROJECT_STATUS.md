@@ -4,9 +4,7 @@
 
 ## Current stage
 
-**Stage:** Planning complete; implementation setup has not yet begun.
-
-The product specification package has been prepared. The next step is to set up the project workspace and provide Claude with the specification and the team's source assets/data.
+**Stage:** Phase 1 (Foundation) implemented and verified locally. Phase 2 (Data pipeline) has not started.
 
 ## Project summary
 
@@ -22,102 +20,83 @@ Build a polished, public, read-only cricket statistics website and installable P
 
 ## Approved technical direction
 
-- React
-- TypeScript
-- Vite
-- Custom CSS
-- Recharts
-- Papa Parse
-- Lucide icons
-- Vitest, React Testing Library, Playwright, TypeScript checks, and ESLint
+- React 18, TypeScript, Vite 5, custom CSS
+- Lucide icons (in use)
+- Recharts and Papa Parse (approved; added when the phase that needs them starts)
+- Vitest, React Testing Library, Playwright, TypeScript checks, ESLint (in use)
 
-Hosting/deployment direction: GitHub + Vercel. Start with the Vercel-provided domain; a custom domain can be considered later.
+Hosting/deployment: GitHub + Vercel. Vercel-provided domain (`mehscricket.vercel.app`); a custom domain can be considered later.
 
 ## Planning and specifications
 
-The specification package contains:
-
 - `README.md`
-- `docs/00-master-specification.md`
-- `docs/01-product-vision-and-scope.md`
-- `docs/02-information-architecture.md`
-- `docs/03-visual-design-system.md`
-- `docs/04-pages-and-user-experience.md`
-- `docs/05-player-profiles.md`
-- `docs/06-statistics-and-cricket-logic.md`
-- `docs/07-data-architecture-and-google-sheets.md`
-- `docs/08-features-and-interactions.md`
-- `docs/09-technical-architecture.md`
-- `docs/10-responsive-design-and-accessibility.md`
-- `docs/11-quality-assurance-and-testing.md`
-- `docs/12-development-roadmap.md`
-- `docs/13-claude-implementation-guide.md`
-
-Read `docs/00-master-specification.md` first. Read the relevant supporting documents before implementing each area.
+- `docs/00-master-specification.md` (authoritative)
+- `docs/01` through `docs/13` (topic documents; see `docs/12-development-roadmap.md` for phases)
 
 ## Decisions that must not be silently changed
 
-- One team only; no generic multi-team product.
-- Public read-only access; no accounts.
-- No offline statistics mode.
-- No Records page, career aggregates, or cross-season aggregate statistics.
-- No global/player/table/opponent search.
-- Player details open in an overlay/modal from the Players directory.
-- Missing player photos use initials avatars.
-- Match Notes (column J) are not mapped, interpreted, displayed, searched, or used by the website.
-- The spreadsheet's precomputed statistics are authoritative. Do not silently recalculate or replace them.
-- Match result values are authoritative; do not infer a different result from scores.
-- Overs use cricket notation: for example, `9.2` means 9 overs and 2 balls, not 9.2 decimal overs.
-- Do not invent missing statistics.
-- Follow the approved stack and visual direction unless the user explicitly approves a change.
+See `DECISIONS.md`. Key points: one team; public read-only; no offline statistics; no Records page or cross-season aggregates; no search; player profiles in an overlay; initials avatars; MatchHistory Notes excluded; spreadsheet statistics authoritative; cricket overs notation.
 
-See `DECISIONS.md` for the durable decision log.
+## Configuration
 
-## Inputs still required from the user
+- **Season sources:** `src/config/seasons.ts`. Holds the six published CSV URLs (2026-27 and 2025-26). Default season is 2026-27.
+- **Team identity:** `src/config/team.ts`. The team name is a **placeholder** ("Team name (to be confirmed)").
+- **Logo:** original file `imgs/logo.png` (160×160 px, unchanged). A copy is served from `public/brand/logo.png`.
 
-Do not invent these. Ask for them when they are needed, one clear request at a time.
+## Inputs still required from the owner
 
-- [ ] GitHub repository created and available to Claude
-- [ ] Vercel account and GitHub connection completed
-- [ ] Team's official name confirmed
-- [ ] Original team logo and any approved brand assets supplied
-- [ ] Published CSV URLs for all six season tabs supplied
-- [ ] Any player photos or photo URLs verified as needed
-
-The user expects clear, numbered, beginner-friendly instructions for every manual action. State the exact file, folder, page, button, or command; explain the expected success result. Prefer complete replacement files over asking the user to edit code snippets.
+- [x] GitHub repository available (`zxdr4gon/mehscricket`)
+- [x] Vercel project connected to the repository
+- [x] Published CSV URLs for all six season tabs supplied
+- [ ] Official team name confirmed
+- [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined "Most boundaries" metric; see spec §6)
+- [ ] Team palette approved (accent colour in `src/styles/global.css` is a placeholder)
+- [ ] Larger logo (PNG or SVG, at least 512×512 px) for PWA icons in Phase 6; current logo is 160×160 px
+- [ ] Optional: official colour codes, player photos
 
 ## Current progress
 
-### Completed
-- Product scope and core user experience planned.
-- Visual direction and page structure approved.
-- Spreadsheet structure and CSV data rules documented.
-- PWA direction approved; offline mode rejected.
-- Hosting and technical stack selected.
-- Testing, performance, browser support, accessibility, privacy, and deployment expectations documented.
-- Specification package prepared.
+### Completed (Phase 1 — Foundation)
+- React + TypeScript + Vite project scaffolded.
+- Global header (logo, team name placeholder, season selector, theme toggle, primary navigation), footer.
+- Five primary routes: Home, Batting, Bowling, Matches, Players. Unknown addresses show a not-found message.
+- Dark default theme and a separately defined light theme, both via CSS variables. Theme choice saved in browser storage.
+- Season selector showing only configured seasons; defaults to the latest; selection persists and survives navigation.
+- Central season configuration containing the six CSV URLs. No URLs are hardcoded in components.
+- Storage access wrapped so blocked storage does not break the site.
+- Responsive layout foundation; reduced-motion respected; visible focus styles; skip link.
+- Vercel SPA rewrite (`vercel.json`) so direct links to pages work.
 
-### In progress
-- No implementation tasks have started yet.
-- User setup of GitHub/Vercel and transfer of project materials is pending.
+### Not yet done (intentionally)
+- No CSV fetching, parsing, or data validation (Phase 2).
+- No statistics, match, or player content (Phases 3–5). Pages are placeholders.
+- No PWA manifest or icons (Phase 6).
 
-### Next actions
-1. User creates the GitHub repository and connects it to Vercel.
-2. User provides the specification package to Claude and adds these project-tracking files to the repository root.
-3. User supplies the team's official logo/branding assets and published CSV URLs when requested.
-4. Claude verifies the repository and data sources, then begins implementation in the phases defined in `docs/12-development-roadmap.md`.
+### Tests and checks run (local)
+- `npm run typecheck`: pass.
+- `npm run lint`: pass, no warnings.
+- `npm test` (Vitest, 4 files, 18 tests): pass.
+- `npm run build`: pass.
+- `npm run test:e2e` (Playwright, Chromium, desktop and Pixel-7 viewport emulation, 6 tests): pass.
+- Not tested: real phones or Safari/Firefox. Mobile results are viewport emulation only.
 
-## Development session handoff template
+### Known issues and blockers
+- Team name, palette, and logo resolution pending owner input (see above). Placeholders are clearly marked in code.
+- Playwright is pinned to `1.63.0` (exact) to match the browser installed in the build environment.
+- npm audit reports 8 vulnerabilities in dev dependencies (3 moderate, 2 high, 3 critical). Not yet reviewed; to be addressed before release.
+- Vercel deployment of this Phase 1 commit: not yet verified at time of writing (see Deployment status below).
 
-Update this section after each major task or phase:
+### Deployment status
+- Vercel project `mehscricket` is linked to `zxdr4gon/mehscricket` (`main`).
+- Deployment protection (SSO) is **enabled** on the Vercel project. It must be disabled before public launch (see the owner instructions in the session summary).
 
-- **Date:**
-- **Phase/task:**
-- **What changed:**
-- **Files created or modified:**
-- **Tests/checks run and results:**
-- **Deployment status, if applicable:**
-- **Known issues or blockers:**
-- **Exact next step:**
+## Development session handoff
 
-Keep this file concise and factual. Never mark a task complete unless it has actually been implemented and verified.
+- **Date:** 2026-12-27
+- **Phase/task:** Phase 1 — Foundation
+- **What changed:** Project scaffold, season configuration with six CSV URLs, header/nav/footer, theme system, season selector, placeholder pages, test and lint setup, Vercel rewrite.
+- **Files created or modified:** `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `eslint.config.js`, `playwright.config.ts`, `vercel.json`, `.gitignore`, `index.html`, `public/brand/logo.png` (copy), `src/**`, `e2e/smoke.spec.ts`, `PROJECT_STATUS.md`, `CHANGELOG.md`.
+- **Tests/checks run and results:** typecheck, lint, 18 unit/component tests, production build, 6 Playwright tests — all pass (see above).
+- **Deployment status:** Pending push and Vercel verification.
+- **Known issues or blockers:** See above.
+- **Exact next step:** Owner confirms team name, `10s` column meaning, and palette. Then start Phase 2 (data pipeline): fetch the six CSVs, parse all layouts, validate, ignore Notes, add refresh and last-updated.
