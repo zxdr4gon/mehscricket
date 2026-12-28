@@ -94,7 +94,7 @@ test('if the first load fails, the page says so and offers a retry', async ({ pa
   const harness = await serveSheets(page);
   harness.mode = 'fail';
   await page.goto('/');
-  await expect(page.getByRole('alert')).toHaveText(NO_DATA_MESSAGE);
+  await expect(page.locator('main').getByRole('alert')).toContainText(NO_DATA_MESSAGE);
   await expect(page.getByText('Statistics unavailable')).toBeVisible();
   harness.mode = 'normal';
   await page.getByRole('button', { name: 'Refresh data' }).click();

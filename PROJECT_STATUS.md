@@ -96,6 +96,13 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
   - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
 - Live-sheet fetch was confirmed by the owner's browser diagnostics before the diagnostics page was removed. The sandbox cannot reach Google Sheets, so it has not been re-checked from the sandbox.
 
+### Visual redesign and homepage (2026-12-28; owner request, on `phase-3-statistics`)
+- Visual direction revised per owner request (see DECISIONS.md and docs/00 §5): navy gradient hero bands, translucent header and phone tab bar, richer cards. Both themes are designed separately. The palette is PROPOSED from the original Blue Demon Cricket site and is pending owner approval.
+- Homepage built (pulled forward from Phase 4 at owner request): team hero and season record, season overview, top run scorers, top wicket takers, recent matches, season records. Only existing pipeline data is used. Match detail pages and player profiles remain Phase 4.
+- Stats pages: instructional helper text removed; sort arrows on every heading. Data explanations kept (boundaries note, team bowling footnote).
+- Open for owner: approve the palette; confirm the official team name (still the placeholder in `src/config/team.ts`; the original site says "Blue Demon Cricket").
+- Visual check: desktop and phone, dark and light, all three pages, after the redesign.
+
 ### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`; not merged)
 - Batting page: season overview (total runs, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
 - Bowling page: season overview (total wickets; team bowling average, economy and strike rate calculated from raw season totals of runs conceded, wickets and balls, only when every player row has valid values); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
@@ -108,7 +115,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Charts use Recharts 3.11.3 (pinned). Charts with fewer than 2 valid points show an explanation instead.
 - The statistics pages load on demand, keeping the first-visit bundle at about 60 KB gzipped (Recharts is about 134 KB gzipped and loads only on those two pages).
 - Visual check: desktop dark and light (batting and bowling), phone dark (bowling), taken before the team bowling tiles were added. The team bowling tiles have not been visually re-checked.
-- Tests: 178 unit/component tests across 15 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
+- Tests: 198 unit/component tests across 17 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
 - Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually on desktop and one phone profile only, not on real devices.
 
 ### Open decisions for the owner (Phase 3)
@@ -162,5 +169,5 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Date:** 2026-12-28
 - **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`, PR #3 open.
 - **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`. Owner decisions applied: no team batting average/strike rate; blank boundaries stay unavailable. Team bowling average/economy/strike rate added from raw totals (2026-27 only; 2025-26 left out, see Phase 3 notes).
-- **Tests/checks (final run):** typecheck, lint, 178 unit/component tests (15 files), production build, 40 Playwright tests (desktop and Pixel 7).
+- **Tests/checks (final run):** typecheck, lint, 198 unit/component tests (17 files), production build, 40 Playwright tests (desktop and Pixel 7).
 - **Next step:** Owner reviews the preview and PR #3 and approves before merge. Phase 4 does not start until Phase 3 is approved.

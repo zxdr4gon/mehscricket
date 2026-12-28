@@ -24,10 +24,6 @@ function PlaceholderPage({ title }: PlaceholderPageProps) {
   );
 }
 
-export function HomePage() {
-  return <PlaceholderPage title="Home" />;
-}
-
 export function MatchesPage() {
   return <PlaceholderPage title="Matches" />;
 }

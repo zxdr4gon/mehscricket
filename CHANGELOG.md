@@ -4,6 +4,13 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Visual redesign and homepage (2026-12-28; on `phase-3-statistics`, not merged)
+- Restored the navy glass visual direction from the original Blue Demon Cricket site: navy gradient hero bands, translucent header and phone tab bar, richer cards. The palette is proposed and pending owner approval (docs/03).
+- Built the homepage: team hero with season record, season overview, top run scorers, top wicket takers, recent matches (newest first, from the Result column), and season records (highest score, most wickets, best economy, most boundaries, with ties listed). Uses existing pipeline data only; match detail pages and player profiles remain Phase 4.
+- Removed instructional helper text from the stats pages. Sorting is shown by sort arrows on every column heading. The boundaries explanation and the team bowling footnote are kept as data explanations.
+- Phone: the season label is visually hidden to make room; the footer clears the fixed tab bar.
+- Tests: 198 unit/component tests; 40 Playwright tests.
+
 ### Phase 3 — Statistics pages (2026-12-28; implemented on `phase-3-statistics`, PR #3, not merged)
 - Added the Batting page: season overview (total runs, highest score), four leaderboards (most runs, best average, best strike rate, most boundaries), a full sortable table, and two charts (runs distribution, runs versus strike rate).
 - Added the Bowling page: season overview (total wickets), four leaderboards (most wickets, best average, best economy, best strike rate), a full sortable table, and two charts (wickets distribution, wickets versus economy).

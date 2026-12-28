@@ -131,9 +131,6 @@ export function BowlingPage() {
       </div>
 
       <h2 className="section-title">All bowling statistics</h2>
-      <p className="stats-footnote">
-        Sorted by most wickets by default. Select a column heading to sort; select it again to reverse. Missing values stay at the bottom.
-      </p>
       <SortableTable<BowlingRecord>
         caption={`Bowling statistics, season ${season.label}`}
         columns={COLUMNS}

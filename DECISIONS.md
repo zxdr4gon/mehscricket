@@ -80,3 +80,14 @@ The detailed specifications remain the primary source for implementation require
 - Work in phases and verify each phase before moving on.
 - Do not assume that a file was uploaded, a setting was changed, a test passed, or a deployment succeeded. Verify it.
 - If repository access or an external integration is unavailable, explain the limitation and give the user the simplest exact workaround.
+
+## 2026-12-28 — Visual redesign and homepage (owner request)
+
+- Owner asked for the original Blue Demon Cricket site's visual identity (navy gradients, glass header and tab bar, richer cards) to return. This revises the spec's visual direction (docs/00 §5) for hero bands, the header, the phone tab bar and the modal backdrop. Gradients stay off chart data.
+- The palette is a proposal taken from the original site and is pending owner approval (docs/03). Exact values are tokens and can change.
+- The homepage is pulled forward from Phase 4 at the owner's request. It uses only data already in the pipeline: team totals, match results from the Result column, top run scorers and wicket takers, recent results, and season records computed by the existing rules. Match detail pages and player profiles remain Phase 4.
+- The homepage hero is a substantial navy band, which revises the "no oversized hero" rule in docs/00 §4.
+- The team name remains a placeholder until the owner confirms it. The original site is titled "Blue Demon Cricket".
+- Instructional helper text is removed from the final UI. Data explanations (for example the boundaries note and the team bowling footnote) stay.
+- Team batting average and strike rate remain omitted. Team bowling average, economy and strike rate are calculated from raw season totals only when every player row is valid.
+

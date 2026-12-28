@@ -4,12 +4,8 @@ import { useRoute } from './app/useRoute';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { SeasonDataProvider } from './data/refresh/SeasonDataProvider';
-import {
-  HomePage,
-  MatchesPage,
-  NotFoundPage,
-  PlayersPage,
-} from './pages/pages';
+import { HomePage } from './pages/HomePage';
+import { MatchesPage, NotFoundPage, PlayersPage } from './pages/pages';
 
 // The statistics pages use Recharts. Loading them on demand keeps the first visit light.
 const BattingPage = lazy(() => import('./pages/BattingPage').then((m) => ({ default: m.BattingPage })));

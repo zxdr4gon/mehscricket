@@ -15,21 +15,21 @@ export interface ChartPalette {
 }
 
 const DARK: ChartPalette = {
-  accent: '#3d8bff',
-  grid: '#26345a',
-  axis: '#9badc9',
-  text: '#e7ecf7',
-  surface: '#172340',
-  border: '#26345a',
+  accent: '#6b9bf0',
+  grid: '#1c3352',
+  axis: '#95a5bf',
+  text: '#e9f0fb',
+  surface: '#0b1a30',
+  border: '#1c3352',
 };
 
 const LIGHT: ChartPalette = {
-  accent: '#1d5fd1',
-  grid: '#d5ddea',
-  axis: '#4a5670',
-  text: '#121a2b',
+  accent: '#2e69cf',
+  grid: '#dde5f0',
+  axis: '#5f6d86',
+  text: '#0f1f3a',
   surface: '#ffffff',
-  border: '#d5ddea',
+  border: '#dde5f0',
 };
 
 export function chartPalette(theme: Theme): ChartPalette {

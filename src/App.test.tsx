@@ -1,3 +1,4 @@
+import { TEAM } from './config/team';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -8,7 +9,7 @@ import { SEASONS } from './config/seasons';
 describe('App shell', () => {
   it('renders the home page in the dark theme by default', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: TEAM.name })).toBeInTheDocument();
     expect(document.documentElement.dataset.theme).toBe('dark');
   });
 
