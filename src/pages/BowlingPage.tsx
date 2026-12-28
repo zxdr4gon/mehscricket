@@ -11,7 +11,7 @@ import { StatTile } from '../components/stats/StatTile';
 import { usePreferences } from '../app/usePreferences';
 import { useSeasonData } from '../data/refresh/useSeasonData';
 import type { BowlingRecord } from '../data/types';
-import { formatCount } from '../domain/cricket/format';
+import { formatCount, formatDecimal } from '../domain/cricket/format';
 import {
   MIN_CHART_POINTS,
   WICKET_BUCKETS,
@@ -100,7 +100,27 @@ export function BowlingPage() {
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
         <StatTile label="Total wickets" value={formatCount(overview.totalWickets)} hint="Sum of player wickets" />
+        <StatTile
+          label="Team bowling average"
+          value={formatDecimal(overview.team?.average ?? null)}
+          hint="Runs conceded ÷ wickets"
+        />
+        <StatTile
+          label="Team economy"
+          value={formatDecimal(overview.team?.economy ?? null)}
+          hint="Runs conceded ÷ overs"
+        />
+        <StatTile
+          label="Team bowling strike rate"
+          value={formatDecimal(overview.team?.strikeRate ?? null)}
+          hint="Balls bowled ÷ wickets"
+        />
       </div>
+      <p className="stats-footnote">
+        {overview.team
+          ? 'Team figures are calculated from the season totals of runs conceded, wickets and balls (overs = balls ÷ 6). They are not averages of player figures.'
+          : `Team bowling average, economy and strike rate are not calculated because runs, wickets or balls are blank or invalid for: ${overview.incompletePlayers.join(', ') || 'no rows loaded'}. Blank values are never treated as zero.`}
+      </p>
 
       <h2 className="section-title">Leaderboards</h2>
       <div className="leaderboard-grid">

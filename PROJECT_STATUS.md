@@ -98,16 +98,17 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 
 ### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`; not merged)
 - Batting page: season overview (total runs, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
-- Bowling page: season overview (total wickets); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
-- Spreadsheet averages, strike rates and economy are shown as supplied. No team-level batting average, strike rate, bowling average, economy or bowling strike rate is shown: these were removed by owner decision because they would be approximations from individual-player figures. They may be added later only if the source data supports a mathematically valid aggregate.
+- Bowling page: season overview (total wickets; team bowling average, economy and strike rate calculated from raw season totals of runs conceded, wickets and balls, only when every player row has valid values); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
+- Spreadsheet averages, strike rates and economy are shown as supplied. Team bowling figures (average = runs ÷ wickets; economy = runs ÷ (balls ÷ 6); strike rate = balls ÷ wickets) are calculated from raw totals, never by averaging player figures. 2026-27: 157 runs, 18 wickets, 138 balls (23.0 overs) → 8.72, 6.83, 7.67. 2025-26: not calculated, because Anas, Kris and Rishi have blank runs, wickets and balls in the source; the page names them.
+- No team batting average or strike rate is shown (owner decision, 2026-12-28): the source has no valid aggregate basis for them in the current sheet.
 - Blank fours or sixes are unavailable, not zero. A blank value is never inferred. Boundary values are never estimated.
 - Most boundaries = fours plus sixes only, for players with both values recorded (note on the page says how many players qualify). The 10s column is shown separately and excluded until its meaning is confirmed.
 - Sorting: first click sorts best first, a second click reverses; missing values stay at the bottom in both directions; the table scrolls sideways inside its own box on phones.
 - Leaderboards: keep the current behaviour and explanation. No qualification thresholds; players with no valid value are left out; ties ordered by name.
 - Charts use Recharts 3.11.3 (pinned). Charts with fewer than 2 valid points show an explanation instead.
 - The statistics pages load on demand, keeping the first-visit bundle at about 60 KB gzipped (Recharts is about 134 KB gzipped and loads only on those two pages).
-- Visual check: desktop dark and light (batting and bowling), phone dark (bowling). Phone light was not separately captured.
-- Tests: 173 unit/component tests across 15 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
+- Visual check: desktop dark and light (batting and bowling), phone dark (bowling), taken before the team bowling tiles were added. The team bowling tiles have not been visually re-checked.
+- Tests: 178 unit/component tests across 15 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
 - Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually on desktop and one phone profile only, not on real devices.
 
 ### Open decisions for the owner (Phase 3)
@@ -160,6 +161,6 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 
 - **Date:** 2026-12-28
 - **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`, PR #3 open.
-- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`. Owner decisions applied: team-level averages/strike rates/economy removed; blank boundaries stay unavailable.
-- **Tests/checks (final run):** typecheck, lint, 173 unit/component tests (15 files), production build, 40 Playwright tests (desktop and Pixel 7).
+- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`. Owner decisions applied: no team batting average/strike rate; blank boundaries stay unavailable. Team bowling average/economy/strike rate added from raw totals (2026-27 only; 2025-26 left out, see Phase 3 notes).
+- **Tests/checks (final run):** typecheck, lint, 178 unit/component tests (15 files), production build, 40 Playwright tests (desktop and Pixel 7).
 - **Next step:** Owner reviews the preview and PR #3 and approves before merge. Phase 4 does not start until Phase 3 is approved.

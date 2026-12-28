@@ -40,7 +40,9 @@ test('bowling page shows the 2026-27 overview and most wickets', async ({ page }
   await page.goto('/bowling');
   await expect(page.getByRole('heading', { level: 1, name: 'Bowling' })).toBeVisible();
   await expect(tile(page, 'Total wickets')).toContainText('18');
-  await expect(page.locator('.stat-tile', { hasText: 'Bowling average' })).toHaveCount(0);
+  await expect(tile(page, 'Team bowling average')).toContainText('8.72');
+  await expect(tile(page, 'Team economy')).toContainText('6.83');
+  await expect(tile(page, 'Team bowling strike rate')).toContainText('7.67');
   await expect(page.getByRole('heading', { name: 'Most wickets' }).locator('..')).toContainText('Zain');
   await expect(page.getByRole('img', { name: /Wickets versus economy/ }).locator('svg').first()).toBeVisible();
 });
@@ -55,6 +57,7 @@ test('switching season updates the statistics pages and the choice persists', as
 
   await page.getByRole('link', { name: 'Bowling' }).click();
   await expect(tile(page, 'Total wickets')).toContainText('30');
+  await expect(tile(page, 'Team economy')).toContainText('-');
   await expect(page.getByLabel('Season', { exact: true })).toHaveValue('2025-26');
 });
 

@@ -5,7 +5,7 @@ import bowling2526 from '../../data/fixtures/real/bowling-2025-26.csv?raw';
 import bowling2627 from '../../data/fixtures/real/bowling-2026-27.csv?raw';
 import { parseBattingSheet, parseBowlingSheet } from '../../data/parsing/parseSeason';
 import type { BattingRecord } from '../../data/types';
-import { battingOverview, bowlingOverview, foursAndSixes, leaderboard, measureOf } from './stats';
+import { battingOverview, bowlingOverview, bowlingTeamFigures, foursAndSixes, leaderboard, measureOf } from './stats';
 
 const b2526 = parseBattingSheet(batting2526, []);
 const b2627 = parseBattingSheet(batting2627, []);
@@ -74,21 +74,52 @@ describe('batting boundaries (fours and sixes only)', () => {
 
 describe('bowling totals (real data)', () => {
   it('2026-27: total wickets', () => {
-    // 9+3+4+2 = 18.
-    expect(bowlingOverview(w2627)).toEqual({ totalWickets: 18 });
+    expect(bowlingOverview(w2627).totalWickets).toBe(18);
   });
 
   it('2025-26: total wickets, with blank wicket cells left out', () => {
     // 6+6+2+3+5+8+0 = 30 (Anas, Kris and Rishi are blank).
-    expect(bowlingOverview(w2526)).toEqual({ totalWickets: 30 });
+    expect(bowlingOverview(w2526).totalWickets).toBe(30);
   });
 
   it('returns null, never zero, when no wickets are recorded', () => {
-    expect(bowlingOverview([])).toEqual({ totalWickets: null });
+    expect(bowlingOverview([]).totalWickets).toBeNull();
   });
 
-  it('does not return team average, economy or strike rate (not calculated, by owner decision)', () => {
-    expect(Object.keys(bowlingOverview(w2627))).toEqual(['totalWickets']);
+  it('2026-27: team figures calculated from raw totals (runs 157, wickets 18, balls 138)', () => {
+    const team = bowlingOverview(w2627).team;
+    expect(team?.totals).toEqual({ runs: 157, wickets: 18, balls: 138 });
+    expect(team?.average).toBeCloseTo(157 / 18, 6); // 8.72
+    expect(team?.economy).toBeCloseTo(157 / 23, 6); // 138 balls = 23.0 overs; 6.83
+    expect(team?.strikeRate).toBeCloseTo(138 / 18, 6); // 7.67
+  });
+
+  it('2026-27: the raw balls total equals the overs column converted to balls (23.0 overs)', () => {
+    expect(bowlingOverview(w2627).team?.totals.balls).toBe(23 * 6);
+  });
+
+  it('2025-26: team figures are not calculated; Anas, Kris and Rishi are listed as incomplete', () => {
+    const overview = bowlingOverview(w2526);
+    expect(overview.team).toBeNull();
+    expect(overview.incompletePlayers).toEqual(['Anas', 'Kris', 'Rishi']);
+  });
+
+  it('no rows: team figures are not calculated and nothing is listed', () => {
+    expect(bowlingOverview([])).toEqual({ totalWickets: null, team: null, incompletePlayers: [] });
+  });
+
+  it('zero wickets: average and strike rate are unavailable, economy is still valid', () => {
+    const figures = bowlingTeamFigures({ runs: 10, wickets: 0, balls: 12 });
+    expect(figures.average).toBeNull();
+    expect(figures.strikeRate).toBeNull();
+    expect(figures.economy).toBeCloseTo(5, 6);
+  });
+
+  it('a blank runs cell alone makes the team figures unavailable', () => {
+    const blankRuns = { ...w2627[0], runsConceded: { kind: 'blank' as const } };
+    const overview = bowlingOverview([blankRuns, ...w2627.slice(1)]);
+    expect(overview.team).toBeNull();
+    expect(overview.incompletePlayers).toEqual([w2627[0].player]);
   });
 });
 

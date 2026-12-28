@@ -91,17 +91,77 @@ export function foursAndSixes(record: BattingRecord): Measure | null {
 // Bowling
 // ---------------------------------------------------------------------------
 
+export interface BowlingTeamTotals {
+  runs: number;
+  wickets: number;
+  /** Total legal balls. Overs are balls / 6, so 138 balls is 23.0 overs. */
+  balls: number;
+}
+
+export interface BowlingTeamFigures {
+  totals: BowlingTeamTotals;
+  /** Total runs conceded / total wickets. Null when no wickets were taken. */
+  average: number | null;
+  /** Total runs conceded / total overs (total balls / 6). */
+  economy: number | null;
+  /** Total legal balls / total wickets. Null when no wickets were taken. */
+  strikeRate: number | null;
+}
+
 export interface BowlingOverview {
   /** Sum of player wickets. Blank cells are left out of the sum, never counted as zero. */
   totalWickets: number | null;
+  /**
+   * Team average, economy and strike rate, calculated from raw season totals (never from
+   * averaging player figures). Null when any player row lacks a valid runs, wickets or balls value,
+   * because the total would then be incomplete.
+   */
+  team: BowlingTeamFigures | null;
+  /** Players whose runs, wickets or balls are not valid numbers. Empty when `team` is calculated. */
+  incompletePlayers: string[];
+}
+
+/** Calculates team bowling figures from raw season totals. Exported for tests. */
+export function bowlingTeamFigures(totals: BowlingTeamTotals): BowlingTeamFigures {
+  const overs = totals.balls / 6;
+  return {
+    totals,
+    average: totals.wickets > 0 ? totals.runs / totals.wickets : null,
+    economy: totals.balls > 0 ? totals.runs / overs : null,
+    strikeRate: totals.wickets > 0 ? totals.balls / totals.wickets : null,
+  };
 }
 
 /**
- * Team-level bowling totals. Team average, economy and strike rate are not calculated, for the
- * same reason as batting (owner decision, 2026-12-28).
+ * Team-level bowling figures. Only the raw Runs, Wickets and Balls columns are used. A player
+ * with any of these blank, "-" or invalid is listed in `incompletePlayers` and the team figures
+ * are not calculated, so blank cells are never treated as zero.
  */
 export function bowlingOverview(records: BowlingRecord[]): BowlingOverview {
-  return { totalWickets: sumOrNull(records.map((r) => numberOf(r.wickets))) };
+  const incompletePlayers: string[] = [];
+  let runs = 0;
+  let wickets = 0;
+  let balls = 0;
+
+  for (const r of records) {
+    const rr = numberOf(r.runsConceded);
+    const ww = numberOf(r.wickets);
+    const bb = numberOf(r.balls);
+    if (rr === null || ww === null || bb === null) {
+      incompletePlayers.push(r.player);
+    } else {
+      runs += rr;
+      wickets += ww;
+      balls += bb;
+    }
+  }
+
+  const complete = records.length > 0 && incompletePlayers.length === 0;
+  return {
+    totalWickets: sumOrNull(records.map((r) => numberOf(r.wickets))),
+    team: complete ? bowlingTeamFigures({ runs, wickets, balls }) : null,
+    incompletePlayers,
+  };
 }
 
 // ---------------------------------------------------------------------------

@@ -193,16 +193,25 @@ describe('Batting page: boundaries and charts', () => {
 });
 
 describe('Bowling page (2026-27)', () => {
-  it('shows the supported overview tile: total wickets', () => {
+  it('shows total wickets and the calculated team figures from raw totals', () => {
     renderPage('bowling');
-    expect(within(screen.getByText('Total wickets').parentElement as HTMLElement).getByText('18')).toBeInTheDocument();
+    const tileValue = (label: string) =>
+      within(screen.getByText(label).parentElement as HTMLElement).getByText(/^[\d.-]+$/).textContent;
+    expect(tileValue('Total wickets')).toBe('18');
+    expect(tileValue('Team bowling average')).toBe('8.72');
+    expect(tileValue('Team economy')).toBe('6.83');
+    expect(tileValue('Team bowling strike rate')).toBe('7.67');
+    expect(screen.getByText(/calculated from the season totals/)).toBeInTheDocument();
   });
 
-  it('does not show team bowling average, economy or strike rate tiles', () => {
-    renderPage('bowling');
-    expect(screen.queryByText('Bowling average')).not.toBeInTheDocument();
-    expect(screen.queryByText('Economy')).not.toBeInTheDocument();
-    expect(screen.queryByText('Bowling strike rate')).not.toBeInTheDocument();
+  it('leaves team figures out for 2025-26 and names the incomplete players', () => {
+    renderPage('bowling', { seasonIndex: 1, value: data({ dataset: DATASET_2526 }) });
+    const tileValue = (label: string) =>
+      within(screen.getByText(label).parentElement as HTMLElement).getByText(/^[\d.-]+$/).textContent;
+    expect(tileValue('Team bowling average')).toBe('-');
+    expect(tileValue('Team economy')).toBe('-');
+    expect(tileValue('Team bowling strike rate')).toBe('-');
+    expect(screen.getByText(/not calculated because runs, wickets or balls are blank or invalid for: Anas, Kris, Rishi/)).toBeInTheDocument();
   });
 
   it('ranks most wickets first and best economy lowest first', () => {

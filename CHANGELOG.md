@@ -8,11 +8,12 @@ A chronological record of meaningful project changes. Add new entries at the top
 - Added the Batting page: season overview (total runs, highest score), four leaderboards (most runs, best average, best strike rate, most boundaries), a full sortable table, and two charts (runs distribution, runs versus strike rate).
 - Added the Bowling page: season overview (total wickets), four leaderboards (most wickets, best average, best economy, best strike rate), a full sortable table, and two charts (wickets distribution, wickets versus economy).
 - Spreadsheet averages, strike rates and economy are displayed as supplied.
-- Team-level batting average, strike rate, bowling average, economy and bowling strike rate are not shown. They were removed by owner decision because they would be approximations from individual-player figures.
+- Team batting average and strike rate are not shown (owner decision: no valid aggregate basis in the current sheet).
+- Team bowling average, economy and strike rate are calculated from raw season totals (runs conceded, wickets, balls), never by averaging player figures. They are shown only when every player row has valid values; 2025-26 is left out because three players have blank bowling inputs.
 - Blank fours or sixes are treated as unavailable, not zero, and boundary values are never inferred. Most boundaries uses fours plus sixes for players with both recorded. The 10s column is shown separately until its meaning is confirmed.
 - Missing values stay at the bottom when sorting in either direction. Blank, "-", zero and invalid values remain distinct.
 - Added Recharts 3.11.3. The statistics pages load on demand.
-- Tests: 173 unit/component tests; 40 Playwright tests (desktop and mobile).
+- Tests: 178 unit/component tests; 40 Playwright tests (desktop and mobile).
 
 ### Phase 2 — Data pipeline (complete; merged to `main` in 61110a9; deployed)
 - Added cricket helpers: overs notation (6.2 = 38 balls; invalid balls digit rejected), runs/wickets score parsing, Result mapping, blank/dash/zero/invalid handling.
