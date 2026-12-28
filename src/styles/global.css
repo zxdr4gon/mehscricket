@@ -280,21 +280,3 @@ select {
     scroll-behavior: auto !important;
   }
 }
-
-/* TEMPORARY: diagnostics page styles. Remove with DiagnosticsPage. */
-.diag-card {
-  margin-top: 16px;
-}
-
-.diag-sample {
-  max-height: 260px;
-  overflow: auto;
-  font-size: 0.75rem;
-  background: var(--surface-raised);
-  padding: 8px;
-  border-radius: 6px;
-}
-
-.diag-url {
-  word-break: break-all;
-}
