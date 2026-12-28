@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) is **code-complete and verified locally**, pending owner approval to merge. Real-data parsing is verified against the six published CSVs (copied as fixtures). Refresh behaviour (5-minute timer, manual refresh, last-good data) is verified in Chromium with the real fixtures. Temporary diagnostics page removed. Still open: confirm the Vercel preview loads the live sheets in a real browser (the sandbox cannot reach Google Sheets). Branch `phase-2-data-pipeline`; **not merged to `main`**. Phase 3 has not started.
+**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) **complete**: merged to `main` (PR #1 and PR #2, merge commit `61110a9`) and deployed to production. Real-data parsing is verified against the six published CSVs (copied as fixtures). Refresh behaviour (5-minute timer, manual refresh, last-good data) is verified in Chromium with the real fixtures. The temporary diagnostics page has been removed. Phase 3 (Statistics pages) is in progress on branch `phase-3-statistics`.
 
 ## Project summary
 
@@ -70,7 +70,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Responsive layout foundation; reduced-motion respected; visible focus styles; skip link.
 - Vercel SPA rewrite (`vercel.json`) so direct links to pages work.
 
-### Phase 2 — Data pipeline (in progress, not complete)
+### Phase 2 — Data pipeline (complete; merged to `main` in `61110a9`; deployed)
 - Cricket logic: overs notation (`6.2` = 38 balls, invalid balls digit rejected), score parsing (runs and wickets independent), Result mapping (WON→WIN, LOST→LOSS, TIED→TIE, NO RESULT), blank/dash/zero/invalid distinction.
 - Layout parsing for Batting (header row 3, data row 5), Bowling and MatchHistory (header row 2, data row 4), with header validation. MatchHistory column J (Notes) is not part of the layout and is never read.
 - Refresh: per-season loading of the three CSVs; unchanged downloads skipped; quiet 5-minute refresh while visible; quiet updates shown on navigation; manual refresh shown immediately; last good data kept on failure; empty or header-broken data rejected.
@@ -94,7 +94,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
   - Names with trailing spaces in source: "Eshan", "Murtuza" (trimmed on read).
   - `10s` column meaning still unconfirmed (evidence suggests innings with 10+ runs). Do not build boundary metrics from it.
   - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
-- Not done: confirming the preview deployment fetches the live URLs from a real browser on Vercel.
+- Live-sheet fetch was confirmed by the owner's browser diagnostics before the diagnostics page was removed. The sandbox cannot reach Google Sheets, so it has not been re-checked from the sandbox.
 
 ### Not yet done (intentionally)
 - No statistics, match, or player content (Phases 3–5). Pages are placeholders.
@@ -129,13 +129,11 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Known issues or blockers:** See above.
 
 
-### Phase 2 handoff (incomplete)
+### Phase 2 handoff (complete)
 
-- **Date:** 2026-12-27
-- **Phase/task:** Phase 2 — Data pipeline (real-data parsing verified; deployed-browser verification and cleanup pending)
-- **What changed:** Header aliases for real sheets; matches newest-first helper; consistency checks; real-data fixtures and tests; browser refresh tests; temporary diagnostics page removed; ESLint now covers `e2e/` TypeScript.
-- **Files created or modified:** `src/domain/cricket/{consistency,matches}.ts` (+ tests), `src/data/parsing/{layouts,parseSeason}.ts` (+ tests), `src/data/parsing/realData.test.ts`, `src/data/fixtures/real/*.csv`, `e2e/refresh.spec.ts`, `eslint.config.js`, `src/App.tsx` (diagnostics route and import removed), `src/styles/global.css` (diagnostics styles removed), `src/pages/DiagnosticsPage.tsx` (deleted), `PROJECT_STATUS.md`, `CHANGELOG.md`.
-- **Tests/checks run and results (final run, this commit):** typecheck pass; lint pass; 112 unit/component/real-data tests pass across 11 files; production build pass; 22 Playwright tests pass (desktop and mobile profiles).
-- **Deployment status:** Not merged to `main`. Branch `phase-2-data-pipeline` is pushed; Vercel creates a preview from it.
-- **Known issues or blockers:** Data anomalies listed above await owner review. Refresh behaviour is verified in Chromium with fixture data, not the live sheets. The sandbox cannot reach Google Sheets, so the live fetch is confirmed only by the owner's earlier browser diagnostics.
-- **Exact next step:** Owner approves merging `phase-2-data-pipeline` into `main`. After merge, confirm the production deployment loads the live sheets. Phase 3 does not start until the owner approves this phase.
+- **Date:** 2026-12-28
+- **Phase/task:** Phase 2 — Data pipeline. Complete. Merged to `main` via PR #1 (`1fe1755`) and PR #2 (`61110a9`). Production deployment `dpl_3vniuoJGq6tAFHGqq1EUSGueqLFS` READY.
+- **What changed:** Real-data parsing, refresh behaviour, header aliases, consistency checks, newest-first matches, browser refresh tests. Temporary diagnostics page removed.
+- **Tests/checks (final Phase 2 run):** typecheck, lint, 112 unit/component/real-data tests (11 files), production build, 22 Playwright tests (desktop and mobile profiles).
+- **Known issues carried forward:** Data anomalies listed above await owner review. The live-sheet fetch could not be re-checked from the sandbox.
+- **Next:** Phase 3 — see the Phase 3 handoff below.
