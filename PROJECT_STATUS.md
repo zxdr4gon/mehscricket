@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 (Foundation) implemented and verified locally. Phase 2 (Data pipeline) has not started.
+**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) is **NOT complete**. Real-data parsing is verified against the six published CSVs (copied as fixtures). Still open before Phase 2 can close: (1) verify the deployed preview fetches the live URLs, (2) remove the temporary `/diagnostics` page, (3) verify 5-minute refresh and last-good-data behaviour in a browser. Branch `phase-2-data-pipeline`; **not merged to `main`**. Phase 3 has not started.
 
 ## Project summary
 
@@ -24,6 +24,7 @@ Build a polished, public, read-only cricket statistics website and installable P
 - Lucide icons (in use)
 - Recharts and Papa Parse (approved; added when the phase that needs them starts)
 - Vitest, React Testing Library, Playwright, TypeScript checks, ESLint (in use)
+- Papa Parse 5.4.1 (in use from Phase 2)
 
 Hosting/deployment: GitHub + Vercel. Vercel-provided domain (`mehscricket.vercel.app`); a custom domain can be considered later.
 
@@ -49,6 +50,8 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] Vercel project connected to the repository
 - [x] Published CSV URLs for all six season tabs supplied
 - [ ] Official team name confirmed
+- [x] Real published CSVs supplied as files for Phase 2 verification (used as test fixtures only; the live site still reads the Google Sheets URLs)
+- [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below)
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined "Most boundaries" metric; see spec §6)
 - [ ] Team palette approved (accent colour in `src/styles/global.css` is a placeholder)
 - [ ] Larger logo (PNG or SVG, at least 512×512 px) for PWA icons in Phase 6; current logo is 160×160 px
@@ -67,8 +70,31 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Responsive layout foundation; reduced-motion respected; visible focus styles; skip link.
 - Vercel SPA rewrite (`vercel.json`) so direct links to pages work.
 
+### Phase 2 — Data pipeline (in progress, not complete)
+- Cricket logic: overs notation (`6.2` = 38 balls, invalid balls digit rejected), score parsing (runs and wickets independent), Result mapping (WON→WIN, LOST→LOSS, TIED→TIE, NO RESULT), blank/dash/zero/invalid distinction.
+- Layout parsing for Batting (header row 3, data row 5), Bowling and MatchHistory (header row 2, data row 4), with header validation. MatchHistory column J (Notes) is not part of the layout and is never read.
+- Refresh: per-season loading of the three CSVs; unchanged downloads skipped; quiet 5-minute refresh while visible; quiet updates shown on navigation; manual refresh shown immediately; last good data kept on failure; empty or header-broken data rejected.
+- Visible "Last updated" time and "Refresh data" control in the footer.
+- Header aliases accepted to match the real sheets: Batting `Photo` (as well as `Photo URL`), Bowling `Runs` (as well as `Runs conceded`). Mapped to the same internal fields; no spreadsheet renames.
+- Precomputed-stat consistency checks (report-only, never overwrite sheet values).
+- Matches are sorted newest first. Dates are shown exactly as supplied; no season date-range enforcement.
+- Real-data fixtures: `src/data/fixtures/real/*.csv` (copies of the six published sheets with identical cell content; git stores them with LF line endings instead of the original CRLF; they contain the Notes column, which the parser never reads).
+- Real-data results (live diagnostics, owner-run): all six URLs HTTP 200 from the browser; zero validation issues; zero consistency notes.
+- Record counts from parsers: Batting 2025-26 = 13, Bowling 2025-26 = 10, Matches 2025-26 = 5; Batting 2026-27 = 4, Bowling 2026-27 = 4, Matches 2026-27 = 2.
+- Tests: 112 passing across 11 files (synthetic layouts plus real-data fixture tests in `src/data/parsing/realData.test.ts`).
+- Vercel rewrite NOT used for CORS: direct browser fetch works.
+- **Data anomalies reported to owner (source data NOT modified; asserted as-is in tests):**
+  - Niles West 2026-11-07 is in both MatchHistory tabs with different results: 2025-26 LOST 60/3 v 61/1; 2026-27 WON 60/3 v 54/9.
+  - Lake Park 2026-03-23 is in both tabs with different results: 2025-26 LOST 45/7 v 61/8; 2026-27 WON 45/7 v 43/10.
+  - 2025-26 tab contains 2026-11-07 (outside 2025-26 by the season label; owner says they will correct it; the site does not enforce it).
+  - Lake Park 2026-04-20: LOST although 55/5 (8.2 ov) beats 54/4 (10 ov). Possibly rain/DLS; not inferred.
+  - Kris (2026-27 Batting): 7 runs in 1 innings, but HS cell is blank.
+  - Names with trailing spaces in source: "Eshan", "Murtuza" (trimmed on read).
+  - `10s` column meaning still unconfirmed (evidence suggests innings with 10+ runs). Do not build boundary metrics from it.
+  - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
+- Not done: browser verification of the 5-minute refresh and last-good behaviour; confirming the preview deployment fetches the live URLs.
+
 ### Not yet done (intentionally)
-- No CSV fetching, parsing, or data validation (Phase 2).
 - No statistics, match, or player content (Phases 3–5). Pages are placeholders.
 - No PWA manifest or icons (Phase 6).
 
@@ -99,4 +125,15 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Tests/checks run and results:** typecheck, lint, 18 unit/component tests, production build, 6 Playwright tests — all pass (see above).
 - **Deployment status:** Pushed to `main` as `dd42619`; Vercel production deployment READY (see Deployment status above).
 - **Known issues or blockers:** See above.
-- **Exact next step:** Owner confirms team name, `10s` column meaning, and palette. Then start Phase 2 (data pipeline): fetch the six CSVs, parse all layouts, validate, ignore Notes, add refresh and last-updated.
+
+
+### Phase 2 handoff (incomplete)
+
+- **Date:** 2026-12-27
+- **Phase/task:** Phase 2 — Data pipeline (real-data parsing verified; deployed-browser verification and cleanup pending)
+- **What changed:** Header aliases for real sheets; matches newest-first helper; consistency checks; real-data fixtures and tests; temporary diagnostics page (still present).
+- **Files created or modified:** `src/domain/cricket/{consistency,matches}.ts` (+ tests), `src/data/parsing/{layouts,parseSeason}.ts` (+ tests), `src/data/parsing/realData.test.ts`, `src/data/fixtures/real/*.csv`, `src/pages/DiagnosticsPage.tsx` (TEMPORARY), `src/App.tsx` (TEMPORARY `/diagnostics` route), `src/styles/global.css` (TEMPORARY `.diag-*` styles), `PROJECT_STATUS.md`, `CHANGELOG.md`.
+- **Tests/checks run and results:** typecheck pass; lint pass; 112 unit/component/real-data tests pass across 11 files; production build pass. Playwright last run earlier in Phase 2 (6/6 pass); not re-run after this change.
+- **Deployment status:** Not merged to `main`. Branch `phase-2-data-pipeline` is pushed; Vercel creates a preview from it.
+- **Known issues or blockers:** Data anomalies listed above await owner review. Browser behaviour of 5-minute refresh and last-good data is unit-tested only.
+- **Exact next step:** (1) Confirm the preview deployment loads the six live sheets on `/diagnostics`. (2) Remove `src/pages/DiagnosticsPage.tsx`, its import and `/diagnostics` case in `src/App.tsx`, and `.diag-*` styles in `src/styles/global.css`. (3) Verify refresh and last-good behaviour in the browser. (4) Re-run all checks, update these docs, then ask the owner before merging to `main`. Phase 3 does not start until Phase 2 passes.
