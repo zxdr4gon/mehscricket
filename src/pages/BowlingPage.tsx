@@ -11,7 +11,7 @@ import { StatTile } from '../components/stats/StatTile';
 import { usePreferences } from '../app/usePreferences';
 import { useSeasonData } from '../data/refresh/useSeasonData';
 import type { BowlingRecord } from '../data/types';
-import { formatCalculated, formatCount } from '../domain/cricket/format';
+import { formatCount } from '../domain/cricket/format';
 import {
   MIN_CHART_POINTS,
   WICKET_BUCKETS,
@@ -100,11 +100,7 @@ export function BowlingPage() {
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
         <StatTile label="Total wickets" value={formatCount(overview.totalWickets)} hint="Sum of player wickets" />
-        <StatTile label="Bowling average" value={formatCalculated(overview.average, 2)} hint="Calculated: runs conceded ÷ wickets" />
-        <StatTile label="Economy" value={formatCalculated(overview.economy, 2)} hint="Calculated: runs × 6 ÷ balls" />
-        <StatTile label="Bowling strike rate" value={formatCalculated(overview.strikeRate, 2)} hint="Calculated: balls ÷ wickets" />
       </div>
-      <p className="stats-footnote">Team figures are calculated from the table rows that have the values needed.</p>
 
       <h2 className="section-title">Leaderboards</h2>
       <div className="leaderboard-grid">

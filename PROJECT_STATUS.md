@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 and Phase 2 complete and deployed. Phase 3 (Statistics pages) is implemented on branch `phase-3-statistics` and awaiting review. Not merged to `main`. Phase 4 has not started.
+**Stage:** Phase 1 and Phase 2 complete and deployed. Phase 3 (Statistics pages) is implemented on branch `phase-3-statistics` (PR #3, open, not merged) and awaiting owner review. Phase 4 has not started.
 
 ## Project summary
 
@@ -96,22 +96,23 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
   - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
 - Live-sheet fetch was confirmed by the owner's browser diagnostics before the diagnostics page was removed. The sandbox cannot reach Google Sheets, so it has not been re-checked from the sandbox.
 
-### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`)
-- Batting page: season overview (total runs, calculated batting average and strike rate, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
-- Bowling page: season overview (total wickets, calculated bowling average, economy and strike rate); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
-- Spreadsheet averages, strike rates and economy are shown as supplied; team-level figures are calculated from table rows and labelled as such.
+### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`; not merged)
+- Batting page: season overview (total runs, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
+- Bowling page: season overview (total wickets); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
+- Spreadsheet averages, strike rates and economy are shown as supplied. No team-level batting average, strike rate, bowling average, economy or bowling strike rate is shown: these were removed by owner decision because they would be approximations from individual-player figures. They may be added later only if the source data supports a mathematically valid aggregate.
+- Blank fours or sixes are unavailable, not zero. A blank value is never inferred. Boundary values are never estimated.
+- Most boundaries = fours plus sixes only, for players with both values recorded (note on the page says how many players qualify). The 10s column is shown separately and excluded until its meaning is confirmed.
 - Sorting: first click sorts best first, a second click reverses; missing values stay at the bottom in both directions; the table scrolls sideways inside its own box on phones.
-- Leaderboards: no qualification thresholds; players with no valid value are left out; ties ordered by name.
-- Most boundaries = fours plus sixes only. The 10s column is shown separately and excluded until its meaning is confirmed. A player needs both 4s and 6s recorded; a blank cell counts as unavailable, not zero (see open decisions).
+- Leaderboards: keep the current behaviour and explanation. No qualification thresholds; players with no valid value are left out; ties ordered by name.
 - Charts use Recharts 3.11.3 (pinned). Charts with fewer than 2 valid points show an explanation instead.
 - The statistics pages load on demand, keeping the first-visit bundle at about 60 KB gzipped (Recharts is about 134 KB gzipped and loads only on those two pages).
-- Tests: 170 unit/component tests across 15 files; 40 Playwright tests (20 tests on desktop Chromium and the Pixel 7 viewport), including the new statistics browser tests.
-- Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually at desktop-dark and phone-dark only, not on real devices.
+- Visual check: desktop dark and light (batting and bowling), phone dark (bowling). Phone light was not separately captured.
+- Tests: 173 unit/component tests across 15 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
+- Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually on desktop and one phone profile only, not on real devices.
 
 ### Open decisions for the owner (Phase 3)
-- Blank fours or sixes: spec §8 says blank "may mean none" for these columns, but the global rule says blank means unavailable. The site treats blank as unavailable, so only 3 of 13 players in 2025-26 are ranked on Most boundaries. Please confirm which rule applies.
+- None for Phase 3. Owner decisions applied: blank 4s/6s unavailable; leaderboard behaviour kept; no inferred boundary values; team-level averages and strike rates omitted.
 - The 10s column meaning (still open from Phase 2).
-- Whether team-level averages and strike rates should appear at all, or only per-player values.
 
 ### Not yet done (intentionally)
 - No match, homepage, or player content (Phases 4–5). Home, Matches and Players remain placeholders.
@@ -158,7 +159,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 ### Phase 3 handoff
 
 - **Date:** 2026-12-28
-- **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`.
-- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`.
-- **Tests/checks:** typecheck, lint, 170 unit/component tests (15 files), 40 Playwright tests, production build.
-- **Next step:** Owner reviews PR and answers the open decisions above before merge. Phase 4 does not start until Phase 3 is approved.
+- **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`, PR #3 open.
+- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`. Owner decisions applied: team-level averages/strike rates/economy removed; blank boundaries stay unavailable.
+- **Tests/checks (final run):** typecheck, lint, 173 unit/component tests (15 files), production build, 40 Playwright tests (desktop and Pixel 7).
+- **Next step:** Owner reviews the preview and PR #3 and approves before merge. Phase 4 does not start until Phase 3 is approved.

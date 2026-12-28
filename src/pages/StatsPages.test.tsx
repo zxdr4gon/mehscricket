@@ -86,13 +86,16 @@ function clickHeader(name: string) {
 }
 
 describe('Batting page: overview and leaderboards (2026-27)', () => {
-  it('shows the season overview tiles with calculated and total values', () => {
+  it('shows the supported overview tiles: total runs and highest score', () => {
     renderPage('batting');
-    const runs = screen.getByText('Total runs').parentElement as HTMLElement;
-    expect(within(runs).getByText('180')).toBeInTheDocument();
-    expect(within(screen.getByText('Batting average').parentElement as HTMLElement).getByText('20.00')).toBeInTheDocument();
-    expect(within(screen.getByText('Strike rate').parentElement as HTMLElement).getByText('128.57')).toBeInTheDocument();
+    expect(within(screen.getByText('Total runs').parentElement as HTMLElement).getByText('180')).toBeInTheDocument();
     expect(within(screen.getByText('Highest score').parentElement as HTMLElement).getByText('35')).toBeInTheDocument();
+  });
+
+  it('does not show team batting average or strike rate tiles', () => {
+    renderPage('batting');
+    expect(screen.queryByText('Batting average')).not.toBeInTheDocument();
+    expect(screen.queryByText('Strike rate')).not.toBeInTheDocument();
   });
 
   it('ranks Most runs highest first', () => {
@@ -190,12 +193,16 @@ describe('Batting page: boundaries and charts', () => {
 });
 
 describe('Bowling page (2026-27)', () => {
-  it('shows the overview with calculated bowling figures', () => {
+  it('shows the supported overview tile: total wickets', () => {
     renderPage('bowling');
     expect(within(screen.getByText('Total wickets').parentElement as HTMLElement).getByText('18')).toBeInTheDocument();
-    expect(within(screen.getByText('Bowling average').parentElement as HTMLElement).getByText('8.72')).toBeInTheDocument();
-    expect(within(screen.getByText('Economy').parentElement as HTMLElement).getByText('6.83')).toBeInTheDocument();
-    expect(within(screen.getByText('Bowling strike rate').parentElement as HTMLElement).getByText('7.67')).toBeInTheDocument();
+  });
+
+  it('does not show team bowling average, economy or strike rate tiles', () => {
+    renderPage('bowling');
+    expect(screen.queryByText('Bowling average')).not.toBeInTheDocument();
+    expect(screen.queryByText('Economy')).not.toBeInTheDocument();
+    expect(screen.queryByText('Bowling strike rate')).not.toBeInTheDocument();
   });
 
   it('ranks most wickets first and best economy lowest first', () => {

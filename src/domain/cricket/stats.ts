@@ -56,42 +56,21 @@ function maxOrNull(values: (number | null)[]): number | null {
 // ---------------------------------------------------------------------------
 
 export interface BattingOverview {
+  /** Sum of player runs. Blank cells are left out of the sum, never counted as zero. */
   totalRuns: number | null;
-  /** Calculated: runs / dismissals (innings minus not-outs). */
-  average: number | null;
-  /** Calculated: runs x 100 / balls. */
-  strikeRate: number | null;
+  /** Highest individual score. */
   highestScore: number | null;
 }
 
+/**
+ * Team-level batting totals. Team average and strike rate are deliberately NOT calculated:
+ * the source does not provide a valid aggregate for them, and averaging player averages would
+ * be misleading (owner decision, 2026-12-28).
+ */
 export function battingOverview(records: BattingRecord[]): BattingOverview {
-  const totalRuns = sumOrNull(records.map((r) => numberOf(r.runs)));
-  const highestScore = maxOrNull(records.map((r) => numberOf(r.highScore)));
-
-  let averageRuns = 0;
-  let dismissals = 0;
-  let srRuns = 0;
-  let srBalls = 0;
-  for (const r of records) {
-    const runs = numberOf(r.runs);
-    const innings = numberOf(r.innings);
-    const notOuts = numberOf(r.notOuts);
-    if (runs !== null && innings !== null && notOuts !== null && notOuts <= innings) {
-      averageRuns += runs;
-      dismissals += innings - notOuts;
-    }
-    const balls = numberOf(r.balls);
-    if (runs !== null && balls !== null && balls > 0) {
-      srRuns += runs;
-      srBalls += balls;
-    }
-  }
-
   return {
-    totalRuns,
-    average: dismissals > 0 ? averageRuns / dismissals : null,
-    strikeRate: srBalls > 0 ? (srRuns * 100) / srBalls : null,
-    highestScore,
+    totalRuns: sumOrNull(records.map((r) => numberOf(r.runs))),
+    highestScore: maxOrNull(records.map((r) => numberOf(r.highScore))),
   };
 }
 
@@ -113,48 +92,16 @@ export function foursAndSixes(record: BattingRecord): Measure | null {
 // ---------------------------------------------------------------------------
 
 export interface BowlingOverview {
+  /** Sum of player wickets. Blank cells are left out of the sum, never counted as zero. */
   totalWickets: number | null;
-  /** Calculated: runs conceded / wickets, over rows with both values. */
-  average: number | null;
-  /** Calculated: runs conceded x 6 / balls, over rows with both values. */
-  economy: number | null;
-  /** Calculated: balls / wickets, over rows with both values. */
-  strikeRate: number | null;
 }
 
+/**
+ * Team-level bowling totals. Team average, economy and strike rate are not calculated, for the
+ * same reason as batting (owner decision, 2026-12-28).
+ */
 export function bowlingOverview(records: BowlingRecord[]): BowlingOverview {
-  const totalWickets = sumOrNull(records.map((r) => numberOf(r.wickets)));
-
-  let avgRuns = 0;
-  let avgWickets = 0;
-  let ecoRuns = 0;
-  let ecoBalls = 0;
-  let srBalls = 0;
-  let srWickets = 0;
-  for (const r of records) {
-    const runs = numberOf(r.runsConceded);
-    const wickets = numberOf(r.wickets);
-    const balls = numberOf(r.balls);
-    if (runs !== null && wickets !== null) {
-      avgRuns += runs;
-      avgWickets += wickets;
-    }
-    if (runs !== null && balls !== null && balls > 0) {
-      ecoRuns += runs;
-      ecoBalls += balls;
-    }
-    if (balls !== null && wickets !== null) {
-      srBalls += balls;
-      srWickets += wickets;
-    }
-  }
-
-  return {
-    totalWickets,
-    average: avgWickets > 0 ? avgRuns / avgWickets : null,
-    economy: ecoBalls > 0 ? (ecoRuns * 6) / ecoBalls : null,
-    strikeRate: srWickets > 0 ? srBalls / srWickets : null,
-  };
+  return { totalWickets: sumOrNull(records.map((r) => numberOf(r.wickets))) };
 }
 
 // ---------------------------------------------------------------------------

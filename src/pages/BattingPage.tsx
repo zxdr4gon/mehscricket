@@ -11,7 +11,7 @@ import { StatTile } from '../components/stats/StatTile';
 import { usePreferences } from '../app/usePreferences';
 import { useSeasonData } from '../data/refresh/useSeasonData';
 import type { BattingRecord } from '../data/types';
-import { formatCalculated, formatCount } from '../domain/cricket/format';
+import { formatCount } from '../domain/cricket/format';
 import {
   MIN_CHART_POINTS,
   RUNS_BUCKETS,
@@ -111,11 +111,8 @@ export function BattingPage() {
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
         <StatTile label="Total runs" value={formatCount(overview.totalRuns)} hint="Sum of player runs" />
-        <StatTile label="Batting average" value={formatCalculated(overview.average, 2)} hint="Calculated: runs ÷ dismissals" />
-        <StatTile label="Strike rate" value={formatCalculated(overview.strikeRate, 2)} hint="Calculated: runs × 100 ÷ balls" />
         <StatTile label="Highest score" value={formatCount(overview.highestScore)} hint="Highest individual score" />
       </div>
-      <p className="stats-footnote">Team figures are calculated from the table rows that have the values needed.</p>
 
       <h2 className="section-title">Leaderboards</h2>
       <div className="leaderboard-grid">

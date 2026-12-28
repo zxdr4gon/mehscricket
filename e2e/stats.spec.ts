@@ -27,9 +27,9 @@ test('batting page shows the 2026-27 overview, leaderboards and charts', async (
   await page.goto('/batting');
   await expect(page.getByRole('heading', { level: 1, name: 'Batting' })).toBeVisible();
   await expect(tile(page, 'Total runs')).toContainText('180');
-  await expect(tile(page, 'Batting average')).toContainText('20.00');
-  await expect(tile(page, 'Strike rate')).toContainText('128.57');
   await expect(tile(page, 'Highest score')).toContainText('35');
+  await expect(page.locator('.stat-tile', { hasText: 'Batting average' })).toHaveCount(0);
+  await expect(page.locator('.stat-tile', { hasText: 'Strike rate' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Most runs' }).locator('..')).toContainText('Zain');
   await expect(page.getByRole('img', { name: /Runs versus strike rate/ }).locator('svg').first()).toBeVisible();
   await expect(page.getByRole('img', { name: /Runs distribution/ }).locator('svg').first()).toBeVisible();
@@ -40,7 +40,7 @@ test('bowling page shows the 2026-27 overview and most wickets', async ({ page }
   await page.goto('/bowling');
   await expect(page.getByRole('heading', { level: 1, name: 'Bowling' })).toBeVisible();
   await expect(tile(page, 'Total wickets')).toContainText('18');
-  await expect(tile(page, 'Bowling average')).toContainText('8.72');
+  await expect(page.locator('.stat-tile', { hasText: 'Bowling average' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Most wickets' }).locator('..')).toContainText('Zain');
   await expect(page.getByRole('img', { name: /Wickets versus economy/ }).locator('svg').first()).toBeVisible();
 });
