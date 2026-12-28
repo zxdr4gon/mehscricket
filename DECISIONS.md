@@ -87,7 +87,7 @@ The detailed specifications remain the primary source for implementation require
 - The palette is a proposal taken from the original site and is pending owner approval (docs/03). Exact values are tokens and can change.
 - The homepage is pulled forward from Phase 4 at the owner's request. It uses only data already in the pipeline: team totals, match results from the Result column, top run scorers and wicket takers, recent results, and season records computed by the existing rules. Match detail pages and player profiles remain Phase 4.
 - The homepage hero is a substantial navy band, which revises the "no oversized hero" rule in docs/00 §4.
-- The team name remains a placeholder until the owner confirms it. The original site is titled "Blue Demon Cricket".
+- Official team name confirmed by the owner (2026-12-28): Blue Demon Cricket. Used in `src/config/team.ts`, the page title and the UI.
 - Instructional helper text is removed from the final UI. Data explanations (for example the boundaries note and the team bowling footnote) stay.
 - Team batting average and strike rate remain omitted. Team bowling average, economy and strike rate are calculated from raw season totals only when every player row is valid.
 

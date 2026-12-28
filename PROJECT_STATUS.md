@@ -41,7 +41,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 ## Configuration
 
 - **Season sources:** `src/config/seasons.ts`. Holds the six published CSV URLs (2026-27 and 2025-26). Default season is 2026-27.
-- **Team identity:** `src/config/team.ts`. The team name is a **placeholder** ("Team name (to be confirmed)").
+- **Team identity:** `src/config/team.ts`. The official team name is **Blue Demon Cricket** (confirmed by the owner, 2026-12-28).
 - **Logo:** original file `imgs/logo.png` (160×160 px, unchanged). A copy is served from `public/brand/logo.png`.
 
 ## Inputs still required from the owner
@@ -49,7 +49,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] GitHub repository available (`zxdr4gon/mehscricket`)
 - [x] Vercel project connected to the repository
 - [x] Published CSV URLs for all six season tabs supplied
-- [ ] Official team name confirmed
+- [x] Official team name confirmed: Blue Demon Cricket (2026-12-28)
 - [x] Real published CSVs supplied as files for Phase 2 verification (used as test fixtures only; the live site still reads the Google Sheets URLs)
 - [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below)
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined "Most boundaries" metric; see spec §6)
@@ -100,7 +100,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Visual direction revised per owner request (see DECISIONS.md and docs/00 §5): navy gradient hero bands, translucent header and phone tab bar, richer cards. Both themes are designed separately. The palette is PROPOSED from the original Blue Demon Cricket site and is pending owner approval.
 - Homepage built (pulled forward from Phase 4 at owner request): team hero and season record, season overview, top run scorers, top wicket takers, recent matches, season records. Only existing pipeline data is used. Match detail pages and player profiles remain Phase 4.
 - Stats pages: instructional helper text removed; sort arrows on every heading. Data explanations kept (boundaries note, team bowling footnote).
-- Open for owner: approve the palette; confirm the official team name (still the placeholder in `src/config/team.ts`; the original site says "Blue Demon Cricket").
+- Open for owner: approve the palette. The official team name is now Blue Demon Cricket.
 - Visual check: desktop and phone, dark and light, all three pages, after the redesign.
 
 ### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`; not merged)

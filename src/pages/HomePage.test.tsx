@@ -63,7 +63,7 @@ function tileValue(label: string): string | null {
 }
 
 describe('Homepage (2026-27)', () => {
-  it('shows the team name as the hero heading and the season', () => {
+  it('shows the official team name as the hero heading and the season', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: TEAM.name })).toBeInTheDocument();
     expect(screen.getByText('Season 2026-27')).toBeInTheDocument();
