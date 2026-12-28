@@ -78,7 +78,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Header aliases accepted to match the real sheets: Batting `Photo` (as well as `Photo URL`), Bowling `Runs` (as well as `Runs conceded`). Mapped to the same internal fields; no spreadsheet renames.
 - Precomputed-stat consistency checks (report-only, never overwrite sheet values).
 - Matches are sorted newest first. Dates are shown exactly as supplied; no season date-range enforcement.
-- Real-data fixtures: `src/data/fixtures/real/*.csv` (byte-exact copies of the six published sheets; contain the Notes column, which the parser never reads).
+- Real-data fixtures: `src/data/fixtures/real/*.csv` (copies of the six published sheets with identical cell content; git stores them with LF line endings instead of the original CRLF; they contain the Notes column, which the parser never reads).
 - Real-data results (live diagnostics, owner-run): all six URLs HTTP 200 from the browser; zero validation issues; zero consistency notes.
 - Record counts from parsers: Batting 2025-26 = 13, Bowling 2025-26 = 10, Matches 2025-26 = 5; Batting 2026-27 = 4, Bowling 2026-27 = 4, Matches 2026-27 = 2.
 - Tests: 112 passing across 11 files (synthetic layouts plus real-data fixture tests in `src/data/parsing/realData.test.ts`).
