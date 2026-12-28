@@ -4,6 +4,13 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Phase 2 — Data pipeline (in progress; not complete)
+- Added cricket helpers: overs notation (6.2 = 38 balls; invalid balls digit rejected), runs/wickets score parsing, Result mapping, blank/dash/zero/invalid handling.
+- Added layout-driven CSV parsing for Batting, Bowling and MatchHistory with header validation. MatchHistory Notes (column J) is not read.
+- Added season loading with unchanged-download detection, quiet 5-minute refresh while visible, navigation-timed application of quiet updates, and manual refresh.
+- Added last-good-data preservation on failure, and visible "Last updated" plus "Refresh data" in the footer.
+- Tests: 72 passing against synthetic CSVs. Real published CSV verification is still pending.
+
 ### Phase 1 — Foundation (2026-12-27)
 - Added React + TypeScript + Vite project with custom CSS, Lucide icons, and placeholder pages.
 - Added global header with logo, team name placeholder, season selector, theme toggle, and primary navigation (Home, Batting, Bowling, Matches, Players), plus footer.

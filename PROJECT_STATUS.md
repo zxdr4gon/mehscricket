@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 (Foundation) implemented and verified locally. Phase 2 (Data pipeline) has not started.
+**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) code is written and passes its synthetic-layout tests, but it is **NOT complete**: it has not yet been verified against the real published CSVs, which the sandbox could not download (blocked host). Phase 2 is awaiting those files.
 
 ## Project summary
 
@@ -24,6 +24,7 @@ Build a polished, public, read-only cricket statistics website and installable P
 - Lucide icons (in use)
 - Recharts and Papa Parse (approved; added when the phase that needs them starts)
 - Vitest, React Testing Library, Playwright, TypeScript checks, ESLint (in use)
+- Papa Parse 5.4.1 (in use from Phase 2)
 
 Hosting/deployment: GitHub + Vercel. Vercel-provided domain (`mehscricket.vercel.app`); a custom domain can be considered later.
 
@@ -49,6 +50,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] Vercel project connected to the repository
 - [x] Published CSV URLs for all six season tabs supplied
 - [ ] Official team name confirmed
+- [ ] Real published CSVs supplied as files for Phase 2 verification (Google Sheets host blocked in the build sandbox)
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined "Most boundaries" metric; see spec §6)
 - [ ] Team palette approved (accent colour in `src/styles/global.css` is a placeholder)
 - [ ] Larger logo (PNG or SVG, at least 512×512 px) for PWA icons in Phase 6; current logo is 160×160 px
@@ -67,8 +69,15 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Responsive layout foundation; reduced-motion respected; visible focus styles; skip link.
 - Vercel SPA rewrite (`vercel.json`) so direct links to pages work.
 
+### Phase 2 — Data pipeline (in progress, not complete)
+- Cricket logic: overs notation (`6.2` = 38 balls, invalid balls digit rejected), score parsing (runs and wickets independent), Result mapping (WON→WIN, LOST→LOSS, TIED→TIE, NO RESULT), blank/dash/zero/invalid distinction.
+- Layout parsing for Batting (header row 3, data row 5), Bowling and MatchHistory (header row 2, data row 4), with header validation. MatchHistory column J (Notes) is not part of the layout and is never read.
+- Refresh: per-season loading of the three CSVs; unchanged downloads skipped; quiet 5-minute refresh while visible; quiet updates shown on navigation; manual refresh shown immediately; last good data kept on failure; empty or header-broken data rejected.
+- Visible "Last updated" time and "Refresh data" control in the footer.
+- Tests: 72 passing, using synthetic CSVs built to the documented layout. **These are not yet real-data tests.**
+- Not done: tests against the six real published CSVs; cross-check of the published data against the spec; confirmation that the browser can fetch the Google CSV URLs (CORS).
+
 ### Not yet done (intentionally)
-- No CSV fetching, parsing, or data validation (Phase 2).
 - No statistics, match, or player content (Phases 3–5). Pages are placeholders.
 - No PWA manifest or icons (Phase 6).
 
@@ -99,4 +108,15 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Tests/checks run and results:** typecheck, lint, 18 unit/component tests, production build, 6 Playwright tests — all pass (see above).
 - **Deployment status:** Pushed to `main` as `dd42619`; Vercel production deployment READY (see Deployment status above).
 - **Known issues or blockers:** See above.
-- **Exact next step:** Owner confirms team name, `10s` column meaning, and palette. Then start Phase 2 (data pipeline): fetch the six CSVs, parse all layouts, validate, ignore Notes, add refresh and last-updated.
+
+
+### Phase 2 handoff (incomplete)
+
+- **Date:** 2026-12-27
+- **Phase/task:** Phase 2 — Data pipeline (code written; real-data verification pending)
+- **What changed:** Cricket logic helpers, layout-driven CSV parsing, refresh state machine, footer status and manual refresh control.
+- **Files created or modified:** `src/domain/cricket/*`, `src/data/**` (types, parsing, refresh), `src/components/layout/DataStatus.tsx`, `src/components/layout/Footer.tsx`, `src/App.tsx`, `src/vite-env.d.ts`, `src/test/csvBuilders.ts`, `src/test/setup.ts`, `src/styles/global.css`, `package.json` (papaparse 5.4.1, @types/papaparse 5.3.15).
+- **Tests/checks run and results:** typecheck pass; lint pass; 72 unit/component tests pass (synthetic layouts only); production build pass; 6 Playwright tests pass.
+- **Deployment status:** Not pushed to `main` yet. Phase 2 is on branch `phase-2-data-pipeline` until it passes real-data verification.
+- **Known issues or blockers:** Real published CSVs could not be downloaded from the build sandbox. The browser's ability to fetch the Google CSV URLs (CORS) is unverified.
+- **Exact next step:** Owner supplies the six published CSVs as files. Then: add them as real-data fixtures, run the parser against them, report any data anomalies, fix only genuine parser bugs, and then complete Phase 2 verification.

@@ -231,6 +231,45 @@ select {
   margin-top: 4px;
 }
 
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.data-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.data-status p {
+  margin: 0;
+}
+
+.data-error {
+  color: var(--text);
+}
+
+.text-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
