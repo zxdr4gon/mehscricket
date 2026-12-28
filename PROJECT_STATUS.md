@@ -84,7 +84,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Team name, palette, and logo resolution pending owner input (see above). Placeholders are clearly marked in code.
 - Playwright is pinned to `1.63.0` (exact) to match the browser installed in the build environment.
 - npm audit reports 8 vulnerabilities in dev dependencies (3 moderate, 2 high, 3 critical). Not yet reviewed; to be addressed before release.
-- Vercel deployment of this Phase 1 commit: not yet verified at time of writing (see Deployment status below).
+- Vercel deployment of commit `dd42619`: built and READY (deployment `dpl_C1oSohyTgChHdNTC6zEEJzb1cEEv`). The served HTML references the built JS and CSS. In-browser rendering on the live site has not been checked by hand.
 
 ### Deployment status
 - Vercel project `mehscricket` is linked to `zxdr4gon/mehscricket` (`main`).
@@ -97,6 +97,6 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **What changed:** Project scaffold, season configuration with six CSV URLs, header/nav/footer, theme system, season selector, placeholder pages, test and lint setup, Vercel rewrite.
 - **Files created or modified:** `package.json`, `package-lock.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `eslint.config.js`, `playwright.config.ts`, `vercel.json`, `.gitignore`, `index.html`, `public/brand/logo.png` (copy), `src/**`, `e2e/smoke.spec.ts`, `PROJECT_STATUS.md`, `CHANGELOG.md`.
 - **Tests/checks run and results:** typecheck, lint, 18 unit/component tests, production build, 6 Playwright tests — all pass (see above).
-- **Deployment status:** Pending push and Vercel verification.
+- **Deployment status:** Pushed to `main` as `dd42619`; Vercel production deployment READY (see Deployment status above).
 - **Known issues or blockers:** See above.
 - **Exact next step:** Owner confirms team name, `10s` column meaning, and palette. Then start Phase 2 (data pipeline): fetch the six CSVs, parse all layouts, validate, ignore Notes, add refresh and last-updated.
