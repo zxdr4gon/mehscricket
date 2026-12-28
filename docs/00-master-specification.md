@@ -52,18 +52,18 @@ The global header includes:
 - Dark/light theme toggle.
 - Primary navigation.
 
-The homepage uses a compact team identity area, season snapshot, analytics, recent matches, and player highlights. Do not create an oversized hero section.
+The homepage uses a team hero, season overview, top run scorers, top wicket takers, recent matches, and season records. The hero is a substantial navy band, revised by the owner on 2026-12-28 (see DECISIONS.md); it must not hide the data below the fold on phones.
 
 ## 5. Visual direction
 
 - Deep navy, near-black, and charcoal foundation.
-- Electric blue accent, used selectively and informed by the actual team palette.
+- Navy-blue accent informed by the actual team palette (proposed palette pending owner approval; see docs/03).
 - Crisp, readable typography and strong information hierarchy.
 - Precise spacing and restrained transitions.
 - Dark theme is the default.
 - Light theme must be deliberately designed, not produced by simply inverting colors.
 - Theme preference persists between visits.
-- Avoid glassmorphism, glowing borders, excessive gradients, generic AI-dashboard styling, and decorative animation.
+- Revised 2026-12-28 by owner request: navy gradient hero bands, a translucent (glass) header and phone tab bar, and a blurred modal backdrop are allowed. Still avoid glowing borders, decorative gradients on data, generic AI-dashboard styling, and decorative animation.
 - Existing team branding must remain recognizable. Do not redraw or replace the logo with an invented mark.
 
 ## 6. Seasons

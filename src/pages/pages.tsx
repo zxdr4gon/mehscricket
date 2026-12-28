@@ -24,18 +24,6 @@ function PlaceholderPage({ title }: PlaceholderPageProps) {
   );
 }
 
-export function HomePage() {
-  return <PlaceholderPage title="Home" />;
-}
-
-export function BattingPage() {
-  return <PlaceholderPage title="Batting" />;
-}
-
-export function BowlingPage() {
-  return <PlaceholderPage title="Bowling" />;
-}
-
 export function MatchesPage() {
   return <PlaceholderPage title="Matches" />;
 }

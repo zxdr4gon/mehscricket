@@ -4,7 +4,7 @@
 
 ## Current stage
 
-**Stage:** Phase 1 (Foundation) complete and deployed. Phase 2 (Data pipeline) is **code-complete and verified locally**, pending owner approval to merge. Real-data parsing is verified against the six published CSVs (copied as fixtures). Refresh behaviour (5-minute timer, manual refresh, last-good data) is verified in Chromium with the real fixtures. Temporary diagnostics page removed. Still open: confirm the Vercel preview loads the live sheets in a real browser (the sandbox cannot reach Google Sheets). Branch `phase-2-data-pipeline`; **not merged to `main`**. Phase 3 has not started.
+**Stage:** Phase 1 and Phase 2 complete and deployed. Phase 3 (Statistics pages) is implemented on branch `phase-3-statistics` (PR #3, open, not merged) and awaiting owner review. Phase 4 has not started.
 
 ## Project summary
 
@@ -41,7 +41,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 ## Configuration
 
 - **Season sources:** `src/config/seasons.ts`. Holds the six published CSV URLs (2026-27 and 2025-26). Default season is 2026-27.
-- **Team identity:** `src/config/team.ts`. The team name is a **placeholder** ("Team name (to be confirmed)").
+- **Team identity:** `src/config/team.ts`. The official team name is **Blue Demon Cricket** (confirmed by the owner, 2026-12-28).
 - **Logo:** original file `imgs/logo.png` (160×160 px, unchanged). A copy is served from `public/brand/logo.png`.
 
 ## Inputs still required from the owner
@@ -49,7 +49,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] GitHub repository available (`zxdr4gon/mehscricket`)
 - [x] Vercel project connected to the repository
 - [x] Published CSV URLs for all six season tabs supplied
-- [ ] Official team name confirmed
+- [x] Official team name confirmed: Blue Demon Cricket (2026-12-28)
 - [x] Real published CSVs supplied as files for Phase 2 verification (used as test fixtures only; the live site still reads the Google Sheets URLs)
 - [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below)
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined "Most boundaries" metric; see spec §6)
@@ -70,7 +70,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Responsive layout foundation; reduced-motion respected; visible focus styles; skip link.
 - Vercel SPA rewrite (`vercel.json`) so direct links to pages work.
 
-### Phase 2 — Data pipeline (in progress, not complete)
+### Phase 2 — Data pipeline (complete; merged to `main` in `61110a9`; deployed)
 - Cricket logic: overs notation (`6.2` = 38 balls, invalid balls digit rejected), score parsing (runs and wickets independent), Result mapping (WON→WIN, LOST→LOSS, TIED→TIE, NO RESULT), blank/dash/zero/invalid distinction.
 - Layout parsing for Batting (header row 3, data row 5), Bowling and MatchHistory (header row 2, data row 4), with header validation. MatchHistory column J (Notes) is not part of the layout and is never read.
 - Refresh: per-season loading of the three CSVs; unchanged downloads skipped; quiet 5-minute refresh while visible; quiet updates shown on navigation; manual refresh shown immediately; last good data kept on failure; empty or header-broken data rejected.
@@ -94,10 +94,36 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
   - Names with trailing spaces in source: "Eshan", "Murtuza" (trimmed on read).
   - `10s` column meaning still unconfirmed (evidence suggests innings with 10+ runs). Do not build boundary metrics from it.
   - Photo URLs point to an external GitHub repo; a failed photo falls back to initials.
-- Not done: confirming the preview deployment fetches the live URLs from a real browser on Vercel.
+- Live-sheet fetch was confirmed by the owner's browser diagnostics before the diagnostics page was removed. The sandbox cannot reach Google Sheets, so it has not been re-checked from the sandbox.
+
+### Visual redesign and homepage (2026-12-28; owner request, on `phase-3-statistics`)
+- Visual direction revised per owner request (see DECISIONS.md and docs/00 §5): navy gradient hero bands, translucent header and phone tab bar, richer cards. Both themes are designed separately. The palette is PROPOSED from the original Blue Demon Cricket site and is pending owner approval.
+- Homepage built (pulled forward from Phase 4 at owner request): team hero and season record, season overview, top run scorers, top wicket takers, recent matches, season records. Only existing pipeline data is used. Match detail pages and player profiles remain Phase 4.
+- Stats pages: instructional helper text removed; sort arrows on every heading. Data explanations kept (boundaries note, team bowling footnote).
+- Open for owner: approve the palette. The official team name is now Blue Demon Cricket.
+- Visual check: desktop and phone, dark and light, all three pages, after the redesign.
+
+### Phase 3 — Statistics pages (implemented; awaiting review on `phase-3-statistics`; not merged)
+- Batting page: season overview (total runs, highest score); leaderboards (most runs, best average, best strike rate, most boundaries); full sortable table; charts (runs distribution, runs versus strike rate).
+- Bowling page: season overview (total wickets; team bowling average, economy and strike rate calculated from raw season totals of runs conceded, wickets and balls, only when every player row has valid values); leaderboards (most wickets, best average, best economy, best strike rate); full sortable table; charts (wickets distribution, wickets versus economy).
+- Spreadsheet averages, strike rates and economy are shown as supplied. Team bowling figures (average = runs ÷ wickets; economy = runs ÷ (balls ÷ 6); strike rate = balls ÷ wickets) are calculated from raw totals, never by averaging player figures. 2026-27: 157 runs, 18 wickets, 138 balls (23.0 overs) → 8.72, 6.83, 7.67. 2025-26: not calculated, because Anas, Kris and Rishi have blank runs, wickets and balls in the source; the page names them.
+- No team batting average or strike rate is shown (owner decision, 2026-12-28): the source has no valid aggregate basis for them in the current sheet.
+- Blank fours or sixes are unavailable, not zero. A blank value is never inferred. Boundary values are never estimated.
+- Most boundaries = fours plus sixes only, for players with both values recorded (note on the page says how many players qualify). The 10s column is shown separately and excluded until its meaning is confirmed.
+- Sorting: first click sorts best first, a second click reverses; missing values stay at the bottom in both directions; the table scrolls sideways inside its own box on phones.
+- Leaderboards: keep the current behaviour and explanation. No qualification thresholds; players with no valid value are left out; ties ordered by name.
+- Charts use Recharts 3.11.3 (pinned). Charts with fewer than 2 valid points show an explanation instead.
+- The statistics pages load on demand, keeping the first-visit bundle at about 60 KB gzipped (Recharts is about 134 KB gzipped and loads only on those two pages).
+- Visual check: desktop dark and light (batting and bowling), phone dark (bowling), taken before the team bowling tiles were added. The team bowling tiles have not been visually re-checked.
+- Tests: 198 unit/component tests across 17 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
+- Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually on desktop and one phone profile only, not on real devices.
+
+### Open decisions for the owner (Phase 3)
+- None for Phase 3. Owner decisions applied: blank 4s/6s unavailable; leaderboard behaviour kept; no inferred boundary values; team-level averages and strike rates omitted.
+- The 10s column meaning (still open from Phase 2).
 
 ### Not yet done (intentionally)
-- No statistics, match, or player content (Phases 3–5). Pages are placeholders.
+- No match, homepage, or player content (Phases 4–5). Home, Matches and Players remain placeholders.
 - No PWA manifest or icons (Phase 6).
 
 ### Tests and checks run (local)
@@ -129,13 +155,19 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **Known issues or blockers:** See above.
 
 
-### Phase 2 handoff (incomplete)
+### Phase 2 handoff (complete)
 
-- **Date:** 2026-12-27
-- **Phase/task:** Phase 2 — Data pipeline (real-data parsing verified; deployed-browser verification and cleanup pending)
-- **What changed:** Header aliases for real sheets; matches newest-first helper; consistency checks; real-data fixtures and tests; browser refresh tests; temporary diagnostics page removed; ESLint now covers `e2e/` TypeScript.
-- **Files created or modified:** `src/domain/cricket/{consistency,matches}.ts` (+ tests), `src/data/parsing/{layouts,parseSeason}.ts` (+ tests), `src/data/parsing/realData.test.ts`, `src/data/fixtures/real/*.csv`, `e2e/refresh.spec.ts`, `eslint.config.js`, `src/App.tsx` (diagnostics route and import removed), `src/styles/global.css` (diagnostics styles removed), `src/pages/DiagnosticsPage.tsx` (deleted), `PROJECT_STATUS.md`, `CHANGELOG.md`.
-- **Tests/checks run and results (final run, this commit):** typecheck pass; lint pass; 112 unit/component/real-data tests pass across 11 files; production build pass; 22 Playwright tests pass (desktop and mobile profiles).
-- **Deployment status:** Not merged to `main`. Branch `phase-2-data-pipeline` is pushed; Vercel creates a preview from it.
-- **Known issues or blockers:** Data anomalies listed above await owner review. Refresh behaviour is verified in Chromium with fixture data, not the live sheets. The sandbox cannot reach Google Sheets, so the live fetch is confirmed only by the owner's earlier browser diagnostics.
-- **Exact next step:** Owner approves merging `phase-2-data-pipeline` into `main`. After merge, confirm the production deployment loads the live sheets. Phase 3 does not start until the owner approves this phase.
+- **Date:** 2026-12-28
+- **Phase/task:** Phase 2 — Data pipeline. Complete. Merged to `main` via PR #1 (`1fe1755`) and PR #2 (`61110a9`). Production deployment `dpl_3vniuoJGq6tAFHGqq1EUSGueqLFS` READY.
+- **What changed:** Real-data parsing, refresh behaviour, header aliases, consistency checks, newest-first matches, browser refresh tests. Temporary diagnostics page removed.
+- **Tests/checks (final Phase 2 run):** typecheck, lint, 112 unit/component/real-data tests (11 files), production build, 22 Playwright tests (desktop and mobile profiles).
+- **Known issues carried forward:** Data anomalies listed above await owner review. The live-sheet fetch could not be re-checked from the sandbox.
+- **Next:** Phase 3 — see the Phase 3 handoff below.
+
+### Phase 3 handoff
+
+- **Date:** 2026-12-28
+- **Phase/task:** Phase 3 — Statistics pages (Batting and Bowling), implemented on `phase-3-statistics`, PR #3 open.
+- **What changed:** Stats domain logic (`src/domain/cricket/{stats,sorting,charts,format}.ts`), components (`src/components/stats/*`), `BattingPage.tsx`, `BowlingPage.tsx`, lazy loading in `App.tsx`, stats styles in `global.css`, Recharts 3.11.3, `e2e/stats.spec.ts` and `e2e/support/sheets.ts`. Owner decisions applied: no team batting average/strike rate; blank boundaries stay unavailable. Team bowling average/economy/strike rate added from raw totals (2026-27 only; 2025-26 left out, see Phase 3 notes).
+- **Tests/checks (final run):** typecheck, lint, 198 unit/component tests (17 files), production build, 40 Playwright tests (desktop and Pixel 7).
+- **Next step:** Owner reviews the preview and PR #3 and approves before merge. Phase 4 does not start until Phase 3 is approved.

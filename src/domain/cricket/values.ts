@@ -35,3 +35,8 @@ export function parseNumber(raw: string, kind: 'integer' | 'decimal'): ParsedVal
 export function displayValue<T>(parsed: ParsedValue<T>): string {
   return parsed.kind === 'value' ? parsed.text : '-';
 }
+
+/** The number for a valid value, or null for blank, "-" and invalid cells. Never zero by default. */
+export function valueOrNull<T>(parsed: ParsedValue<T>): T | null {
+  return parsed.kind === 'value' ? parsed.value : null;
+}

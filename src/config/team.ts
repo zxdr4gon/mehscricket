@@ -1,8 +1,7 @@
 /**
- * Team identity. The official team name is NOT yet confirmed by the owner.
- * Replace the placeholder below once the owner confirms the name.
+ * Team identity. The official team name is Blue Demon Cricket (confirmed by the owner, 2026-12-28).
  */
 export const TEAM = {
-  name: 'Team name (to be confirmed)',
+  name: 'Blue Demon Cricket',
   logoSrc: '/brand/logo.png',
 } as const;

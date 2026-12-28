@@ -1,59 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
-
-/**
- * Browser tests for refresh behaviour. The six Google Sheets requests are intercepted and answered
- * with the real fixture CSVs (src/data/fixtures/real), so the tests never depend on the network.
- * The Playwright clock is used to move past the five-minute refresh interval.
- */
-
-const FILES_BY_GID: Record<string, string> = {
-  '960895682': 'batting-2026-27.csv',
-  '1022493287': 'bowling-2026-27.csv',
-  '1521760675': 'matches-2026-27.csv',
-  '1041989768': 'batting-2025-26.csv',
-  '1051296080': 'bowling-2025-26.csv',
-  '226347194': 'matches-2025-26.csv',
-};
-/** Line number of each sheet's header row (rows before it are kept when emptying a sheet). */
-const HEADER_LINES: Record<string, number> = {
-  'batting-2026-27.csv': 3,
-  'bowling-2026-27.csv': 2,
-  'matches-2026-27.csv': 2,
-};
-
-type Mode = 'normal' | 'changed' | 'empty' | 'fail';
-
-interface Harness {
-  mode: Mode;
-  counts: Record<string, number>;
-}
-
-async function serveSheets(page: Page): Promise<Harness> {
-  const harness: Harness = { mode: 'normal', counts: {} };
-  await page.route(
-    (url) => url.hostname === 'docs.google.com' && url.searchParams.has('output'),
-    async (route) => {
-      const url = new URL(route.request().url());
-      const file = FILES_BY_GID[url.searchParams.get('gid') ?? ''];
-      if (!file) return route.fulfill({ status: 404, body: 'unknown sheet' });
-      harness.counts[file] = (harness.counts[file] ?? 0) + 1;
-      const headers = { 'access-control-allow-origin': '*', 'content-type': 'text/csv' };
-      if (harness.mode === 'fail') {
-        return route.fulfill({ status: 500, headers, body: 'server error' });
-      }
-      let body = readFileSync(new URL(`../src/data/fixtures/real/${file}`, import.meta.url), 'utf8');
-      if (harness.mode === 'empty') {
-        body = body.split(/\r?\n/).slice(0, HEADER_LINES[file]).join('\n');
-      }
-      if (harness.mode === 'changed' && file === 'batting-2026-27.csv') {
-        body = body.replace('Zain', 'Zayn');
-      }
-      return route.fulfill({ status: 200, headers, body });
-    },
-  );
-  return harness;
-}
+import { expect, test } from '@playwright/test';
+import { serveSheets } from './support/sheets';
 
 const WITH_DATA_MESSAGE = "We couldn't update the figures just now. Showing the last loaded figures.";
 const INCOMPLETE_MESSAGE = 'The new figures were incomplete, so the last loaded figures are still shown.';
@@ -148,7 +94,7 @@ test('if the first load fails, the page says so and offers a retry', async ({ pa
   const harness = await serveSheets(page);
   harness.mode = 'fail';
   await page.goto('/');
-  await expect(page.getByRole('alert')).toHaveText(NO_DATA_MESSAGE);
+  await expect(page.locator('main').getByRole('alert')).toContainText(NO_DATA_MESSAGE);
   await expect(page.getByText('Statistics unavailable')).toBeVisible();
   harness.mode = 'normal';
   await page.getByRole('button', { name: 'Refresh data' }).click();
