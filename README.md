@@ -23,7 +23,7 @@ This repository contains the approved product and implementation specification f
 ## Before implementation
 
 The owner will provide:
-- The existing team logo (preferably PNG or SVG).
+- The existing team logo (preferably PNG or SVG) or it will be in `imgs/logo.png`
 - Any known official team color codes, if available.
 - Any optional team assets or player photos they want included.
 - The GitHub repository and Vercel project setup, following Claude's instructions.
