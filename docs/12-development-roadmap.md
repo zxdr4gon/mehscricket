@@ -45,22 +45,21 @@ Acceptance: all six CSVs parse correctly; invalid data does not crash app; tests
 
 Acceptance: figures match source values; sorting and chart logic verified.
 
-## Phase 4 — Matches and homepage
+## Phase 4 — Matches, players and homepage (revised 2026-12-28)
 
-- Match cards and filters.
-- Homepage snapshot and four charts.
+- Match cards, filters, reverse-order control.
+- Match detail pages (team totals; no individual scorecards: not in the sources).
+- Player directory, search and sort; player profile overlay (batting, bowling, catches).
+- Homepage four charts.
 - Empty and malformed-data states.
 
-Acceptance: result labels and score/overs behavior match specification.
+Acceptance: result labels and score/overs match the specification; selected-season data only; no player comparisons.
 
-## Phase 5 — Players and comparison
+## Phase 5 — Player comparison
 
-- Alphabetical directory.
-- Photo loading and initials fallback.
-- Player profile overlay.
 - Two-player comparison.
 
-Acceptance: selected-season data only; modal and comparison behavior tested.
+Acceptance: selected-season data only; comparison behavior tested. (Directory, photos and profile overlay moved to Phase 4.)
 
 ## Phase 6 — PWA and polish
 

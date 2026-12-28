@@ -9,7 +9,7 @@ Order:
    - Runs scored per match, chronological.
    - Wickets taken per match, from opponent wickets in the opponent score.
    - Match results distribution: wins, losses, ties, no results.
-   - Runs scored versus runs conceded by match.
+   - Runs scored versus runs conceded by match (grouped bars, chronological).
 4. Recent match cards.
 5. Player highlights.
 
@@ -41,7 +41,8 @@ Default full-table sort is most wickets first.
 - Date, opponent, result, team score and overs, opponent score and overs.
 - Filters: All, Wins, Losses, Ties, No Results.
 - Control to reverse chronological order.
-- No match detail route or individual scorecard.
+- Match detail route per match (owner-approved 2026-12-28): team totals, result, overs, and a data-quality note where the two seasons' sheets record the same match differently.
+- No individual scorecard: the sources do not record player figures per match, so none are shown or inferred.
 - Do not display or derive Home/Away from the excluded Notes column.
 
 ## Players

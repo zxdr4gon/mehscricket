@@ -91,3 +91,14 @@ The detailed specifications remain the primary source for implementation require
 - Instructional helper text is removed from the final UI. Data explanations (for example the boundaries note and the team bowling footnote) stay.
 - Team batting average and strike rate remain omitted. Team bowling average, economy and strike rate are calculated from raw season totals only when every player row is valid.
 
+## 2026-12-28 — Phase 4 approved scope (owner)
+
+- Scope: match cards and filters; match detail pages; player directory, search, sort and profile overlay; homepage four charts. Player comparison stays in Phase 5.
+- No individual scorecards: the sources do not record player figures per match. Nothing is inferred from season totals.
+- Conflicting matches across seasons: each season is shown exactly as its own sheet records it. Nothing is chosen or changed. A data-quality note appears on the affected match detail page and shows the other season's record.
+- Photos: GitHub `/blob/` image links are converted to raw image URLs at display time only. The Google Sheets are not modified. Initials are the fallback if an image fails to load.
+- Player roles are labelled from recorded data only: Batting, Bowling, or Batting & Bowling. A tab a player appears in is not a permanent role.
+- Match URLs: date plus opponent slug, with a suffix for collisions.
+- Homepage charts: runs scored per match; wickets taken per match; results distribution; runs scored versus runs conceded by match (grouped bars, chronological).
+- Season switching updates the directory, any open profile, and match pages consistently.
+
