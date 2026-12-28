@@ -1,0 +1,82 @@
+# Project Decision Log
+
+This file records approved product and technical decisions. It is a durable reference, not a list of suggestions. Do not reverse or reinterpret a decision without asking the user and receiving explicit approval.
+
+The detailed specifications remain the primary source for implementation requirements. This file captures the major decisions that are especially important to preserve.
+
+## Product scope
+
+- Build for one existing cricket team only.
+- This is a new, standalone project. Do not reuse or replace features from the user's other cricket website.
+- The site is public and read-only. No visitor accounts, login, or editing.
+- The focus is cricket statistics, analytics, player profiles, match history, and meaningful visualizations.
+
+## Design and navigation
+
+- Visual direction: restrained premium sports analytics, called “Midnight Analytics.”
+- Dark theme is the default; a deliberately designed light theme is also required.
+- Use the team's existing official name, logo, and colors. Do not invent or redesign its identity.
+- Main navigation: Home, Batting, Bowling, Matches, Players.
+- No Records page.
+- No global search, player search, table search, or opponent search.
+- Players are shown alphabetically. Selecting a player opens a large scrollable overlay/modal; it does not navigate to a separate profile page.
+- Missing or broken player photos use an initials avatar.
+
+## Seasons and statistics
+
+- The global season selector controls all season-dependent pages and player statistics.
+- Only configured seasons appear.
+- Do not show career aggregates, season-by-season player progression, or cross-season aggregate statistics.
+- No leaderboard qualification thresholds at launch.
+- Batting and bowling pages include overview metrics, leaderboards, and full sortable statistics tables.
+- Player comparison is for two players and uses direction-aware comparisons. Missing or incomparable values are neutral.
+- Catches are included in player profiles and comparisons; there is no separate Fielding page.
+- Do not fabricate missing statistics or display undefined calculations as numeric values.
+
+## Matches and cricket-specific logic
+
+- Match cards are ordered newest first by default.
+- Match filters: All, Wins, Losses, Ties, No Results.
+- The spreadsheet Result field is authoritative. Do not infer or overwrite a result from the scores.
+- Support ties and no-results even if current data does not contain them.
+- Do not build individual player match scorecards; the source data does not provide them.
+- Match Notes column J must not be mapped, interpreted, displayed, searched, or used.
+- Overs are cricket notation, not decimal numbers: `9.2` means 9 overs and 2 balls. Convert to balls for sorting/calculations where required.
+- Spreadsheet precomputed batting average, strike rate, bowling economy, bowling average, and bowling strike rate are authoritative. Use supplied values; do not silently replace them with recalculated values.
+- Blank, dash, and zero have distinct meanings. Follow the data specification and do not treat them as interchangeable.
+
+## Data and refresh
+
+- Google Sheets is the source of truth.
+- Publish all six configured season tabs as CSVs.
+- The site refreshes data quietly about every five minutes while active, with a manual refresh option and a last-updated timestamp.
+- Validate incoming data before replacing the last successfully loaded dataset.
+- On fetch failure, preserve the last good dataset and show a friendly message/retry option.
+- The site ignores MatchHistory column J even though the published CSV contains it.
+
+## PWA, hosting, and stack
+
+- Deliver a responsive website and installable PWA from the same React project.
+- Offline statistics support is explicitly rejected. Statistics require an internet connection.
+- GitHub + Vercel is the approved hosting/deployment direction.
+- Start with the Vercel-provided domain; custom domain is optional later.
+- Approved stack: React, TypeScript, Vite, custom CSS, Recharts, Papa Parse, Lucide icons.
+- Avoid unnecessary Next.js complexity, a database, and heavy animation libraries.
+
+## Quality and delivery
+
+- Testing stack: Vitest, React Testing Library, Playwright, TypeScript checks, ESLint.
+- Test data parsing, cricket calculations/formatting, season switching, comparisons, sorting, filters, themes, mobile layouts, PWA installation, and failed refresh behavior.
+- Support the agreed current stable browsers listed in the master specification.
+- Prioritize accessibility, responsive behavior, performance, and clear error/empty states.
+- Do not call the project complete until the launch criteria in the specification have passed.
+
+## Working with the user
+
+- The user is not expected to edit code manually.
+- Give exact, numbered, beginner-friendly instructions whenever the user must perform a manual action or upload a file.
+- Name the exact file and destination, explain the clicks/commands, and state what success should look like.
+- Prefer complete replacement files over partial code snippets.
+- Work in phases and verify each phase before moving on.
+- Do not assume that a file was uploaded, a setting was changed, a test passed, or a deployment succeeded. Verify it.
+- If repository access or an external integration is unavailable, explain the limitation and give the user the simplest exact workaround.
