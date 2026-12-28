@@ -10,6 +10,8 @@ export interface ColumnSpec {
   letter: string;
   /** Expected header text in the header row (compared case-insensitively). */
   label: string;
+  /** Other header texts accepted for the same column (the spreadsheet's actual wording). */
+  aliases?: readonly string[];
   /** Internal field name used by the parser. */
   field: string;
 }
@@ -37,7 +39,7 @@ export const BATTING_LAYOUT: SheetLayout = {
     { letter: 'L', label: '10s', field: 'tens' },
     { letter: 'M', label: 'HS', field: 'highScore' },
     { letter: 'N', label: 'Catches', field: 'catches' },
-    { letter: 'O', label: 'Photo URL', field: 'photoUrl' },
+    { letter: 'O', label: 'Photo URL', aliases: ['Photo'], field: 'photoUrl' },
   ],
 };
 
@@ -51,7 +53,7 @@ export const BOWLING_LAYOUT: SheetLayout = {
     { letter: 'E', label: 'Wickets', field: 'wickets' },
     { letter: 'F', label: 'Balls', field: 'balls' },
     { letter: 'G', label: 'Overs', field: 'overs' },
-    { letter: 'H', label: 'Runs conceded', field: 'runsConceded' },
+    { letter: 'H', label: 'Runs conceded', aliases: ['Runs'], field: 'runsConceded' },
     { letter: 'I', label: 'Economy', field: 'economy' },
     { letter: 'J', label: 'Ave', field: 'average' },
     { letter: 'K', label: 'S/R', field: 'strikeRate' },

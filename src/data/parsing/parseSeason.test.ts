@@ -204,3 +204,30 @@ describe('parseSeasonDataset', () => {
     expect(dataset.loadedAt).toBe('2026-12-27T21:40:00.000Z');
   });
 });
+
+describe('header aliases used by the real spreadsheets', () => {
+  it('accepts "Photo" as the batting photo column', () => {
+    const csv = sheetCsv({
+      ...headerCells(BATTING_LAYOUT),
+      O3: 'Photo',
+      ...rowCells(5, { B: 'Alias Photo', C: '1', D: '1', E: '5', O: 'https://example.com/p.jpg' }),
+    });
+    const [record] = parseBattingSheet(csv, []);
+    expect(record.photoUrl).toBe('https://example.com/p.jpg');
+  });
+
+  it('accepts "Runs" as the bowling runs-conceded column', () => {
+    const csv = sheetCsv({
+      ...headerCells(BOWLING_LAYOUT),
+      H2: 'Runs',
+      ...rowCells(4, { B: 'Alias Runs', C: '1', D: '1', E: '1', F: '6', G: '1', H: '7' }),
+    });
+    const [record] = parseBowlingSheet(csv, []);
+    expect(record.runsConceded).toMatchObject({ kind: 'value', value: 7 });
+  });
+
+  it('still rejects a header that matches neither the label nor an alias', () => {
+    const csv = sheetCsv({ ...headerCells(BOWLING_LAYOUT), H2: 'Conceded' });
+    expect(() => parseBowlingSheet(csv, [])).toThrow(SheetFormatError);
+  });
+});

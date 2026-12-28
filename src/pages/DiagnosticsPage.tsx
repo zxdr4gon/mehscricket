@@ -5,87 +5,123 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { SEASONS } from '../config/seasons';
-import { parseBattingSheet, parseBowlingSheet, parseMatchesSheet } from '../data/parsing/parseSeason';
-import type { DataIssue, SheetName } from '../data/types';
+import { battingConsistency, bowlingConsistency, type ConsistencyNote } from '../domain/cricket/consistency';
+import {
+  parseBattingSheet,
+  parseBowlingSheet,
+  parseMatchesSheet,
+} from '../data/parsing/parseSeason';
+import type { DataIssue, MatchRecord } from '../data/types';
 
 type SourceKey = 'batting' | 'bowling' | 'matches';
 
-interface FetchReport {
+interface SourceReport {
   seasonId: string;
   sheet: SourceKey;
   url: string;
   httpStatus: number | null;
   bytes: number | null;
   fetchError: string | null;
+  rawText: string;
   parsedRows: number | null;
   parseError: string | null;
-  issueCount: number;
   issues: DataIssue[];
+  consistency: ConsistencyNote[];
+  dateRange: { min: string; max: string; byMonth: Record<string, number> } | null;
   sample: string;
 }
 
-const PARSERS: Record<SourceKey, (text: string, issues: DataIssue[]) => unknown[]> = {
-  batting: parseBattingSheet,
-  bowling: parseBowlingSheet,
-  matches: parseMatchesSheet,
-};
-
-const SHEET_LABEL: Record<SourceKey, SheetName> = {
-  batting: 'batting',
-  bowling: 'bowling',
-  matches: 'matches',
-};
-
-async function checkSource(seasonId: string, sheet: SourceKey, url: string): Promise<FetchReport> {
-  const base: FetchReport = {
+async function checkSource(seasonId: string, sheet: SourceKey, url: string): Promise<SourceReport> {
+  const report: SourceReport = {
     seasonId,
     sheet,
     url,
     httpStatus: null,
     bytes: null,
     fetchError: null,
+    rawText: '',
     parsedRows: null,
     parseError: null,
-    issueCount: 0,
     issues: [],
+    consistency: [],
+    dateRange: null,
     sample: '',
   };
-  let text: string;
+
   try {
     const response = await fetch(url);
-    base.httpStatus = response.status;
+    report.httpStatus = response.status;
     if (!response.ok) {
-      base.fetchError = `HTTP ${response.status}`;
-      return base;
+      report.fetchError = `HTTP ${response.status}`;
+      return report;
     }
-    text = await response.text();
-    base.bytes = new TextEncoder().encode(text).length;
+    report.rawText = await response.text();
+    report.bytes = new TextEncoder().encode(report.rawText).length;
   } catch (error) {
-    base.fetchError =
-      error instanceof Error ? `${error.name}: ${error.message}` : String(error);
-    return base;
+    report.fetchError = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    return report;
   }
 
   const issues: DataIssue[] = [];
   try {
-    const records = PARSERS[sheet](text, issues);
-    base.parsedRows = records.length;
-    base.sample = JSON.stringify(records.slice(0, 2), null, 2).slice(0, 2500);
+    if (sheet === 'batting') {
+      const records = parseBattingSheet(report.rawText, issues);
+      report.parsedRows = records.length;
+      report.consistency = records.flatMap(battingConsistency);
+      report.sample = JSON.stringify(records.slice(0, 2), null, 2).slice(0, 2500);
+    } else if (sheet === 'bowling') {
+      const records = parseBowlingSheet(report.rawText, issues);
+      report.parsedRows = records.length;
+      report.consistency = records.flatMap(bowlingConsistency);
+      report.sample = JSON.stringify(records.slice(0, 2), null, 2).slice(0, 2500);
+    } else {
+      const records: MatchRecord[] = parseMatchesSheet(report.rawText, issues);
+      report.parsedRows = records.length;
+      const dates = records.map((r) => r.date).filter((d): d is string => d !== null).sort();
+      const byMonth: Record<string, number> = {};
+      for (const date of dates) {
+        const month = date.slice(0, 7);
+        byMonth[month] = (byMonth[month] ?? 0) + 1;
+      }
+      report.dateRange = dates.length
+        ? { min: dates[0], max: dates[dates.length - 1], byMonth }
+        : null;
+      report.sample = JSON.stringify(records.slice(0, 2), null, 2).slice(0, 2500);
+    }
   } catch (error) {
-    base.parseError = error instanceof Error ? error.message : String(error);
+    report.parseError = error instanceof Error ? error.message : String(error);
   }
-  base.issues = issues.slice(0, 50);
-  base.issueCount = issues.length;
-  return base;
+  report.issues = issues;
+  return report;
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className="text-button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+        } catch {
+          setCopied(false);
+        }
+      }}
+    >
+      {copied ? 'Copied' : 'Copy raw CSV'}
+    </button>
+  );
 }
 
 export function DiagnosticsPage() {
-  const [reports, setReports] = useState<FetchReport[] | null>(null);
+  const [reports, setReports] = useState<SourceReport[] | null>(null);
   const [running, setRunning] = useState(false);
 
   const run = useCallback(async () => {
     setRunning(true);
-    const jobs: Promise<FetchReport>[] = [];
+    const jobs: Promise<SourceReport>[] = [];
     for (const season of SEASONS) {
       for (const sheet of ['batting', 'bowling', 'matches'] as const) {
         jobs.push(checkSource(season.id, sheet, season.sources[sheet]));
@@ -102,9 +138,7 @@ export function DiagnosticsPage() {
   return (
     <section aria-labelledby="page-title">
       <h1 id="page-title" className="page-title">Diagnostics (temporary)</h1>
-      <p className="page-meta">
-        Fetches each published CSV from the browser and runs the Phase 2 parsers. Read-only.
-      </p>
+      <p className="page-meta">Read-only checks of the six live CSVs. Remove before Phase 2 is finalised.</p>
       <button type="button" className="text-button" onClick={() => void run()} disabled={running}>
         {running ? 'Running…' : 'Run again'}
       </button>
@@ -112,24 +146,18 @@ export function DiagnosticsPage() {
       {reports?.map((r) => (
         <div key={`${r.seasonId}-${r.sheet}`} className="placeholder-card diag-card">
           <h2>
-            {r.seasonId} · {SHEET_LABEL[r.sheet]}
+            {r.seasonId} · {r.sheet}
           </h2>
           <p>
             <strong>Fetch:</strong>{' '}
             {r.fetchError ? `FAILED: ${r.fetchError}` : `OK (HTTP ${r.httpStatus}, ${r.bytes} bytes)`}
           </p>
-          {r.fetchError && (
-            <p className="muted">
-              A TypeError here usually means the browser blocked the response (CORS) or the network
-              failed. HTTP errors show the status code.
-            </p>
-          )}
           <p>
             <strong>Parse:</strong>{' '}
             {r.parseError ? `FAILED: ${r.parseError}` : r.parsedRows === null ? '—' : `${r.parsedRows} records`}
           </p>
           <p>
-            <strong>Issues:</strong> {r.issueCount}
+            <strong>Validation issues:</strong> {r.issues.length}
           </p>
           {r.issues.length > 0 && (
             <ul className="diag-issues">
@@ -140,7 +168,43 @@ export function DiagnosticsPage() {
               ))}
             </ul>
           )}
+          {r.sheet !== 'matches' && (
+            <p>
+              <strong>Consistency notes (precomputed stats, not changed):</strong> {r.consistency.length}
+            </p>
+          )}
+          {r.consistency.length > 0 && (
+            <ul className="diag-issues">
+              {r.consistency.map((note, i) => (
+                <li key={i}>
+                  row {note.row} {note.player} · {note.check}: {note.detail}
+                </li>
+              ))}
+            </ul>
+          )}
+          {r.dateRange && (
+            <div>
+              <p>
+                <strong>Date range:</strong> {r.dateRange.min} to {r.dateRange.max}
+              </p>
+              <p>
+                <strong>Matches per month:</strong>{' '}
+                {Object.entries(r.dateRange.byMonth)
+                  .map(([month, count]) => `${month}: ${count}`)
+                  .join(' · ')}
+              </p>
+            </div>
+          )}
           {r.sample && <pre className="diag-sample">{r.sample}</pre>}
+          {r.rawText && (
+            <details>
+              <summary>Raw CSV ({r.rawText.length} characters)</summary>
+              <div className="diag-copy">
+                <CopyButton text={r.rawText} />
+              </div>
+              <pre className="diag-sample">{r.rawText}</pre>
+            </details>
+          )}
           <p className="muted diag-url">{r.url}</p>
         </div>
       ))}

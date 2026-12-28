@@ -30,7 +30,8 @@ export class SheetFormatError extends Error {
 export function validateHeaders(rows: string[][], layout: SheetLayout, sheetName: string): void {
   for (const column of layout.columns) {
     const found = cellAt(rows, layout.headerRow, column.letter);
-    if (normalizeLabel(found) !== normalizeLabel(column.label)) {
+    const accepted = [column.label, ...(column.aliases ?? [])].map(normalizeLabel);
+    if (!accepted.includes(normalizeLabel(found))) {
       throw new SheetFormatError(
         `${sheetName}: expected "${column.label}" in ${column.letter}${layout.headerRow}, found "${found.trim()}"`,
       );
