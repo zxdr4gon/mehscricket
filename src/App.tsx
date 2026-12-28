@@ -11,6 +11,8 @@ import {
   NotFoundPage,
   PlayersPage,
 } from './pages/pages';
+// TEMPORARY: Phase 2 verification only. Remove before Phase 2 is finalised.
+import { DiagnosticsPage } from './pages/DiagnosticsPage';
 
 export default function App() {
   return (
@@ -51,6 +53,9 @@ function renderPage(path: string) {
       return <MatchesPage />;
     case '/players':
       return <PlayersPage />;
+    // TEMPORARY: Phase 2 verification only.
+    case '/diagnostics':
+      return <DiagnosticsPage />;
     default:
       return <NotFoundPage />;
   }
