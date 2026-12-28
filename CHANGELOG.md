@@ -12,8 +12,10 @@ A chronological record of meaningful project changes. Add new entries at the top
 - Accepted the real sheet headers `Photo` (Batting) and `Runs` (Bowling) as aliases of the internal fields.
 - Added report-only precomputed-stat consistency checks and newest-first match ordering (dates shown as supplied).
 - Added the six real published CSVs as test fixtures and real-data tests. All six parse with zero validation issues; record counts match the sheets.
-- Added a temporary `/diagnostics` page (not in navigation) for verifying live fetching. To be removed before Phase 2 closes.
-- Tests: 112 passing across 11 files. Browser verification of refresh and last-good behaviour is still pending.
+- Added browser tests for refresh behaviour (5-minute timer, manual refresh, unchanged/changed data, failed and empty refreshes keeping last good data, first-load failure and retry) using the real fixture CSVs.
+- Removed the temporary `/diagnostics` page, its route, and its styles.
+- Fixed ESLint so TypeScript files in `e2e/` are linted.
+- Tests: 112 unit/component tests and 22 Playwright tests passing.
 
 ### Phase 1 — Foundation (2026-12-27)
 - Added React + TypeScript + Vite project with custom CSS, Lucide icons, and placeholder pages.
