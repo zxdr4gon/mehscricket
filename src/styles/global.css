@@ -1378,14 +1378,19 @@ p {
 
 /* ---------- Player comparison (Phase 5) ---------- */
 .compare-entry {
-  margin: 12px 0 0;
+  margin: 12px 0 20px;
+}
+
+.compare-entry a {
+  display: inline-block;
+  text-decoration: none;
 }
 
 .compare-selectors {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
   margin-top: 20px;
 }
 
@@ -1519,6 +1524,7 @@ p {
 .compare-from-profile {
   display: inline-block;
   margin-top: 12px;
+  text-decoration: none;
 }
 
 @media (max-width: 640px) {
