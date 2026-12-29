@@ -278,14 +278,27 @@ If the Photo URL is blank, invalid, inaccessible, or the image fails to load, sh
 
 ## 13. Player comparison
 
-- Compare exactly two players in a side-by-side layout.
-- Both players can be changed by the visitor.
-- Show all available selected-season statistics.
-- Green highlight the better value only when comparison is meaningful.
-- Equal values are neutral.
-- Missing or incomparable values receive no highlight.
-- Undefined bowling values are not better than defined values.
-- Catches are included.
+- Compare exactly two players, side by side. The same player cannot occupy both slots.
+- Entry points: a "Compare" link on the Players page and a compare action on each player profile. There is no separate navigation tab.
+- Route: `/compare` with the two players in the URL (`?a=<player key>&b=<player key>`), so comparisons are shareable and survive reloads.
+- Either player can be changed at any time. A swap control exchanges the two players, and a clear control empties one or both slots.
+- Duplicate names are shown with plain numbered labels ("Ali", "Ali 2"), with no explanatory text.
+- Reuse the existing player photo, with the initials fallback.
+- Desktop: two aligned player columns with the statistic label between the values of each row.
+- Mobile: the two selectors stack, and each statistic row keeps its two values side by side with the label between them.
+- Sections, in order: Batting, Bowling, Fielding (Catches only). Fielding is never merged into Batting.
+- Batting statistics: Matches, Innings, Runs, Balls, Strike rate, Average, Not outs, Highest score, Fours, Sixes.
+- Bowling statistics: Matches, Innings, Wickets, Overs, Runs conceded, Economy, Average, Strike rate.
+- The 10s column is excluded until its meaning is confirmed. Boundaries are never combined.
+- Matches and Innings are always visible, so small samples are clear.
+- Values are the spreadsheet's supplied figures. Averages, strike rates and economy are never recalculated.
+- Favourable-value indicator: subtle, applied only when both values are valid, numeric and different. Higher is better for Runs, Batting average, Batting strike rate, Highest score, Fours, Sixes, Catches and Wickets. Lower is better for Bowling average, Economy and Bowling strike rate.
+- No indicator for volume or neutral statistics: Matches, Innings, Balls, Overs, Runs conceded, Not outs.
+- Equal values are neutral. Missing ("-"), blank, or invalid values are never highlighted and never treated as zero. A genuine zero is compared normally.
+- A bowling average or strike rate with zero wickets is shown as "-", following the profile rule.
+- No overall winner or score is shown.
+- No charts in this version.
+- Season: comparisons use the globally selected season only. When the season changes, each selected player is looked up in the new season. A player who does not exist there clears that slot back to its empty selector.
 - No cross-season comparison or career totals.
 
 ## 14. Matches page

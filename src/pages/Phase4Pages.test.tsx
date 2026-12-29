@@ -118,10 +118,12 @@ describe('PlayersPage', () => {
     const user = userEvent.setup();
     wrap(<PlayersPage />);
     await user.type(screen.getByLabelText('Search players'), 'zai');
-    const names = screen.getAllByRole('link').map((el) => el.querySelector('.player-card-name')?.textContent);
+    const cardNames = () =>
+      screen.getAllByRole('link').filter((el) => el.classList.contains('player-card')).map((el) => el.querySelector('.player-card-name')?.textContent);
+    const names = cardNames();
     expect(names).toEqual(['Zaiduddin', 'Zain']);
     await user.selectOptions(screen.getByLabelText('Sort by'), 'runs');
-    const sorted = screen.getAllByRole('link').map((el) => el.querySelector('.player-card-name')?.textContent);
+    const sorted = cardNames();
     expect(sorted[0]).toBe('Zain');
   });
 

@@ -117,3 +117,30 @@ The detailed specifications remain the primary source for implementation require
 - An incomplete download is rejected quietly, and the last good figures stay on screen. Data checks still run internally.
 - Genuine error, retry and loading messages remain. Empty-state messages for lists with no records and no search matches remain.
 - A source scan test (`src/test/noExplanatoryCopy.test.ts`) enforces this for UI files.
+
+## 2026-12-29 — Phase 5 player comparison scope (owner)
+
+- Entry points from the Players page and from each player profile. No new navigation tab.
+- Route `/compare?a=&b=`. Exactly two players; the same player cannot fill both slots.
+- Duplicate names use plain numbered labels ("Ali", "Ali 2"), with no explanatory text.
+- No charts in this version.
+- Show comparisons and favourable-value indicators even for small samples. Matches and Innings stay visible so the context is clear.
+- The 10s column stays excluded until its meaning is confirmed. Boundaries are never combined.
+- Fielding (Catches) is a separate section, not merged into Batting.
+- Swap and clear controls are provided.
+- Existing player photos and initials fallbacks are reused.
+- Favourable-value indicators are subtle. No overall winner is declared.
+- Desktop: aligned side-by-side columns with statistic labels between them. Mobile: stacked selectors, with side-by-side values in each row.
+- Season switching: selections re-resolve in the new season, and a player absent from it clears their slot.
+- Verified 2026-12-29: sheet averages, strike rates and economy match raw totals in both seasons (`consistency.ts` and real-data tests pass, 33 tests). The consistency module only reports; it never changes values.
+- Verified 2026-12-29: the role rule below is applied, so 2025-26 Anas, Kris and Rishi are labelled Batting; their all-"-" or blank bowling rows do not count.
+
+## 2026-12-29 — Role classification (owner)
+
+- A player's role comes from meaningful recorded figures only, not from the presence of a row.
+- Batting counts when any of Innings, Runs, Balls, Strike rate, Average, Not outs, Highest score, Fours or Sixes is a recorded value (a genuine zero counts). Bowling counts when any of Innings, Wickets, Balls, Overs, Runs conceded, Economy, Average or Strike rate is a recorded value.
+- A row that is only blank or "-" does not establish participation, and neither does a row that contains only Matches. Catches and 10s are not used to establish either discipline.
+- Roles: Batting, Bowling, Batting & Bowling, or Neither (no meaningful figures in either).
+- Example: 2025-26 Zayed (0 wickets, economy 7.85) is Batting & Bowling. Anas, Kris and Rishi (2025-26) are Batting.
+- Profiles show a Batting or Bowling section only when that discipline counts. Catches stay in the Fielding section for any player.
+- The "Neither" label is not shown on cards or profiles.

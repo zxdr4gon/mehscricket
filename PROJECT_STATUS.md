@@ -6,9 +6,11 @@
 
 **Stage:** Phases 1–4 are complete and merged into `main`. Phase 3 was merged via PR #3 (merge commit `49c5721`), and the owner approved the Phase 3 visual redesign and palette on 2026-12-28. Phase 4 was merged via PR #4 (merge commit `b2c148a`); production deployment `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` is READY.
 
-UI copy cleanup (removal of explanatory text, two passes) is on branch `ui-copy-cleanup`, **PR #5, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
+UI copy cleanup (two passes) was merged to `main` as `925c575` (PR #5).
 
-Phase 4 (Matches, players and homepage) is implemented on branch `phase-4-matches-players` as **PR #4, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
+Phase 5 (player comparison) is implemented on branch `phase-5-comparison` (created from `main` at `925c575`). It is pending owner review of its Vercel preview and PR. It is **not merged**.
+
+Tests on `phase-5-comparison`: 256 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
 
 ## Project summary
 

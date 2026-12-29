@@ -4,7 +4,17 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
-### UI copy cleanup (2026-12-28; branch `ui-copy-cleanup`, PR #5, not merged)
+### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, PR open, not merged)
+- Comparison page at `/compare?a=<player>&b=<player>`, lazy-loaded. No new navigation tab. Entry points: a "Compare players" link on the Players page and a "Compare" action on each player profile.
+- Two selectors with swap and clear controls. The same player cannot fill both slots. Duplicate names get plain numbered labels ("Ali", "Ali 2").
+- Sections: Batting, Bowling and Fielding (Catches). Desktop uses aligned columns with each statistic label between the values. Mobile stacks the selectors and keeps the values side by side.
+- A subtle dot marks the favourable value when both values are valid and different. Missing, invalid and equal values are not marked, and there is no overall winner. No charts.
+- Statistics are the spreadsheet's supplied figures. The 10s column is not used. Bowling average and strike rate show "-" when no wickets were taken, as on the profile.
+- Role classification now uses meaningful recorded figures only. A row that is only blank or "-" (or only Matches) does not make a player a batter or bowler. A genuine zero counts. Players with no meaningful figures are labelled "Neither", which is not displayed. Profiles hide a discipline section that does not apply.
+- Season switching re-resolves both selections. A player absent from the new season clears their slot.
+- Tests: 256 unit/component tests (30 new, including role classification, highlight rules, duplicate labels and selection rules); 70 Playwright tests (56 existing plus 14 new comparison tests on desktop and mobile).
+
+### UI copy cleanup (2026-12-28; branch `ui-copy-cleanup`, PR #5, merged to `main` as `925c575`)
 - Removed explanatory text and data caveats across the site: the match-detail cross-season warning and its table; the "player figures not recorded" note; stat-tile hint lines; the batting boundaries explanation and 10s note; the bowling team footnote; chart descriptions and insufficient-data messages (a chart with too little data is now hidden); homepage record detail lines and the empty-records message; the duplicate-name caveat on player profiles; the footer data-source tagline.
 - Calculations, source data, navigation, filters, headings, labels, chart titles and error or loading states are unchanged. Unavailable values still show "-".
 - Second pass: removed the empty-leaderboard sentence (now "-"), the "not recorded" fallbacks for missing dates and opponents (now "-"), the match and player not-found explanations, and the refresh message about incomplete figures. An incomplete download is still rejected and the last good figures stay on screen, without a message.

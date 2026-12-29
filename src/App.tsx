@@ -15,6 +15,7 @@ const BowlingPage = lazy(() => import('./pages/BowlingPage').then((m) => ({ defa
 const MatchesPage = lazy(() => import('./pages/MatchesPage').then((m) => ({ default: m.MatchesPage })));
 const MatchDetailPage = lazy(() => import('./pages/MatchDetailPage').then((m) => ({ default: m.MatchDetailPage })));
 const PlayersPage = lazy(() => import('./pages/PlayersPage').then((m) => ({ default: m.PlayersPage })));
+const ComparePage = lazy(() => import('./pages/ComparePage').then((m) => ({ default: m.ComparePage })));
 
 export default function App() {
   return (
@@ -61,6 +62,8 @@ function renderPage(path: string) {
       return <MatchesPage />;
     case '/players':
       return <PlayersPage />;
+    case '/compare':
+      return <ComparePage />;
     default:
       return <NotFoundPage />;
   }

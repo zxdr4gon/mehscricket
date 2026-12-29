@@ -64,12 +64,16 @@ Default full-table sort is most wickets first.
 
 ## Player comparison
 
-- Exactly two players.
-- Side-by-side layout.
-- Both player selectors can be changed.
-- All available selected-season statistics.
-- Green for a clearly better comparable value, neutral for equal, no highlight for missing/incomparable.
-- Do not treat undefined bowling statistics as better.
+- Exactly two players, never the same player twice.
+- Entry from the Players page and from each player profile. No navigation tab.
+- Desktop: aligned columns with each statistic label between the two values.
+- Mobile: stacked selectors; each row keeps the two values side by side.
+- Swap and clear controls.
+- Sections: Batting, Bowling, Fielding (Catches).
+- Subtle favourable indicator when both values are valid and different; no overall winner; no charts.
+- Equal, missing and incomparable values are not highlighted. Undefined bowling values are never treated as better.
+- Duplicate names: numbered labels.
+- Season switching re-resolves both players; a player absent from the new season clears their slot.
 
 ## Shared behavior
 

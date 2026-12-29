@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { handleInternalLink } from '../../app/internalLink';
+import { useRouteContext } from '../../app/routeContext';
 import { displayValue, type ParsedValue } from '../../domain/cricket/values';
 import type { PlayerProfile } from '../../domain/cricket/players';
 import { PlayerAvatar } from './PlayerAvatar';
@@ -74,9 +76,11 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
     };
   }, []);
 
+  const { navigate } = useRouteContext();
   const titleId = 'player-dialog-title';
   const batting = profile?.batting ?? null;
   const bowling = profile?.bowling ?? null;
+  const compareTarget = profile ? `/compare?a=${encodeURIComponent(profile.key)}` : '/compare';
   // Average is shown as "-" when no wickets were taken, even if the sheet has a figure.
   const bowlingAverage =
     bowling && bowling.wickets.kind === 'value' && bowling.wickets.value === 0 ? null : bowling?.average ?? null;
@@ -102,13 +106,20 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
               <div className="player-identity">
                 <PlayerAvatar name={profile.name} photoUrl={profile.photoUrl} size="large" />
                 <div>
-                  <p className="player-role">{profile.role}</p>
+                  {profile.role !== 'Neither' && <p className="player-role">{profile.role}</p>}
                   <p className="page-meta">Season {seasonLabel}</p>
+                  <a
+                    className="text-button compare-from-profile"
+                    href={compareTarget}
+                    onClick={(event) => handleInternalLink(event, compareTarget, navigate, { scroll: false })}
+                  >
+                    Compare
+                  </a>
                 </div>
               </div>
             </section>
 
-            {batting && (
+            {profile.battingPlayed && batting && (
               <section className="player-section" aria-labelledby="player-batting">
                 <h3 id="player-batting">Batting</h3>
                 <dl className="player-figures">
@@ -126,7 +137,7 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
               </section>
             )}
 
-            {bowling && (
+            {profile.bowlingPlayed && bowling && (
               <section className="player-section" aria-labelledby="player-bowling">
                 <h3 id="player-bowling">Bowling</h3>
                 <dl className="player-figures">
