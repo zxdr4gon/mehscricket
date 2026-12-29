@@ -16,6 +16,7 @@ const MatchesPage = lazy(() => import('./pages/MatchesPage').then((m) => ({ defa
 const MatchDetailPage = lazy(() => import('./pages/MatchDetailPage').then((m) => ({ default: m.MatchDetailPage })));
 const PlayersPage = lazy(() => import('./pages/PlayersPage').then((m) => ({ default: m.PlayersPage })));
 const ComparePage = lazy(() => import('./pages/ComparePage').then((m) => ({ default: m.ComparePage })));
+const CardPage = lazy(() => import('./pages/CardPage').then((m) => ({ default: m.CardPage })));
 
 export default function App() {
   return (
@@ -64,6 +65,8 @@ function renderPage(path: string) {
       return <PlayersPage />;
     case '/compare':
       return <ComparePage />;
+    case '/card':
+      return <CardPage />;
     default:
       return <NotFoundPage />;
   }

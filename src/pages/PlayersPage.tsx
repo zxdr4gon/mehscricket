@@ -112,6 +112,13 @@ export function PlayersPage() {
         >
           Compare players
         </a>
+        <a
+          className="text-button card-entry"
+          href="/card"
+          onClick={(event) => handleInternalLink(event, '/card', navigate, { scroll: false })}
+        >
+          Player card
+        </a>
       </p>
 
       <p className="page-meta" aria-live="polite">

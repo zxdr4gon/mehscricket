@@ -10,6 +10,10 @@ UI copy cleanup (two passes) was merged to `main` as `925c575` (PR #5).
 
 Phase 5 (player comparison) is implemented on branch `phase-5-comparison` (created from `main` at `925c575`). It is pending owner review of its Vercel preview and PR. It is **not merged**.
 
+Player card is implemented on branch `player-card` (PR open, **not merged**, pending owner review). It has automatic and manual modes with the same PNG download, and follows the approved rules. The owner-approved exception to the old-site rule is recorded in `DECISIONS.md`. The old `player-cards` page on the old site is kept until this is verified.
+
+Tests on `player-card`: 283 unit/component and 80 Playwright tests pass. Typecheck, lint and the production build pass. Exported PNGs were checked for dual, batting-only, bowling-only and manual cards.
+
 Tests on `phase-5-comparison`: 258 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
 
 ## Project summary

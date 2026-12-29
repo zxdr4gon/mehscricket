@@ -1,6 +1,6 @@
 # 14. Player card
 
-Status: approved by the owner (2026-12-29), with manual entry added by correction. Implementation on branch `player-card`.
+Status: approved by the owner (2026-12-29), with manual entry added by correction. Implemented on branch `player-card`, pending owner review.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Both modes use the same card design and the same PNG export.
 - Page: `/card`, lazy-loaded like `/compare`. Not a new navigation tab.
 - Automatic mode: `/card?player=<player key>` opens with that player selected. The season is the one chosen in the header.
 - Entry points: a "Create card" action on each player profile (automatic, pre-selected), and a "Player card" action on the Players page next to "Compare players" (opens the page with no player).
-- Manual mode: `/card?mode=manual`.
+- Manual mode: `/card?mode=manual`. A "Player card" link sits on the Players page beside "Compare players".
 
 ## Card content (the only content on the card)
 
@@ -25,7 +25,7 @@ Both modes use the same card design and the same PNG export.
 - Role label from the approved role rule: Batting, Bowling, or Batting & Bowling. Players with neither batting nor bowling figures show no role label.
 - Batting section (shown only when the player has batting figures): Matches, Innings, Runs, Balls, Strike rate, Average, Not outs, Highest score, Fours, Sixes. Fours and sixes are shown as separate values.
 - Bowling section (shown only when the player has bowling figures): Matches, Innings, Wickets, Overs, Runs conceded, Economy, Average, Strike rate.
-- Fielding: Catches, shown when the player has a catches value.
+- Catches: shown as a tile inside the Batting section when there is a batting section. Otherwise shown in its own Fielding section. Shown only when a catches value exists.
 
 Not on the card, ever: an overall rating or score of any kind, an "Estimate" or similar label, footnotes, caveats, disclaimers, or helper text. The 10s column is not used.
 
@@ -38,7 +38,8 @@ Not on the card, ever: an overall rating or score of any kind, an "Estimate" or 
 ## Manual mode rules
 
 - Fields mirror the automatic card: name, optional photo, batting fields, bowling fields, catches.
-- A batting section appears when any batting field has a value. A bowling section appears when any bowling field has a value. A zero counts as a value.
+- A batting section appears when any batting figure (other than Matches) has a value. A bowling section appears when any bowling figure (other than Matches) has a value. A zero counts as a value. Matches alone does not count, matching the platform rule.
+- Bowling Balls is not on the approved bowling card, so it does not count for manual entries. The platform rule for the Players page is unchanged.
 - Role uses the same rule as the platform, applied to the entered figures.
 - Manual entries stay in the page only. They are not saved, uploaded, or written to the spreadsheet data, and they never change the platform's dataset.
 - The uploaded photo is used only on that page and is not stored.
@@ -46,12 +47,12 @@ Not on the card, ever: an overall rating or score of any kind, an "Estimate" or 
 
 ## Layout
 
-- Fixed canvas: 720 × 1000 pixels.
+- Fixed canvas: 720 × 1000 pixels. Three columns for lists of three or more statistics.
 - Header (logo, team name) and name block at the top. The photo or initials area is fixed in height.
 - The statistics area fills the rest of the card, divided between the sections that are present.
 - With both batting and bowling, the two sections share the area evenly.
 - With only one section (batting-only or bowling-only), that section fills the statistics area and the photo area grows. The card has no empty section and no blank gap.
-- Catches appears as a row inside the batting section when both are present, or as its own row when the player has no batting section.
+- Tiles shorter than 66 pixels show the label on the left and the value on the right, on one line, so they never overlap.
 
 ## Export
 

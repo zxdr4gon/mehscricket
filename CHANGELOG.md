@@ -4,6 +4,16 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Player card (2026-12-29; branch `player-card`, PR open, not merged)
+- New page `/card`, lazy-loaded. "Create card" on each player profile opens it for that player; "Player card" on the Players page opens it with no player chosen.
+- Two modes with the same card and PNG download: **From the spreadsheet** (choose a player from the current season) and **Enter manually** (for players not in the spreadsheet). Manual entries stay on the page, are not saved, and never change the platform's data.
+- The card shows the Blue Demon Cricket logo and team name, the player's name, photo or initials, the approved role label, and the season. Batting, Bowling and Catches appear only when the player has those figures. No rating, score, estimate label, footnote or caveat.
+- Values are shown as displayed in the spreadsheet (or as typed in manual mode). Nothing is recalculated, and fours and sixes are shown separately.
+- Layout is fixed at 720 × 1000. The card balances when only batting or only bowling figures are present, and short tiles put label and value on one line.
+- If a photo prevents PNG export, the card silently uses initials.
+- Specification: `docs/14-player-card.md`. Decisions recorded in `DECISIONS.md` under "Player card (owner, 2026-12-29)".
+- Tests: 283 unit/component tests (25 new: card values, roles, layout bounds for every player in both seasons, page behaviour); 80 Playwright tests (10 new: entry points, PNG download in both modes checked by file signature, no horizontal scroll on mobile).
+
 ### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, PR open, not merged)
 - Comparison page at `/compare?a=<player>&b=<player>`, lazy-loaded. No new navigation tab. Entry points: a "Compare players" link on the Players page and a "Compare" action on each player profile.
 - Two selectors with swap and clear controls. The same player cannot fill both slots. Duplicate names get plain numbered labels ("Ali", "Ali 2").
