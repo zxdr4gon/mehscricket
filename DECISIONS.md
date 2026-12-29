@@ -102,3 +102,11 @@ The detailed specifications remain the primary source for implementation require
 - Homepage charts: runs scored per match; wickets taken per match; results distribution; runs scored versus runs conceded by match (grouped bars, chronological).
 - Season switching updates the directory, any open profile, and match pages consistently.
 
+
+## 2026-12-28 — UI copy cleanup (owner)
+
+- Explanatory text and data caveats are removed from the interface so it reads as a finished site. Removed: the match-detail cross-season warning and its table; the "player figures not recorded" note; stat-tile hint lines; the batting boundaries explanation and 10s note; the bowling team footnote; chart descriptions and insufficient-data messages; homepage record detail lines and the empty-records message; the duplicate-name caveat on player profiles; the footer data-source tagline.
+- This supersedes the Phase 4 approved display of a data-quality note on the match detail page (decision 1 in the Phase 4 entry above). It also supersedes the Phase 3 decision that kept the boundaries note and the team bowling footnote.
+- Not changed: each season's figures are still shown exactly as its own sheet records them. The cross-season comparison logic (`matchConflicts`) remains in the code and its tests, but is not displayed.
+- Charts with insufficient data are hidden rather than explained.
+- Unavailable values still show "-" (hyphen), as in the existing specification and tests.

@@ -192,7 +192,7 @@ Homepage content:
 - Recent matches.
 - Player highlights.
 
-Charts update with the selected season. Invalid/missing scores are excluded only from the affected chart. Charts with insufficient data show a helpful explanation instead of fabricated or misleading graphics.
+Charts update with the selected season. Invalid/missing scores are excluded only from the affected chart. Charts with insufficient data are hidden rather than drawn with fabricated or misleading graphics (UI copy cleanup, 2026-12-28).
 
 ## 11. Batting and Bowling
 
@@ -395,7 +395,7 @@ Table experience:
 - Retain last successfully loaded data after refresh failures.
 - Distinguish unavailable data from actual zero.
 - Missing photos use initials avatars.
-- Empty match history and insufficient chart data receive helpful explanations.
+- Empty match history shows a short empty-state message. Insufficient chart data hides the chart (UI copy cleanup, 2026-12-28).
 - One malformed row/value must not crash unrelated pages.
 - Do not expose stack traces or implementation details to visitors.
 
