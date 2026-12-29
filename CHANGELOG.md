@@ -4,10 +4,17 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
-### Phase 4 — Matches, players and homepage (2026-12-28; PR #4 open on `phase-4-matches-players`, not merged)
+### UI copy cleanup (2026-12-28; branch `ui-copy-cleanup`, PR #5, not merged)
+- Removed explanatory text and data caveats across the site: the match-detail cross-season warning and its table; the "player figures not recorded" note; stat-tile hint lines; the batting boundaries explanation and 10s note; the bowling team footnote; chart descriptions and insufficient-data messages (a chart with too little data is now hidden); homepage record detail lines and the empty-records message; the duplicate-name caveat on player profiles; the footer data-source tagline.
+- Calculations, source data, navigation, filters, headings, labels, chart titles and error or loading states are unchanged. Unavailable values still show "-".
+- Second pass: removed the empty-leaderboard sentence (now "-"), the "not recorded" fallbacks for missing dates and opponents (now "-"), the match and player not-found explanations, and the refresh message about incomplete figures. An incomplete download is still rejected and the last good figures stay on screen, without a message.
+- Added a source scan test that fails if explanatory copy about data, calculations or missing values returns to any visible UI file.
+- Tests updated for the removed copy: 226 unit/component tests and 56 Playwright tests pass.
+
+### Phase 4 — Matches, players and homepage (2026-12-28; merged to `main` as `b2c148a`; production READY)
 - Matches list at `/matches`: result filter (All, Won, Lost, Tied, No result, with counts), newest or oldest first, and links to each match.
 - Match detail at `/matches/<date>-<opponent>` (suffix `-2`, `-3` for collisions): team and opponent scores with overs, previous and next match in the season, and the note that player figures are not recorded in the source.
-- Cross-season conflicts (Lake Park 2026-03-23 and Niles West 2026-11-07) show a warning with each season's own sheet figures. Nothing is chosen or changed.
+- Cross-season conflicts (Lake Park 2026-03-23 and Niles West 2026-11-07) show a warning with each season's own sheet figures. Nothing is chosen or changed. (The warning was removed from the match page in the UI copy cleanup, 2026-12-28.)
 - Players directory at `/players`: search and sort work together. Role labels come only from the sheets a player appears on (Batting, Bowling, Batting & Bowling). Duplicate names are kept separate and flagged.
 - Player profile opens as an overlay at `?player=<key>` (full screen on phones, panel on desktop). Focus is trapped, Escape closes it, focus returns to the opener, and page scroll is locked. It follows the selected season.
 - Photos are converted from GitHub `/blob/` links to raw image URLs at display time; the sheet is not modified. Initials are shown when no photo is available or it fails to load.

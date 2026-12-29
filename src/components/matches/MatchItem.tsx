@@ -21,12 +21,12 @@ export function MatchListItem({ match, href }: MatchListItemProps) {
   );
   const body = (
     <>
-      <div className="match-date" aria-label={match.date ?? 'Date not recorded'}>
+      <div className="match-date" aria-label={match.date ?? '-'}>
         <b>{date.day}</b>
         <span>{date.month}</span>
       </div>
       <div className="match-body">
-        <p className="match-opponent">{match.opponent ?? 'Opponent not recorded'}</p>
+        <p className="match-opponent">{match.opponent ?? '-'}</p>
         <p className="match-scores">
           <span>{match.score.text || '-'}</span>
           <span aria-hidden="true">v</span>

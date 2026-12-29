@@ -58,10 +58,8 @@ export function HomeCharts({ matches }: { matches: MatchRecord[] }) {
     <div className="chart-grid">
       <ChartPanel
         title="Runs scored per match"
-        description="Team runs in each match, oldest to newest."
         summary={`${runsCount} matches with a recorded score.`}
         hasEnoughData={runsCount >= MIN_CHART_POINTS}
-        insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} matches with a recorded score.`}
       >
         <SeriesBarChart
           data={points.map((p) => ({ ...p }))}
@@ -73,10 +71,8 @@ export function HomeCharts({ matches }: { matches: MatchRecord[] }) {
 
       <ChartPanel
         title="Wickets taken per match"
-        description="Opponent wickets in each match, taken from the opponent score. Oldest to newest."
         summary={`${wicketsCount} matches with recorded wickets.`}
         hasEnoughData={wicketsCount >= MIN_CHART_POINTS}
-        insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} matches with recorded wickets.`}
       >
         <SeriesBarChart
           data={points.map((p) => ({ ...p }))}
@@ -88,10 +84,8 @@ export function HomeCharts({ matches }: { matches: MatchRecord[] }) {
 
       <ChartPanel
         title="Results"
-        description="How many matches were won, lost, tied or had no result."
         summary={results.map((r) => `${r.label} ${r.count}`).join(', ') + '.'}
         hasEnoughData={resultTotal > 0}
-        insufficientMessage="Results appear once matches have a recorded result."
       >
         <SeriesBarChart
           data={results.map((r) => ({ label: r.label, count: r.count }))}
@@ -103,10 +97,8 @@ export function HomeCharts({ matches }: { matches: MatchRecord[] }) {
 
       <ChartPanel
         title="Runs scored against runs conceded"
-        description="Team runs and opponent runs for each match, oldest to newest."
         summary={`${bothCount} matches with both scores recorded.`}
         hasEnoughData={bothCount >= MIN_CHART_POINTS}
-        insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} matches with both scores recorded.`}
       >
         <SeriesBarChart
           data={points.map((p) => ({ ...p }))}

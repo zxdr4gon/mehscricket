@@ -41,7 +41,7 @@ Default full-table sort is most wickets first.
 - Date, opponent, result, team score and overs, opponent score and overs.
 - Filters: All, Wins, Losses, Ties, No Results.
 - Control to reverse chronological order.
-- Match detail route per match (owner-approved 2026-12-28): team totals, result, overs, and a data-quality note where the two seasons' sheets record the same match differently.
+- Match detail route per match (owner-approved 2026-12-28): team totals, result and overs. No cross-season note is displayed (UI copy cleanup, 2026-12-28; see DECISIONS.md).
 - No individual scorecard: the sources do not record player figures per match, so none are shown or inferred.
 - Do not display or derive Home/Away from the excluded Notes column.
 

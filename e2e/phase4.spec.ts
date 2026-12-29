@@ -5,14 +5,13 @@ async function switchSeason(page: Page, label: string) {
   await page.getByLabel('Season', { exact: true }).selectOption(label);
 }
 
-test('a match opens its detail page and flags the cross-season conflict', async ({ page }) => {
+test('a match opens its detail page without helper notes', async ({ page }) => {
   await serveSheets(page);
   await page.goto('/matches');
   await page.getByRole('link', { name: /Niles West/ }).click();
   await expect(page).toHaveURL(/\/matches\/2026-11-07-niles-west$/);
   await expect(page.getByRole('heading', { level: 1, name: 'v Niles West' })).toBeVisible();
-  await expect(page.getByRole('complementary')).toContainText('Recorded differently in the 2025-26 season');
-  await expect(page.getByText('Player figures for this match are not recorded in the source.')).toBeVisible();
+  await expect(page.getByRole('complementary')).toHaveCount(0);
   // The notes column is never shown.
   await expect(page.locator('main')).not.toContainText('Notes');
 });

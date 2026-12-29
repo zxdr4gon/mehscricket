@@ -99,28 +99,20 @@ export function BowlingPage() {
     <>
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
-        <StatTile label="Total wickets" value={formatCount(overview.totalWickets)} hint="Sum of player wickets" />
+        <StatTile label="Total wickets" value={formatCount(overview.totalWickets)} />
         <StatTile
           label="Team bowling average"
           value={formatDecimal(overview.team?.average ?? null)}
-          hint="Runs conceded ÷ wickets"
         />
         <StatTile
           label="Team economy"
           value={formatDecimal(overview.team?.economy ?? null)}
-          hint="Runs conceded ÷ overs"
         />
         <StatTile
           label="Team bowling strike rate"
           value={formatDecimal(overview.team?.strikeRate ?? null)}
-          hint="Balls bowled ÷ wickets"
         />
       </div>
-      <p className="stats-footnote">
-        {overview.team
-          ? 'Team figures are calculated from the season totals of runs conceded, wickets and balls (overs = balls ÷ 6). They are not averages of player figures.'
-          : `Team bowling average, economy and strike rate are not calculated because runs, wickets or balls are blank or invalid for: ${overview.incompletePlayers.join(', ') || 'no rows loaded'}. Blank values are never treated as zero.`}
-      </p>
 
       <h2 className="section-title">Leaderboards</h2>
       <div className="leaderboard-grid">
@@ -145,19 +137,15 @@ export function BowlingPage() {
       <div className="chart-grid">
         <ChartPanel
           title="Wickets distribution"
-          description="How many bowlers took each range of wickets."
           summary={`Bowlers per range: ${wicketCounts.map((b) => `${b.label} ${b.count}`).join(', ')}.`}
           hasEnoughData={derived.wicketValid >= MIN_CHART_POINTS}
-          insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} bowlers with recorded wickets.`}
         >
           <DistributionChart data={wicketCounts} xLabel="Wickets" palette={palette} />
         </ChartPanel>
         <ChartPanel
           title="Wickets versus economy"
-          description="Each point is one bowler: wickets taken against the supplied economy rate."
           summary={`${wicketsEconomy.length} bowlers plotted.`}
           hasEnoughData={hasEnoughPoints(wicketsEconomy.length)}
-          insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} bowlers with both wickets and economy recorded.`}
         >
           <ScatterPlot points={wicketsEconomy} xLabel="Wickets" yLabel="Economy" palette={palette} />
         </ChartPanel>

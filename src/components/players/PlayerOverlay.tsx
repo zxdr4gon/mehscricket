@@ -96,11 +96,7 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
           </button>
         </div>
 
-        {!profile ? (
-          <p className="player-missing">
-            This player isn't recorded in the {seasonLabel} season. Choose another season or go back to the players list.
-          </p>
-        ) : (
+        {profile && (
           <div className="player-dialog-body">
             <section className="player-section" aria-label="Identity">
               <div className="player-identity">
@@ -110,11 +106,6 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
                   <p className="page-meta">Season {seasonLabel}</p>
                 </div>
               </div>
-              {profile.ambiguous && (
-                <p className="data-note">
-                  More than one row in the sheet uses this name. These figures are shown separately and have not been merged.
-                </p>
-              )}
             </section>
 
             {batting && (

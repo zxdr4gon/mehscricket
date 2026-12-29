@@ -4,7 +4,9 @@
 
 ## Current stage
 
-**Stage:** Phases 1–3 are complete and merged into `main`. Phase 3 was merged via PR #3 (merge commit `49c5721`), and the owner approved the Phase 3 visual redesign and palette on 2026-12-28.
+**Stage:** Phases 1–4 are complete and merged into `main`. Phase 3 was merged via PR #3 (merge commit `49c5721`), and the owner approved the Phase 3 visual redesign and palette on 2026-12-28. Phase 4 was merged via PR #4 (merge commit `b2c148a`); production deployment `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` is READY.
+
+UI copy cleanup (removal of explanatory text, two passes) is on branch `ui-copy-cleanup`, **PR #5, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
 
 Phase 4 (Matches, players and homepage) is implemented on branch `phase-4-matches-players` as **PR #4, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
 
@@ -58,7 +60,8 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined boundaries metric; see spec §6)
 - [ ] Larger logo (PNG or SVG, at least 512×512 px) for PWA icons in Phase 6; current logo is 160×160 px
 - [ ] Optional: official colour codes, player photos
-- [ ] Owner review and merge decision for PR #4 (Phase 4)
+- [x] Phase 4 reviewed and merged (PR #4, merge commit `b2c148a`, 2026-12-28)
+- [ ] Owner review and merge decision for PR #5 (UI copy cleanup)
 
 ## Current progress
 
@@ -107,10 +110,10 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Visual redesign: navy glass direction from the original Blue Demon Cricket site, translucent header and phone tab bar, separately designed dark and light themes. **Approved by the owner on 2026-12-28, including the palette.**
 - Known limits: browser tests use fixture data served by the test, not the live sheets. Visual checks were done on desktop and one phone view only, not on real devices.
 
-### Phase 4 — Matches, players and homepage charts (implemented; on `phase-4-matches-players`; PR #4 open; not merged)
+### Phase 4 — Matches, players and homepage charts (merged to `main` as `b2c148a`; production READY)
 - Approved scope and decisions: `DECISIONS.md` entry "2026-12-28 — Phase 4 approved scope (owner)".
 - Matches list (`/matches`): result filter with counts, newest or oldest first, links to each match.
-- Match detail (`/matches/<date>-<opponent>`, with `-2`/`-3` suffixes for collisions): team and opponent scores with overs, previous and next match in the season, note that player figures are not recorded in the source. Cross-season conflicts (Lake Park 2026-03-23 and Niles West 2026-11-07) show a warning with each season's own figures; nothing is chosen or changed. Notes are never shown.
+- Match detail (`/matches/<date>-<opponent>`, with `-2`/`-3` suffixes for collisions): team and opponent scores with overs, previous and next match in the season, note that player figures are not recorded in the source. Cross-season conflicts (Lake Park 2026-03-23 and Niles West 2026-11-07) are no longer shown on the page (removed in the UI copy cleanup, PR #5). The comparison logic stays in the domain layer and is tested. Notes are never shown.
 - Players directory (`/players`): search and sort work together. Roles come only from the sheets a player appears on (Batting, Bowling, Batting & Bowling). Duplicate names are kept separate and flagged.
 - Profile overlay at `?player=<key>`: full screen on phones, panel on desktop; focus trapped, Escape closes, focus returns to the opener, page scroll locked; follows the selected season.
 - Photos: GitHub `/blob/` links converted to raw image URLs at display time; the sheet is not modified; initials when no photo is available or it fails to load.
@@ -122,14 +125,14 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Not done (intentional): no per-match player figures (not in the sources); no scorecards; no player comparison (Phase 5).
 
 ### Not yet done
-- Phase 4 review and merge decision (PR #4).
+- UI copy cleanup review and merge decision (PR #5).
 - Phase 5 — Player comparison.
 - Phase 6 — PWA manifest, icons and installation (needs a 512×512 logo).
 
-### Tests and checks (latest run on `phase-4-matches-players`)
+### Tests and checks (latest run, branch `ui-copy-cleanup`)
 - `npx tsc --noEmit -p tsconfig.json`: pass.
 - `npx eslint src e2e`: pass.
-- `npx vitest run`: 226 tests pass.
+- `npx vitest run`: 226 tests pass (20 files, including the explanatory-copy scan).
 - `npx playwright test`: 56 tests pass on desktop Chromium and the phone viewport.
 - `npm run build`: pass.
 - Not tested: real phones or Safari/Firefox. Mobile results are viewport emulation only.
@@ -141,6 +144,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 
 ### Deployment status
 - Vercel project `mehscricket` is linked to `zxdr4gon/mehscricket`. Production serves `main`.
+- Latest production deployment: `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` on `main` at `b2c148a`, READY.
 - Deployment protection (SSO) is **enabled** on the Vercel project. It must be disabled before public launch.
 
 ## Development session handoff
@@ -155,7 +159,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **What changed:** Stats domain logic, stats components, Batting and Bowling pages, homepage, visual redesign, Recharts, stats browser tests.
 - **Next step:** none; merged. Owner approved the visual redesign and palette.
 
-### Phase 4 handoff (PR #4 open; not merged)
-- **Branch:** `phase-4-matches-players`. Do not merge without owner approval.
+### Phase 4 handoff (merged; production READY)
+- **Branch:** `phase-4-matches-players` merged as `b2c148a`.
 - **What changed:** Matches list, match detail, players directory and overlay, photo display conversion, homepage charts, route context, lazy-loaded pages.
-- **Next step:** owner reviews PR #4 and its preview. Phase 5 starts only after Phase 4 is approved and merged.
+- **Next step:** owner reviews PR #5 (UI copy cleanup). Phase 5 starts only after owner approval.

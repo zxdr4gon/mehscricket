@@ -80,7 +80,8 @@ describe('applying a successful load', () => {
     const empty = emptyTexts();
     const next = applyLoaded(slice, empty, loaded(empty, T2), 'manual');
     expect(next.dataset?.loadedAt).toBe(T1);
-    expect(next.error).toMatch(/incomplete/);
+    expect(next.error).toBeNull();
+    expect(next.status).toBe('ready');
   });
 });
 
