@@ -1,28 +1,43 @@
 import { useCallback, useEffect, useState } from 'react';
-import { normalizePath } from './router';
+import { normalizePath, splitTarget } from './router';
 
-function currentPath(): string {
-  return normalizePath(window.location.pathname);
+interface Location {
+  path: string;
+  search: string;
 }
 
-/** Minimal client-side routing for the five primary pages. */
+function currentLocation(): Location {
+  return { path: normalizePath(window.location.pathname), search: window.location.search };
+}
+
+export interface NavigateOptions {
+  /** Replace the current history entry instead of adding one. */
+  replace?: boolean;
+  /** Scroll to the top after navigating. Defaults to true. */
+  scroll?: boolean;
+}
+
+/** Minimal client-side routing: the path, its query string, and navigation between them. */
 export function useRoute() {
-  const [path, setPath] = useState<string>(currentPath);
+  const [location, setLocation] = useState<Location>(currentLocation);
 
   useEffect(() => {
-    const onPopState = () => setPath(currentPath());
+    const onPopState = () => setLocation(currentLocation());
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = useCallback((target: string) => {
-    const next = normalizePath(target);
-    if (next !== currentPath()) {
-      window.history.pushState(null, '', next);
+  const navigate = useCallback((target: string, options: NavigateOptions = {}) => {
+    const next = splitTarget(target);
+    const nextUrl = `${next.path}${next.search}`;
+    const now = window.location.pathname + window.location.search;
+    if (nextUrl !== now) {
+      if (options.replace) window.history.replaceState(null, '', nextUrl);
+      else window.history.pushState(null, '', nextUrl);
     }
-    setPath(next);
-    window.scrollTo(0, 0);
+    setLocation(next);
+    if (options.scroll !== false) window.scrollTo(0, 0);
   }, []);
 
-  return { path, navigate };
+  return { path: location.path, search: location.search, navigate };
 }

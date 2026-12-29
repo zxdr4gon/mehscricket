@@ -118,6 +118,15 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Tests: 198 unit/component tests across 17 files; 40 Playwright tests (20 on desktop Chromium, 20 on the Pixel 7 viewport), including the statistics browser tests. Typecheck, lint and production build pass.
 - Known limits: the browser tests use fixture data served by the test, not the live sheets. Checked visually on desktop and one phone profile only, not on real devices.
 
+### Phase 4 — Matches, players and homepage (implemented; on `phase-4-matches-players`; not merged)
+- Approved scope and decisions: `DECISIONS.md` entry "2026-12-28 — Phase 4 approved scope (owner)". Player comparison stays in Phase 5.
+- Done: Matches list and filters, match detail with cross-season warning, Players directory with search and sort, profile overlay with deep link and focus handling, photo conversion with initials fallback, four homepage charts, recent matches linked to detail pages.
+- Routing: `/matches/:id` added; nav highlights section pages; `useRoute` exposes the query string; `RouteContext` supplies navigation to pages.
+- Tests run: unit 226 passed; Playwright 54 passed (desktop and phone); typecheck, lint and build pass.
+- Main bundle is about 210 KB (67 KB gzip), up from about 182 KB, because the Matches, Match detail and Players pages load eagerly. Possible follow-up: lazy-load them.
+- Not done: no per-match player figures (not in the sources); no scorecards; no player comparison.
+- Pending: owner review of the PR and preview; palette approval (still open from Phase 3).
+
 ### Open decisions for the owner (Phase 3)
 - None for Phase 3. Owner decisions applied: blank 4s/6s unavailable; leaderboard behaviour kept; no inferred boundary values; team-level averages and strike rates omitted.
 - The 10s column meaning (still open from Phase 2).

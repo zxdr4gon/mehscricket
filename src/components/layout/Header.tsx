@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { NAV_ITEMS } from '../../app/router';
+import { isSectionActive, NAV_ITEMS } from '../../app/router';
 import { TEAM } from '../../config/team';
 import { SeasonSelector } from './SeasonSelector';
 import { ThemeToggle } from './ThemeToggle';
@@ -41,7 +41,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       <nav className="container primary-nav" aria-label="Primary">
         <ul>
           {NAV_ITEMS.map((item) => {
-            const isCurrent = item.path === currentPath;
+            const isCurrent = isSectionActive(item.path, currentPath);
             return (
               <li key={item.path}>
                 <a
