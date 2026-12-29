@@ -173,9 +173,10 @@ describe('Batting page: table sorting and missing values', () => {
 });
 
 describe('Batting page: boundaries and charts', () => {
-  it('explains how many players the boundaries leaderboard is based on (2025-26)', () => {
+  it('ranks the boundaries leaderboard (2025-26) with no explanatory note', () => {
     renderPage('batting', { seasonIndex: 1, value: data({ dataset: DATASET_2526 }) });
-    expect(screen.getByText(/Based on 3 of 13 players with both 4s and 6s recorded/)).toBeInTheDocument();
+    expect(screen.queryByText(/Fours plus sixes/)).toBeNull();
+    expect(screen.queryByText(/Based on/)).toBeNull();
     const list = screen.getByRole('heading', { name: 'Most boundaries' }).parentElement as HTMLElement;
     const names = within(list).getAllByRole('listitem').map((li) => li.querySelector('.leaderboard-name')?.textContent);
     expect(names).toEqual(['Aakif', 'Murtuza', 'Sameer']);
@@ -183,17 +184,16 @@ describe('Batting page: boundaries and charts', () => {
 
   it('draws the runs and strike rate charts with accessible summaries (2026-27)', () => {
     renderPage('batting');
-    expect(screen.getByRole('img', { name: /Runs distribution/ })).toHaveTextContent('');
-    expect(screen.getByText('Players per range: 0–9 0, 10–24 0, 25–49 3, 50–99 1, 100+ 0.')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Runs versus strike rate/ })).toBeInTheDocument();
-    expect(screen.getByText('4 players plotted.')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Runs distribution\. Players per range: 0–9 0, 10–24 0, 25–49 3, 50–99 1, 100\+ 0\./ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Runs versus strike rate\. 4 players plotted\./ })).toBeInTheDocument();
+    expect(screen.queryByText('4 players plotted.')).toBeNull();
   });
 
-  it('shows a helpful message instead of a chart when there is not enough data', () => {
+  it('hides a chart panel entirely when there is not enough data', () => {
     const one: SeasonDataset = { ...DATASET_2627, batting: DATASET_2627.batting.slice(0, 1) };
     renderPage('batting', { value: data({ dataset: one }) });
-    expect(screen.queryByRole('img', { name: /Runs distribution/ })).not.toBeInTheDocument();
-    expect(screen.getAllByText(/needs at least 2 players/).length).toBe(2);
+    expect(screen.queryByRole('heading', { name: /Runs distribution/ })).toBeNull();
+    expect(screen.queryByRole('img', { name: /Runs distribution/ })).toBeNull();
   });
 });
 
@@ -206,17 +206,16 @@ describe('Bowling page (2026-27)', () => {
     expect(tileValue('Team bowling average')).toBe('8.72');
     expect(tileValue('Team economy')).toBe('6.83');
     expect(tileValue('Team bowling strike rate')).toBe('7.67');
-    expect(screen.getByText(/calculated from the season totals/)).toBeInTheDocument();
   });
 
-  it('leaves team figures out for 2025-26 and names the incomplete players', () => {
+  it('shows "-" for team figures in 2025-26 with no explanatory footnote', () => {
     renderPage('bowling', { seasonIndex: 1, value: data({ dataset: DATASET_2526 }) });
     const tileValue = (label: string) =>
       within(screen.getByText(label).parentElement as HTMLElement).getByText(/^[\d.-]+$/).textContent;
     expect(tileValue('Team bowling average')).toBe('-');
     expect(tileValue('Team economy')).toBe('-');
     expect(tileValue('Team bowling strike rate')).toBe('-');
-    expect(screen.getByText(/not calculated because runs, wickets or balls are blank or invalid for: Anas, Kris, Rishi/)).toBeInTheDocument();
+    expect(screen.queryByText(/not calculated because/)).toBeNull();
   });
 
   it('ranks most wickets first and best economy lowest first', () => {
@@ -255,8 +254,8 @@ describe('Bowling page: missing values and charts (2025-26)', () => {
   it('draws the wickets distribution and wickets versus economy charts', () => {
     renderPage('bowling', { seasonIndex: 1, value: data({ dataset: DATASET_2526 }) });
     expect(screen.getByRole('img', { name: /Wickets distribution/ })).toBeInTheDocument();
-    expect(screen.getByText('Bowlers per range: 0 1, 1 0, 2 1, 3–4 1, 5–9 4, 10+ 0.')).toBeInTheDocument();
-    expect(screen.getByText('7 bowlers plotted.')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Wickets distribution\. Bowlers per range: 0 1, 1 0, 2 1, 3–4 1, 5–9 4, 10\+ 0\./ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Wickets versus economy\. 7 bowlers plotted\./ })).toBeInTheDocument();
   });
 });
 

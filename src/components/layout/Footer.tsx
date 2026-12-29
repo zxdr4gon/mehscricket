@@ -7,7 +7,6 @@ export function Footer() {
       <div className="container footer-inner">
         <div>
           <p>{TEAM.name}</p>
-          <p>Statistics are taken from the team&apos;s published season records.</p>
         </div>
         <DataStatus />
       </div>

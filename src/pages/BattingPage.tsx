@@ -40,7 +40,7 @@ const COLUMNS: TableColumn<BattingRecord>[] = [
   { key: 'notOuts', label: 'NO', description: 'Not outs', sortValue: (r) => num(r.notOuts), display: (r) => displayValue(r.notOuts), firstSort: 'desc' },
   { key: 'fours', label: '4s', description: 'Fours', sortValue: (r) => num(r.fours), display: (r) => displayValue(r.fours), firstSort: 'desc' },
   { key: 'sixes', label: '6s', description: 'Sixes', sortValue: (r) => num(r.sixes), display: (r) => displayValue(r.sixes), firstSort: 'desc' },
-  { key: 'tens', label: '10s', description: '10s, as supplied in the spreadsheet', sortValue: (r) => num(r.tens), display: (r) => displayValue(r.tens), firstSort: 'desc' },
+  { key: 'tens', label: '10s', description: '10s', sortValue: (r) => num(r.tens), display: (r) => displayValue(r.tens), firstSort: 'desc' },
   { key: 'highScore', label: 'HS', description: 'Highest score', sortValue: (r) => num(r.highScore), display: (r) => displayValue(r.highScore), firstSort: 'desc' },
   { key: 'catches', label: 'Ct', description: 'Catches', sortValue: (r) => num(r.catches), display: (r) => displayValue(r.catches), firstSort: 'desc' },
 ];
@@ -58,7 +58,6 @@ export function BattingPage() {
     if (!dataset) return null;
     const rows = dataset.batting;
     const overview = battingOverview(rows);
-    const boundaryEligible = rows.filter((r) => foursAndSixes(r) !== null).length;
     const runsCounts = distribution(
       rows.map((r) => valueOrNull(r.runs)).filter((v): v is number => v !== null),
       RUNS_BUCKETS,
@@ -71,7 +70,6 @@ export function BattingPage() {
     return {
       rows,
       overview,
-      boundaryEligible,
       runsCounts,
       runsPlotted,
       runsValid: runsCounts.reduce((sum, b) => sum + b.count, 0),
@@ -110,8 +108,8 @@ export function BattingPage() {
     <>
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
-        <StatTile label="Total runs" value={formatCount(overview.totalRuns)} hint="Sum of player runs" />
-        <StatTile label="Highest score" value={formatCount(overview.highestScore)} hint="Highest individual score" />
+        <StatTile label="Total runs" value={formatCount(overview.totalRuns)} />
+        <StatTile label="Highest score" value={formatCount(overview.highestScore)} />
       </div>
 
       <h2 className="section-title">Leaderboards</h2>
@@ -122,7 +120,6 @@ export function BattingPage() {
         <Leaderboard
           title="Most boundaries"
           entries={leaders.boundaries}
-          note={`Fours plus sixes. Based on ${derived.boundaryEligible} of ${derived.rows.length} players with both 4s and 6s recorded. The 10s column is excluded until its meaning is confirmed.`}
         />
       </div>
 
@@ -141,19 +138,15 @@ export function BattingPage() {
       <div className="chart-grid">
         <ChartPanel
           title="Runs distribution"
-          description="How many players fall into each runs range."
           summary={`Players per range: ${runsCounts.map((b) => `${b.label} ${b.count}`).join(', ')}.`}
           hasEnoughData={derived.runsValid >= MIN_CHART_POINTS}
-          insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} players with recorded runs.`}
         >
           <DistributionChart data={runsCounts} xLabel="Runs" palette={palette} />
         </ChartPanel>
         <ChartPanel
           title="Runs versus strike rate"
-          description="Each point is one player: runs scored against the supplied strike rate."
           summary={`${runsPlotted.length} players plotted.`}
           hasEnoughData={hasEnoughPoints(runsPlotted.length)}
-          insufficientMessage={`This chart needs at least ${MIN_CHART_POINTS} players with both runs and strike rate recorded.`}
         >
           <ScatterPlot points={runsPlotted} xLabel="Runs" yLabel="Strike rate" palette={palette} />
         </ChartPanel>

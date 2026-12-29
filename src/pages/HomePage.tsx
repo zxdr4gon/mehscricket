@@ -28,7 +28,6 @@ function RecordTile({ record }: { record: SeasonRecord }) {
       <p className="record-label">{record.label}</p>
       <p className="record-value">{record.value}</p>
       <p className="record-who">{joinNames(record.players)}</p>
-      <p className="record-sub">{record.detail}</p>
     </div>
   );
 }
@@ -107,11 +106,11 @@ export function HomePage() {
 
       <h2 className="section-title">Season overview</h2>
       <div className="stat-grid">
-        <StatTile label="Matches" value={formatCount(derived.record.recorded || null)} hint="With a recorded result" />
+        <StatTile label="Matches" value={formatCount(derived.record.recorded || null)} />
         <StatTile label="Won" value={formatCount(derived.record.won)} />
         <StatTile label="Lost" value={formatCount(derived.record.lost)} />
-        <StatTile label="Total runs" value={formatCount(derived.battingTotals.totalRuns)} hint="Sum of player runs" />
-        <StatTile label="Total wickets" value={formatCount(derived.bowlingTotals.totalWickets)} hint="Sum of player wickets" />
+        <StatTile label="Total runs" value={formatCount(derived.battingTotals.totalRuns)} />
+        <StatTile label="Total wickets" value={formatCount(derived.bowlingTotals.totalWickets)} />
       </div>
 
       <h2 className="section-title">Top performers</h2>
@@ -138,15 +137,15 @@ export function HomePage() {
         </div>
       )}
 
-      <h2 className="section-title">Season records</h2>
-      {derived.records.length === 0 ? (
-        <EmptyStats message="Season records appear once players have recorded figures." />
-      ) : (
-        <div className="record-grid">
-          {derived.records.map((record) => (
-            <RecordTile key={record.label} record={record} />
-          ))}
-        </div>
+      {derived.records.length > 0 && (
+        <>
+          <h2 className="section-title">Season records</h2>
+          <div className="record-grid">
+            {derived.records.map((record) => (
+              <RecordTile key={record.label} record={record} />
+            ))}
+          </div>
+        </>
       )}
     </section>
   );

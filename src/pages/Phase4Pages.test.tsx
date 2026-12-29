@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import battingCsv2526 from '../data/fixtures/real/batting-2025-26.csv?raw';
@@ -91,15 +91,15 @@ describe('MatchesPage', () => {
 });
 
 describe('MatchDetailPage', () => {
-  it('shows each season its own figures with a data-quality warning for a cross-season conflict', () => {
+  it('shows the match without a cross-season warning or data notes', () => {
     wrap(<MatchDetailPage matchId="2026-11-07-niles-west" />);
     expect(screen.getByRole('heading', { level: 1, name: 'v Niles West' })).toBeInTheDocument();
-    const warning = screen.getByRole('complementary', { name: /Recorded differently in the 2025-26 season/ });
-    expect(within(warning).getByRole('row', { name: /Result/ })).toBeInTheDocument();
-    expect(screen.getByText('Player figures for this match are not recorded in the source.')).toBeInTheDocument();
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(screen.queryByText(/Recorded differently/)).toBeNull();
+    expect(screen.queryByText(/not recorded in the source/)).toBeNull();
   });
 
-  it('has no warning while the other season is not loaded', () => {
+  it('shows no warning when the other season is not loaded', () => {
     wrap(<MatchDetailPage matchId="2026-03-23-lake-park" />, {
       value: data({ datasetFor: () => null }),
     });
@@ -111,13 +111,6 @@ describe('MatchDetailPage', () => {
     expect(screen.getByRole('heading', { name: 'Match not found' })).toBeInTheDocument();
   });
 
-  it('requests the other season when it is not loaded yet', () => {
-    const requestSeason = vi.fn();
-    wrap(<MatchDetailPage matchId="2026-11-07-niles-west" />, {
-      value: data({ datasetFor: () => null, requestSeason }),
-    });
-    expect(requestSeason).toHaveBeenCalledWith('2025-26');
-  });
 });
 
 describe('PlayersPage', () => {
