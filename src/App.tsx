@@ -7,14 +7,14 @@ import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { SeasonDataProvider } from './data/refresh/SeasonDataProvider';
 import { HomePage } from './pages/HomePage';
-import { MatchDetailPage } from './pages/MatchDetailPage';
-import { MatchesPage } from './pages/MatchesPage';
 import { NotFoundPage } from './pages/pages';
-import { PlayersPage } from './pages/PlayersPage';
 
 // The statistics pages use Recharts. Loading them on demand keeps the first visit light.
 const BattingPage = lazy(() => import('./pages/BattingPage').then((m) => ({ default: m.BattingPage })));
 const BowlingPage = lazy(() => import('./pages/BowlingPage').then((m) => ({ default: m.BowlingPage })));
+const MatchesPage = lazy(() => import('./pages/MatchesPage').then((m) => ({ default: m.MatchesPage })));
+const MatchDetailPage = lazy(() => import('./pages/MatchDetailPage').then((m) => ({ default: m.MatchDetailPage })));
+const PlayersPage = lazy(() => import('./pages/PlayersPage').then((m) => ({ default: m.PlayersPage })));
 
 export default function App() {
   return (

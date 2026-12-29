@@ -84,3 +84,22 @@ test('a player without a photo shows initials instead', async ({ page }) => {
   const card = page.locator('.player-card', { hasText: 'Murtuza' });
   await expect(card.locator('.player-avatar-initials')).toHaveText('MU');
 });
+
+test('every route opens directly from its address', async ({ page }) => {
+  await serveSheets(page);
+  const cases: { url: string; heading: string }[] = [
+    { url: '/', heading: 'Blue Demon Cricket' },
+    { url: '/batting', heading: 'Batting' },
+    { url: '/bowling', heading: 'Bowling' },
+    { url: '/matches', heading: 'Matches' },
+    { url: '/matches/2026-11-07-niles-west', heading: 'v Niles West' },
+    { url: '/players', heading: 'Players' },
+    { url: '/nope', heading: 'Page not found' },
+  ];
+  for (const { url, heading } of cases) {
+    await page.goto(url);
+    await expect(page.locator('main h1').first()).toContainText(heading);
+  }
+  await page.goto('/players?player=zain');
+  await expect(page.getByRole('dialog', { name: 'Zain' })).toBeVisible();
+});
