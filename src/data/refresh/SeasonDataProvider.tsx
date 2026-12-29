@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { SeasonConfig } from '../../config/seasons';
+import { SEASONS, type SeasonConfig } from '../../config/seasons';
 import { usePreferences } from '../../app/usePreferences';
 import { parseSeasonDataset } from '../parsing/parseSeason';
 import { loadSeasonTexts } from './fetchSeason';
@@ -99,6 +99,24 @@ export function SeasonDataProvider({ path, children }: SeasonDataProviderProps) 
     void load(season, 'manual');
   }, [season, load]);
 
+  const requestSeason = useCallback(
+    (seasonId: string) => {
+      const config = SEASONS.find((s) => s.id === seasonId);
+      const slice = slicesRef.current[seasonId];
+      if (config && !slice?.dataset && !inFlight.current.has(seasonId)) {
+        void load(config, 'initial');
+      }
+    },
+    [load],
+  );
+
+  const datasetFor = useCallback(
+    (seasonId: string) => slicesRef.current[seasonId]?.dataset ?? null,
+    // Re-derive when any slice changes so callers see freshly loaded seasons.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [slices],
+  );
+
   const slice = slices[season.id] ?? EMPTY_SLICE;
 
   const value = useMemo<SeasonDataValue>(
@@ -109,8 +127,10 @@ export function SeasonDataProvider({ path, children }: SeasonDataProviderProps) 
       refreshing: slice.refreshing,
       error: slice.error,
       refresh,
+      datasetFor,
+      requestSeason,
     }),
-    [slice.dataset, slice.status, slice.refreshing, slice.error, refresh],
+    [slice.dataset, slice.status, slice.refreshing, slice.error, refresh, datasetFor, requestSeason],
   );
 
   return <SeasonDataContext.Provider value={value}>{children}</SeasonDataContext.Provider>;

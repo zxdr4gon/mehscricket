@@ -10,6 +10,10 @@ export interface SeasonDataValue {
   /** Friendly message for visitors; never a technical detail. */
   error: string | null;
   refresh: () => void;
+  /** Dataset for any configured season that has been loaded, or null. */
+  datasetFor: (seasonId: string) => SeasonDataset | null;
+  /** Loads another configured season on demand, for example to compare a match across seasons. */
+  requestSeason: (seasonId: string) => void;
 }
 
 export const SeasonDataContext = createContext<SeasonDataValue | null>(null);

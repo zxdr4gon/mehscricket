@@ -7,6 +7,7 @@ import bowlingCsv2526 from '../data/fixtures/real/bowling-2025-26.csv?raw';
 import bowlingCsv2627 from '../data/fixtures/real/bowling-2026-27.csv?raw';
 import matchesCsv2526 from '../data/fixtures/real/matches-2025-26.csv?raw';
 import matchesCsv2627 from '../data/fixtures/real/matches-2026-27.csv?raw';
+import { TestRoute } from '../app/testRoute';
 import { PreferencesContext, type PreferencesValue } from '../app/preferencesContext';
 import { SEASONS } from '../config/seasons';
 import { SeasonDataContext, type SeasonDataValue } from '../data/refresh/seasonDataContext';
@@ -44,6 +45,8 @@ function data(overrides: Partial<SeasonDataValue> = {}): SeasonDataValue {
     refreshing: false,
     error: null,
     refresh: () => {},
+    datasetFor: () => null,
+    requestSeason: () => {},
     ...overrides,
   };
 }
@@ -58,11 +61,13 @@ function renderPage(
 ) {
   const Page = page === 'batting' ? BattingPage : BowlingPage;
   return render(
+    <TestRoute>
     <PreferencesContext.Provider value={preferences(seasonIndex, theme)}>
       <SeasonDataContext.Provider value={value}>
         <Page />
       </SeasonDataContext.Provider>
-    </PreferencesContext.Provider>,
+    </PreferencesContext.Provider>
+    </TestRoute>,
   );
 }
 

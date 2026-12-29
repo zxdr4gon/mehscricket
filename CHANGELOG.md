@@ -4,14 +4,27 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
-### Visual redesign and homepage (2026-12-28; on `phase-3-statistics`, not merged)
-- Restored the navy glass visual direction from the original Blue Demon Cricket site: navy gradient hero bands, translucent header and phone tab bar, richer cards. The palette is proposed and pending owner approval (docs/03).
+### Phase 4 — Matches, players and homepage (2026-12-28; PR #4 open on `phase-4-matches-players`, not merged)
+- Matches list at `/matches`: result filter (All, Won, Lost, Tied, No result, with counts), newest or oldest first, and links to each match.
+- Match detail at `/matches/<date>-<opponent>` (suffix `-2`, `-3` for collisions): team and opponent scores with overs, previous and next match in the season, and the note that player figures are not recorded in the source.
+- Cross-season conflicts (Lake Park 2026-03-23 and Niles West 2026-11-07) show a warning with each season's own sheet figures. Nothing is chosen or changed.
+- Players directory at `/players`: search and sort work together. Role labels come only from the sheets a player appears on (Batting, Bowling, Batting & Bowling). Duplicate names are kept separate and flagged.
+- Player profile opens as an overlay at `?player=<key>` (full screen on phones, panel on desktop). Focus is trapped, Escape closes it, focus returns to the opener, and page scroll is locked. It follows the selected season.
+- Photos are converted from GitHub `/blob/` links to raw image URLs at display time; the sheet is not modified. Initials are shown when no photo is available or it fails to load.
+- Homepage charts (lazy-loaded Recharts): runs scored per match, wickets taken per match, results, and runs scored against runs conceded. Recent matches on the homepage link to their detail pages.
+- Lazy loading: the Matches, Match detail and Players pages now load on demand, like Batting and Bowling. Homepage charts stay lazy.
+- Direct navigation to every route (including a match detail address and a player link) is covered by a browser test.
+- Routing: `/matches/:id` is supported; the Matches and Players navigation items stay highlighted on their sub-pages. The season data context can load another configured season on demand.
+- Tests: 226 unit/component tests (17 Phase 4 domain tests, 9 Phase 4 component tests); 56 Playwright tests (40 existing plus 16 Phase 4).
+
+### Visual redesign and homepage (2026-12-28; merged to `main` via PR #3, merge commit `49c5721`; design and palette approved by the owner)
+- Restored the navy glass visual direction from the original Blue Demon Cricket site: navy gradient hero bands, translucent header and phone tab bar, richer cards. The palette was approved by the owner on 2026-12-28.
 - Built the homepage: team hero with season record, season overview, top run scorers, top wicket takers, recent matches (newest first, from the Result column), and season records (highest score, most wickets, best economy, most boundaries, with ties listed). Uses existing pipeline data only; match detail pages and player profiles remain Phase 4.
 - Removed instructional helper text from the stats pages. Sorting is shown by sort arrows on every column heading. The boundaries explanation and the team bowling footnote are kept as data explanations.
 - Phone: the season label is visually hidden to make room; the footer clears the fixed tab bar.
 - Tests: 198 unit/component tests; 40 Playwright tests.
 
-### Phase 3 — Statistics pages (2026-12-28; implemented on `phase-3-statistics`, PR #3, not merged)
+### Phase 3 — Statistics pages (2026-12-28; merged to `main` via PR #3, merge commit `49c5721`)
 - Added the Batting page: season overview (total runs, highest score), four leaderboards (most runs, best average, best strike rate, most boundaries), a full sortable table, and two charts (runs distribution, runs versus strike rate).
 - Added the Bowling page: season overview (total wickets), four leaderboards (most wickets, best average, best economy, best strike rate), a full sortable table, and two charts (wickets distribution, wickets versus economy).
 - Spreadsheet averages, strike rates and economy are displayed as supplied.
