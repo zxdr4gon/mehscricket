@@ -10,7 +10,7 @@ UI copy cleanup (two passes) was merged to `main` as `925c575` (PR #5).
 
 Phase 5 (player comparison) is implemented on branch `phase-5-comparison` (created from `main` at `925c575`). It is pending owner review of its Vercel preview and PR. It is **not merged**.
 
-Tests on `phase-5-comparison`: 256 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
+Tests on `phase-5-comparison`: 258 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
 
 ## Project summary
 

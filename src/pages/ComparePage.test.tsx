@@ -142,6 +142,15 @@ describe('ComparePage', () => {
     expect(navigate).toHaveBeenLastCalledWith('/compare?a=anas', { replace: true, scroll: false });
   });
 
+  it('an empty slot keeps its selector and shows no dashes down its column', () => {
+    renderCompare('?b=zain', DS2627);
+    expect(screen.getByLabelText('Player one')).toHaveValue('');
+    const runsRow = screen.getByText('Runs', { selector: '.compare-label' }).closest('.compare-row') as HTMLElement;
+    expect(runsRow.firstElementChild).toHaveTextContent('');
+    expect(runsRow.firstElementChild?.textContent).toBe('');
+    expect(within(runsRow).getByText('67')).toBeVisible();
+  });
+
   it('batting-only players have no bowling values shown and no bowling highlight', () => {
     renderCompare('?a=eshan&b=zain', DS2526);
     const wicketsRow = screen.getByText('Wickets', { selector: '.compare-label' }).closest('.compare-row') as HTMLElement;

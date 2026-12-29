@@ -138,6 +138,14 @@ describe('statistic comparison', () => {
     expect(wickets.better).toBeNull();
   });
 
+  it('an empty slot shows no value text and is never highlighted', () => {
+    const zain = find(PLAYERS_2627, 'Zain');
+    const result = compareStat(null, zain, statNamed(BATTING_STATS, 'Runs'));
+    expect(result.leftText).toBe('');
+    expect(result.rightText).toBe('67');
+    expect(result.better).toBeNull();
+  });
+
   it('a genuine zero is compared normally, so 2 wickets beats 0 wickets', () => {
     const zayed = find(PLAYERS_2526, 'Zayed'); // 0 wickets
     const zaid = find(PLAYERS_2526, 'Zaid'); // 5 wickets

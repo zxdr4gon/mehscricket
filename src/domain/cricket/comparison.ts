@@ -88,7 +88,8 @@ function numberOf(player: PlayerProfile | null, stat: CompareStat): number | nul
 }
 
 function textOf(player: PlayerProfile | null, stat: CompareStat): string {
-  if (!player) return '-';
+  // An empty slot shows its selector prompt, not a column of dashes.
+  if (!player) return '';
   const cell = stat.read(player);
   return cell ? displayValue(cell) : '-';
 }

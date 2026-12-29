@@ -296,6 +296,7 @@ If the Photo URL is blank, invalid, inaccessible, or the image fails to load, sh
 - No indicator for volume or neutral statistics: Matches, Innings, Balls, Overs, Runs conceded, Not outs.
 - Equal values are neutral. Missing ("-"), blank, or invalid values are never highlighted and never treated as zero. A genuine zero is compared normally.
 - A bowling average or strike rate with zero wickets is shown as "-", following the profile rule.
+- An empty comparison slot shows its selector prompt and no values; dashes are not shown down an empty column.
 - No overall winner or score is shown.
 - No charts in this version.
 - Season: comparisons use the globally selected season only. When the season changes, each selected player is looked up in the new season. A player who does not exist there clears that slot back to its empty selector.

@@ -135,6 +135,11 @@ The detailed specifications remain the primary source for implementation require
 - Verified 2026-12-29: sheet averages, strike rates and economy match raw totals in both seasons (`consistency.ts` and real-data tests pass, 33 tests). The consistency module only reports; it never changes values.
 - Verified 2026-12-29: the role rule below is applied, so 2025-26 Anas, Kris and Rishi are labelled Batting; their all-"-" or blank bowling rows do not count.
 
+## 2026-12-29 — Phase 5 empty slot and directory (owner)
+
+- When one comparison slot is empty, its selector prompt is shown and that column carries no values. Dashes are not filled down an empty column. A selected player with a missing statistic still shows "-".
+- Players with neither meaningful batting nor bowling figures stay in the Players directory. They show no role label on cards or profiles.
+
 ## 2026-12-29 — Role classification (owner)
 
 - A player's role comes from meaningful recorded figures only, not from the presence of a row.
