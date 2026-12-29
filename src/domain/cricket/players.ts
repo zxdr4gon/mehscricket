@@ -1,9 +1,13 @@
 import type { BattingRecord, BowlingRecord } from '../../data/types';
 import { compareSortValues } from './sorting';
-import { valueOrNull } from './values';
+import { valueOrNull, type ParsedValue } from './values';
 
-/** Labels come only from which recorded sheets a player appears on, never from assumptions. */
-export type PlayerRole = 'Batting' | 'Bowling' | 'Batting & Bowling';
+/**
+ * Labels come only from meaningful recorded figures. A row whose cells are all blank or "-" does
+ * not establish participation, and a row that contains only a Matches value does not either.
+ * "Neither" means the player has no meaningful figures in either discipline.
+ */
+export type PlayerRole = 'Batting' | 'Bowling' | 'Batting & Bowling' | 'Neither';
 
 export interface PlayerProfile {
   /** URL key: trimmed, lowercase name. Suffixed when the source has duplicate names. */
@@ -11,8 +15,13 @@ export interface PlayerProfile {
   name: string;
   role: PlayerRole;
   photoUrl: string | null;
+  /** The batting row, kept for catches even when batting did not count as played. */
   batting: BattingRecord | null;
   bowling: BowlingRecord | null;
+  /** True when the batting row carries meaningful batting figures. */
+  battingPlayed: boolean;
+  /** True when the bowling row carries meaningful bowling figures (a genuine zero counts). */
+  bowlingPlayed: boolean;
   /** True when the source has more than one row with this name; those rows are not merged. */
   ambiguous: boolean;
 }
@@ -22,9 +31,44 @@ export function playerKey(name: string): string {
   return name.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
-function roleOf(batting: BattingRecord | null, bowling: BowlingRecord | null): PlayerRole {
-  if (batting && bowling) return 'Batting & Bowling';
-  return bowling ? 'Bowling' : 'Batting';
+function hasValue(cell: ParsedValue<number>): boolean {
+  return cell.kind === 'value';
+}
+
+/** Meaningful batting figures. Matches, Catches and 10s are not used to establish batting. */
+export function battingPlayed(row: BattingRecord | null): boolean {
+  if (!row) return false;
+  return [row.innings, row.runs, row.balls, row.strikeRate, row.average, row.notOuts, row.highScore, row.fours, row.sixes].some(
+    hasValue,
+  );
+}
+
+/** Meaningful bowling figures. A genuine zero (for example zero wickets with an economy) counts. */
+export function bowlingPlayed(row: BowlingRecord | null): boolean {
+  if (!row) return false;
+  return [row.innings, row.wickets, row.balls, row.overs, row.runsConceded, row.economy, row.average, row.strikeRate].some(
+    hasValue,
+  );
+}
+
+export function roleFrom(battingDid: boolean, bowlingDid: boolean): PlayerRole {
+  if (battingDid && bowlingDid) return 'Batting & Bowling';
+  if (battingDid) return 'Batting';
+  if (bowlingDid) return 'Bowling';
+  return 'Neither';
+}
+
+function profileOf(
+  fields: Pick<PlayerProfile, 'key' | 'name' | 'photoUrl' | 'batting' | 'bowling' | 'ambiguous'>,
+): PlayerProfile {
+  const battingDid = battingPlayed(fields.batting);
+  const bowlingDid = bowlingPlayed(fields.bowling);
+  return {
+    ...fields,
+    battingPlayed: battingDid,
+    bowlingPlayed: bowlingDid,
+    role: roleFrom(battingDid, bowlingDid),
+  };
 }
 
 /**
@@ -46,40 +90,43 @@ export function buildPlayers(batting: readonly BattingRecord[], bowling: readonl
     if (!duplicated) {
       const bat = b[0] ?? null;
       const bowl = w[0] ?? null;
-      profiles.push({
-        key,
-        name: (bat ?? bowl)!.player.trim(),
-        role: roleOf(bat, bowl),
-        photoUrl: bat?.photoUrl ?? null,
-        batting: bat,
-        bowling: bowl,
-        ambiguous: false,
-      });
+      profiles.push(
+        profileOf({
+          key,
+          name: (bat ?? bowl)!.player.trim(),
+          photoUrl: bat?.photoUrl ?? null,
+          batting: bat,
+          bowling: bowl,
+          ambiguous: false,
+        }),
+      );
       continue;
     }
 
     // Duplicate names: one separate, flagged entry per source row. Nothing is merged.
     b.forEach((row, i) =>
-      profiles.push({
-        key: `${key}#batting-${i + 1}`,
-        name: row.player.trim(),
-        role: 'Batting',
-        photoUrl: row.photoUrl,
-        batting: row,
-        bowling: null,
-        ambiguous: true,
-      }),
+      profiles.push(
+        profileOf({
+          key: `${key}#batting-${i + 1}`,
+          name: row.player.trim(),
+          photoUrl: row.photoUrl,
+          batting: row,
+          bowling: null,
+          ambiguous: true,
+        }),
+      ),
     );
     w.forEach((row, i) =>
-      profiles.push({
-        key: `${key}#bowling-${i + 1}`,
-        name: row.player.trim(),
-        role: 'Bowling',
-        photoUrl: null,
-        batting: null,
-        bowling: row,
-        ambiguous: true,
-      }),
+      profiles.push(
+        profileOf({
+          key: `${key}#bowling-${i + 1}`,
+          name: row.player.trim(),
+          photoUrl: null,
+          batting: null,
+          bowling: row,
+          ambiguous: true,
+        }),
+      ),
     );
   }
   return profiles;
@@ -111,9 +158,9 @@ function sortValue(player: PlayerProfile, sort: PlayerSort): number | string | n
     case 'name':
       return player.name.toLowerCase();
     case 'runs':
-      return player.batting ? valueOrNull(player.batting.runs) : null;
+      return player.battingPlayed && player.batting ? valueOrNull(player.batting.runs) : null;
     case 'wickets':
-      return player.bowling ? valueOrNull(player.bowling.wickets) : null;
+      return player.bowlingPlayed && player.bowling ? valueOrNull(player.bowling.wickets) : null;
     case 'catches':
       return player.batting ? valueOrNull(player.batting.catches) : null;
   }

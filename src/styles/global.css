@@ -1375,3 +1375,175 @@ p {
 .directory-controls {
   margin-top: 16px;
 }
+
+/* ---------- Player comparison (Phase 5) ---------- */
+.compare-entry {
+  margin: 12px 0 20px;
+}
+
+.compare-entry a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.compare-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+
+.compare-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.compare-slot-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.compare-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.compare-select select {
+  width: 100%;
+}
+
+.compare-empty-avatar {
+  background: var(--surface-raised);
+}
+
+.compare-clear {
+  align-self: flex-start;
+}
+
+.compare-swap {
+  align-self: center;
+  margin-top: 40px;
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.compare-table {
+  margin-top: 24px;
+  padding: 8px 18px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.compare-section-title {
+  margin: 18px 0 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(96px, 150px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-row:last-child {
+  border-bottom: 0;
+}
+
+.compare-row > :first-child {
+  text-align: right;
+}
+
+.compare-row > :nth-child(2) {
+  text-align: center;
+}
+
+.compare-row > :last-child {
+  text-align: left;
+}
+
+.compare-head {
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.compare-name {
+  overflow-wrap: anywhere;
+}
+
+.compare-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.compare-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.compare-value.is-better {
+  color: var(--win);
+}
+
+.compare-better {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 6px 2px 0;
+  border-radius: 50%;
+  background: var(--win);
+  box-shadow: 0 0 0 3px var(--win-soft);
+  vertical-align: middle;
+}
+
+.compare-row > :last-child .compare-better {
+  margin: 0 0 2px 6px;
+}
+
+.compare-from-profile {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .compare-selectors {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .compare-swap {
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .compare-row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .compare-label {
+    font-size: 0.8rem;
+  }
+}

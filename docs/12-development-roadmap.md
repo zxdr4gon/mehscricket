@@ -57,9 +57,14 @@ Acceptance: result labels and score/overs match the specification; selected-seas
 
 ## Phase 5 — Player comparison
 
-- Two-player comparison.
+- Two-player comparison at `/compare?a=&b=`, with entry from the Players page and each profile (no new navigation tab).
+- Batting, Bowling and Fielding (Catches) sections; no charts.
+- Swap and clear controls; the same player cannot fill both slots; numbered labels for duplicate names.
+- Subtle better-value indicator only when both values are valid and different; no overall winner.
+- Season switching re-resolves both players and clears any player absent from the new season.
+- Reuses existing photos and initials fallbacks.
 
-Acceptance: selected-season data only; comparison behavior tested. (Directory, photos and profile overlay moved to Phase 4.)
+Acceptance: selected-season data only; comparison behavior tested, including missing, zero, duplicate and season-switch cases; no spreadsheet figures recalculated. (Directory, photos and profile overlay moved to Phase 4.)
 
 ## Phase 6 — PWA and polish
 

@@ -40,11 +40,13 @@
 - Initials avatar for missing/broken photo.
 
 ## Player comparison
-- Exactly two players.
-- Both selections editable.
-- All available selected-season stats.
-- Better-value highlight only when comparable.
-- Equal neutral; missing/incomparable unhighlighted.
+- Exactly two players; the same player cannot fill both slots.
+- Both selections editable; swap and clear controls.
+- Entry from the Players page and from each profile.
+- Selected-season stats only. A player absent from a new season clears their slot.
+- Subtle better-value indicator only when both values are valid and different; equal, missing and incomparable values unhighlighted.
+- No overall winner and no charts.
+- Duplicate names: numbered labels.
 
 ## Match filters
 - All

@@ -28,16 +28,16 @@ function PlayerCard({ player }: { player: PlayerProfile }) {
           <PlayerAvatar name={player.name} photoUrl={player.photoUrl} />
           <span>
             <span className="player-card-name">{player.name}</span>
-            <span className="player-card-role">{player.role}</span>
+            {player.role !== 'Neither' && <span className="player-card-role">{player.role}</span>}
           </span>
         </span>
         <span className="player-card-stats">
           <span>
-            <b>{player.batting ? displayValue(player.batting.runs) : '-'}</b>
+            <b>{player.battingPlayed && player.batting ? displayValue(player.batting.runs) : '-'}</b>
             <small>Runs</small>
           </span>
           <span>
-            <b>{player.bowling ? displayValue(player.bowling.wickets) : '-'}</b>
+            <b>{player.bowlingPlayed && player.bowling ? displayValue(player.bowling.wickets) : '-'}</b>
             <small>Wickets</small>
           </span>
           <span>
@@ -103,6 +103,16 @@ export function PlayersPage() {
           </select>
         </div>
       </div>
+
+      <p className="compare-entry">
+        <a
+          className="text-button"
+          href="/compare"
+          onClick={(event) => handleInternalLink(event, '/compare', navigate, { scroll: false })}
+        >
+          Compare players
+        </a>
+      </p>
 
       <p className="page-meta" aria-live="polite">
         {visible.length} of {players.length} {players.length === 1 ? 'player' : 'players'}
