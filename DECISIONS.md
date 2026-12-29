@@ -110,3 +110,10 @@ The detailed specifications remain the primary source for implementation require
 - Not changed: each season's figures are still shown exactly as its own sheet records them. The cross-season comparison logic (`matchConflicts`) remains in the code and its tests, but is not displayed.
 - Charts with insufficient data are hidden rather than explained.
 - Unavailable values still show "-" (hyphen), as in the existing specification and tests.
+
+## 2026-12-28 — UI copy cleanup, second pass (owner)
+
+- Visitors see statistics and navigation, not explanations of them. No visible text explains data quality, missing values, calculations or sources. Missing values show "-". Empty leaderboards show "-".
+- An incomplete download is rejected quietly, and the last good figures stay on screen. Data checks still run internally.
+- Genuine error, retry and loading messages remain. Empty-state messages for lists with no records and no search matches remain.
+- A source scan test (`src/test/noExplanatoryCopy.test.ts`) enforces this for UI files.

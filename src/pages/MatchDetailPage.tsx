@@ -62,7 +62,6 @@ export function MatchDetailPage({ matchId }: MatchDetailPageProps) {
           Match not found
         </h1>
         <p className="page-meta">Season {season.label}</p>
-        <p>This match isn't recorded in the {season.label} season.</p>
       </section>
     );
   }
@@ -73,14 +72,14 @@ export function MatchDetailPage({ matchId }: MatchDetailPageProps) {
   const previous = index > 0 ? dated[index - 1] : null;
   const next = index >= 0 && index < dated.length - 1 ? dated[index + 1] : null;
   const result = match.result.kind === 'value' ? match.result.value : null;
-  const opponent = match.opponent ?? 'Opponent not recorded';
+  const opponent = match.opponent ?? '-';
 
   return (
     <section className="stats-page match-detail" aria-labelledby="page-title">
       {backLink}
       <header className="page-hero">
         <h1 id="page-title" className="page-title">
-          v {match.opponent ?? 'Opponent not recorded'}
+          {match.opponent ? `v ${match.opponent}` : '-'}
         </h1>
         <p className="page-meta">
           {formatLongDate(match.date)} · Season {season.label}

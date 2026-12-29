@@ -6,7 +6,7 @@
 
 **Stage:** Phases 1–4 are complete and merged into `main`. Phase 3 was merged via PR #3 (merge commit `49c5721`), and the owner approved the Phase 3 visual redesign and palette on 2026-12-28. Phase 4 was merged via PR #4 (merge commit `b2c148a`); production deployment `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` is READY.
 
-UI copy cleanup (removal of explanatory text) is on branch `ui-copy-cleanup`, **PR #5, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
+UI copy cleanup (removal of explanatory text, two passes) is on branch `ui-copy-cleanup`, **PR #5, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
 
 Phase 4 (Matches, players and homepage) is implemented on branch `phase-4-matches-players` as **PR #4, open and not merged**, awaiting owner review. Phase 5 (player comparison) has not started.
 
@@ -132,7 +132,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 ### Tests and checks (latest run, branch `ui-copy-cleanup`)
 - `npx tsc --noEmit -p tsconfig.json`: pass.
 - `npx eslint src e2e`: pass.
-- `npx vitest run`: 225 tests pass.
+- `npx vitest run`: 226 tests pass (20 files, including the explanatory-copy scan).
 - `npx playwright test`: 56 tests pass on desktop Chromium and the phone viewport.
 - `npm run build`: pass.
 - Not tested: real phones or Safari/Firefox. Mobile results are viewport emulation only.

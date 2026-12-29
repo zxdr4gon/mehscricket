@@ -96,11 +96,7 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
           </button>
         </div>
 
-        {!profile ? (
-          <p className="player-missing">
-            This player isn't recorded in the {seasonLabel} season.
-          </p>
-        ) : (
+        {profile && (
           <div className="player-dialog-body">
             <section className="player-section" aria-label="Identity">
               <div className="player-identity">

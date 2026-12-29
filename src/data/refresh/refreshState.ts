@@ -64,7 +64,8 @@ export function applyLoaded(
     return { ...slice, refreshing: false, status: 'ready', error: null };
   }
   if (slice.dataset !== null && isSuspiciousEmpty(slice.dataset, dataset)) {
-    return applyFailure(slice, 'The new figures were incomplete, so the last loaded figures are still shown.');
+    // An incomplete download is rejected quietly; the last loaded figures stay on screen.
+    return { ...slice, refreshing: false, status: 'ready', error: null };
   }
   const showNow = mode !== 'auto' || slice.dataset === null;
   if (showNow) {

@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { serveSheets } from './support/sheets';
 
 const WITH_DATA_MESSAGE = "We couldn't update the figures just now. Showing the last loaded figures.";
-const INCOMPLETE_MESSAGE = 'The new figures were incomplete, so the last loaded figures are still shown.';
 const NO_DATA_MESSAGE ="The statistics couldn't be loaded. Check your connection and try again.";
 
 test('initial load shows the last-updated time from the real sheets', async ({ page }) => {
@@ -75,7 +74,7 @@ test('an empty timer refresh is rejected and the last loaded data is kept', asyn
   await expect(page.getByText(/Last updated .*10:00/)).toBeVisible();
   harness.mode = 'empty';
   await page.clock.fastForward('05:00');
-  await expect(page.getByRole('alert')).toHaveText(INCOMPLETE_MESSAGE);
+  await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByText(/Last updated .*10:00/)).toBeVisible();
 });
 

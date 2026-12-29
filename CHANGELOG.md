@@ -7,7 +7,9 @@ A chronological record of meaningful project changes. Add new entries at the top
 ### UI copy cleanup (2026-12-28; branch `ui-copy-cleanup`, PR #5, not merged)
 - Removed explanatory text and data caveats across the site: the match-detail cross-season warning and its table; the "player figures not recorded" note; stat-tile hint lines; the batting boundaries explanation and 10s note; the bowling team footnote; chart descriptions and insufficient-data messages (a chart with too little data is now hidden); homepage record detail lines and the empty-records message; the duplicate-name caveat on player profiles; the footer data-source tagline.
 - Calculations, source data, navigation, filters, headings, labels, chart titles and error or loading states are unchanged. Unavailable values still show "-".
-- Tests updated for the removed copy: 225 unit/component tests and 56 Playwright tests pass.
+- Second pass: removed the empty-leaderboard sentence (now "-"), the "not recorded" fallbacks for missing dates and opponents (now "-"), the match and player not-found explanations, and the refresh message about incomplete figures. An incomplete download is still rejected and the last good figures stay on screen, without a message.
+- Added a source scan test that fails if explanatory copy about data, calculations or missing values returns to any visible UI file.
+- Tests updated for the removed copy: 226 unit/component tests and 56 Playwright tests pass.
 
 ### Phase 4 — Matches, players and homepage (2026-12-28; merged to `main` as `b2c148a`; production READY)
 - Matches list at `/matches`: result filter (All, Won, Lost, Tied, No result, with counts), newest or oldest first, and links to each match.

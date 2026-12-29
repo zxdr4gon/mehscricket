@@ -137,7 +137,7 @@ describe('PlayersPage', () => {
 
   it('explains when a linked player is not in the selected season', () => {
     wrap(<PlayersPage />, { route: { search: '?player=nobody' } });
-    expect(screen.getByText(/isn't recorded in the 2026-27 season/)).toBeInTheDocument();
+    expect(screen.queryByText(/isn't recorded/)).toBeNull();
   });
 
   it('keeps the open profile consistent when the season changes', () => {

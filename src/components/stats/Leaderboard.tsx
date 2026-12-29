@@ -13,7 +13,7 @@ export function Leaderboard({ title, entries }: LeaderboardProps) {
         {title}
       </h3>
       {entries.length === 0 ? (
-        <p className="leaderboard-empty">No players have a valid value for this measure yet.</p>
+        <p className="leaderboard-empty">-</p>
       ) : (
         <ol className="leaderboard-list">
           {entries.map((entry, index) => (
