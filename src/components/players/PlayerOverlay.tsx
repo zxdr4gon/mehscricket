@@ -81,6 +81,7 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
   const batting = profile?.batting ?? null;
   const bowling = profile?.bowling ?? null;
   const compareTarget = profile ? `/compare?a=${encodeURIComponent(profile.key)}` : '/compare';
+  const cardTarget = profile ? `/card?player=${encodeURIComponent(profile.key)}` : '/card';
   // Average is shown as "-" when no wickets were taken, even if the sheet has a figure.
   const bowlingAverage =
     bowling && bowling.wickets.kind === 'value' && bowling.wickets.value === 0 ? null : bowling?.average ?? null;
@@ -114,6 +115,13 @@ export function PlayerOverlay({ profile, missingKey, seasonLabel, onClose }: Pla
                     onClick={(event) => handleInternalLink(event, compareTarget, navigate, { scroll: false })}
                   >
                     Compare
+                  </a>
+                  <a
+                    className="text-button compare-from-profile"
+                    href={cardTarget}
+                    onClick={(event) => handleInternalLink(event, cardTarget, navigate, { scroll: false })}
+                  >
+                    Create card
                   </a>
                 </div>
               </div>

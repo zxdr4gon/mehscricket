@@ -71,6 +71,6 @@ test('the comparison page has no horizontal scrolling', async ({ page }) => {
   await serveSheets(page);
   await page.goto('/compare?a=zain&b=zaiduddin');
   await expect(page.getByRole('heading', { name: 'Fielding' })).toBeVisible();
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const overflow = await page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth');
   expect(overflow).toBeLessThanOrEqual(0);
 });
