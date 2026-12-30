@@ -4,6 +4,11 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Rating system specification (2026-12-30; branch `docs/rating-system-spec`)
+- Added `docs/15-rating-system.md`: the approved mathematics for BAT, POW, TEMPO, BOWL and OVR, with frozen club constants, edge cases, and the recalculated 17-record table.
+- Recorded the approved decisions in `DECISIONS.md`, including the reversal of the earlier "no overall rating" card decision.
+- Documentation only. No application code changed. Visual concepts and implementation are not started.
+
 ### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, PR open, not merged)
 - Comparison page at `/compare?a=<player>&b=<player>`, lazy-loaded. No new navigation tab. Entry points: a "Compare players" link on the Players page and a "Compare" action on each player profile.
 - Two selectors with swap and clear controls. The same player cannot fill both slots. Duplicate names get plain numbered labels ("Ali", "Ali 2").

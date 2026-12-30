@@ -149,3 +149,15 @@ The detailed specifications remain the primary source for implementation require
 - Example: 2025-26 Zayed (0 wickets, economy 7.85) is Batting & Bowling. Anas, Kris and Rishi (2025-26) are Batting.
 - Profiles show a Batting or Bowling section only when that discipline counts. Catches stay in the Fielding section for any player.
 - The "Neither" label is not shown on cards or profiles.
+
+## Player rating system (owner, 2026-12-30)
+
+- Approved specification: `docs/15-rating-system.md`. It is the authoritative source for the rating mathematics.
+- **Reverses** the earlier "no overall rating" card decision. OVR is now shown on the player card.
+- Every card shows four attributes on a 1–99 scale: BAT, POW, TEMPO, BOWL. OVR is shown separately.
+- Card types: All-Rounder (default), Batter, Bowler. They are chosen manually, never inferred. Card type changes only the OVR weights; all four attributes stay visible.
+- Missing data is set to 40. A genuine zero is evidence. Invalid or inconsistent data is set to 40 and flagged internally only. No data-quality warnings or explanations appear on the website.
+- Spreadsheet statistics remain authoritative. BAT uses the sheet's Average directly when D ≥ 1; the Runs-based formula applies only when D = 0 (not-outs).
+- Club medians and σ are frozen (v1). Benchmarks come only from club data. No T20 or external population is used. Bowling is 10-over cricket.
+- No bowling cap is assumed. Calculations use observed sample sizes only. Competition-rule confirmation remains a separate open item.
+- Visual design and implementation are not approved yet. They need a separate owner approval.
