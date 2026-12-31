@@ -80,7 +80,7 @@ Do not claim real-device testing if only viewport emulation was performed. State
 - [ ] Cricket overs logic verified.
 - [ ] Score parsing and result mapping verified.
 - [ ] Tables, filters, and comparisons verified.
-- [ ] Refresh failure preserves prior dataset.
+- [x] Refresh failure preserves prior dataset. Covered by `e2e/refresh.spec.ts` (16 tests, desktop and phone): a failed timer refresh, a failed manual refresh and an empty file each keep the last loaded figures and show the friendly message. Simulated server errors and empty files only; a real Google outage has not been tested.
 - [ ] Mobile and desktop layouts checked.
 - [ ] Accessibility basics checked.
 - [ ] PWA manifest/icons validated.
