@@ -658,6 +658,28 @@ p {
   background: var(--surface-raised);
 }
 
+/* Sticky Player column: fully opaque backgrounds that match each row's striping and hover, so
+   scrolled cells never show through. The striping and hover rules above set semi-transparent
+   backgrounds on every cell, which would otherwise override .col-sticky. */
+.stats-table tbody td.col-sticky {
+  background-color: var(--surface);
+}
+
+.stats-table tbody tr:nth-child(even):not(:hover) td.col-sticky {
+  background-color: var(--surface);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.015));
+}
+
+:root[data-theme='light'] .stats-table tbody tr:nth-child(even):not(:hover) td.col-sticky {
+  background-color: #fafcff;
+  background-image: none;
+}
+
+.stats-table tbody tr:hover td.col-sticky {
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
