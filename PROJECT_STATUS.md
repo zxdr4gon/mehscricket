@@ -62,7 +62,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] Team palette and visual redesign approved (2026-12-28)
 - [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below)
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined boundaries metric; see spec §6)
-- [ ] Larger logo (PNG or SVG, at least 512×512 px) for PWA icons in Phase 6; current logo is 160×160 px
+- [x] Larger logo: only 160×160 px available; a 512×512 icon was generated from it (soft). Owner should supply a true 512×512 original.
 - [ ] Optional: official colour codes, player photos
 - [x] Phase 4 reviewed and merged (PR #4, merge commit `b2c148a`, 2026-12-28)
 - [ ] Owner review and merge decision for PR #5 (UI copy cleanup)
@@ -132,7 +132,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - UI copy cleanup review and merge decision (PR #5).
 - Phase 5 — Player comparison (PR open, not merged).
 - Rating system: visual concepts, then implementation (both pending owner approval).
-- Phase 6 — PWA manifest, icons and installation (needs a 512×512 logo).
+- Phase 6 — PWA offline support and installation behaviour (icons and manifest added on `release/launch-checks`).
 
 ### Tests and checks (latest run, branch `ui-copy-cleanup`)
 - `npx tsc --noEmit -p tsconfig.json`: pass.
