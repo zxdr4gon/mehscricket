@@ -145,7 +145,7 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - **App icon quality:** the only logo source is 160×160 px. The 512×512 icon is upscaled and soft. A true 512×512 original would fix it.
 - **npm audit:** 8 dev/test-only vulnerabilities remain (see Known issues).
 - **Browser coverage:** Safari, Firefox, and real phones were not tested. Mobile results come from emulated viewports and the owner's live check.
-- **Refresh-after-success:** the failed-refresh behaviour (keep last valid data) is in the spec, but the browser test covers a failed first load, not a failed refresh after success. Add a test if desired.
+- **Refresh failure:** verified by `e2e/refresh.spec.ts` (failed timer and manual refreshes and empty files keep the last loaded figures). Simulated only; a real Google outage has not been tested.
 - **Owner decisions still open:** competition-rule confirmation of the bowling cap (`DECISIONS.md`); fate of the old `player-cards` page on the old site; meaning of the `10s` column; Lake Park 2026-03-23 and Niles West 2026-11-07 conflicts; Lake Park 2026-04-20 (lost although 55/5 in 8.2 overs beats 54/4 in 10 overs; possible rain/DLS, not inferred).
 - **Minor:** light-theme contrast of the "N of M players" count on the Players page; "-" vs "–" for unavailable values; delete old remote branches (`docs/rating-system-spec`, `feature/rating-player-card`, others).
 
