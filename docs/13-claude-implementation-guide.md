@@ -162,7 +162,8 @@ Status as of 2026-12-30: the site is live, and the owner checked live data and p
 - Each season has three published tabs: **Batting**, **Bowling**, and **MatchHistory**. Each tab is published as a CSV link. The website reads these links directly.
 - The links are stored in one file, `src/config/seasons.ts`. Only a developer should change that file.
 - The website checks for new figures **every 5 minutes while a page is open**. A new visitor always gets the latest figures on arrival.
-- Google also needs time to publish sheet changes. Allow a few minutes after saving a change before expecting it on the site. If it has not appeared after about 15 minutes, use section 4.
+- Google also needs time to publish sheet changes. Google says updates "may take a few minutes." Allow a few minutes after saving a change before expecting it on the site. If it has not appeared after about 15 minutes, use section 4.
+- **Critical setting:** the site only sees changes if Google's **"Automatically republish when changes are made"** option is checked. Location: **File → Share → Publish to web**, then the **Published content & settings** section. Leave it checked.
 
 ### To update statistics
 
@@ -226,14 +227,15 @@ Find the message you see, then follow the steps in order.
 | "Last updated HH:MM" and no problem message | Working normally | Nothing |
 | "We couldn't update the figures just now. Showing the last loaded figures." | A refresh failed, but the site is still showing its last good figures | Wait 5 minutes, then click **Refresh data**. Usually a temporary internet or Google problem. |
 | "Statistics unavailable" with "The statistics couldn't be loaded. Check your connection and try again." | No figures could be loaded at all | 1) Check your own internet connection. 2) Click **Refresh data**. 3) Try again in 10 minutes. 4) If it still fails, the sheet may be unpublished (step 5). |
-| Figures are out of date | Google has not published the change yet, or the page is old | Confirm your change is in the sheet. Wait 5 minutes and reload. Still wrong after 15 minutes: check step 5. |
+| Figures are out of date | Google has not published the change yet, the page is old, or **"Automatically republish when changes are made"** is off | Confirm your change is in the sheet. Wait 5 minutes and reload. Still wrong after 15 minutes: check step 5, including the republish setting. |
 | One season fails, the other works | One of that season's three published tabs is broken | Open the sheet, check that the three tabs are still published (step 5). |
 
 Step 5: **check that the sheet is still published.**
 1. Open the Google Sheet.
 2. Click **File**, then **Share**, then **Publish to web**.
-3. Check that each of the season's three tabs is listed as published as CSV.
-4. Do not change anything in the publishing window unless a developer asks you to. If a tab has been removed, see section 7.
+3. Check that each of the season's three tabs is listed under **Published content & settings**.
+4. Check that **Automatically republish when changes are made** is ticked.
+5. Do not change anything else in the publishing window unless a developer asks you to. If a tab has been removed, see section 7.
 
 If the sheet is published correctly, and the figures still don't load, send the developer (or Claude) the season name, the time, and a screenshot of the message.
 
@@ -255,18 +257,23 @@ Vercel hosts the website. It builds and publishes automatically whenever the cod
 **Checking a deployment**
 1. Go to https://vercel.com and sign in.
 2. Open the project **mehscricket** (direct link: https://vercel.com/zx-1e68/mehscricket).
-3. Open the **Deployments** tab.
-4. The top entry with the **Production** label is the live site. Its status should be **Ready**.
+3. Open the **Deployments** tab and filter the list by branch **`main`**. The entries that have been promoted to production are the ones that matter.
+4. The current live version should show status **Ready**.
 5. Statuses:
    - **Ready**: live and working.
    - **Building**: wait a few minutes.
    - **Error**: the new version failed. The previous working version stays live.
 
 **If a deployment fails**
-1. Do not panic. The previous version remains live.
+1. Do not panic. Vercel does not switch the live site to a build that fails, so the previous version normally stays live.
 2. Click the failed deployment and read the build log for the red error line.
 3. Send the log to the developer (or Claude). Do not try to fix the code yourself.
-4. If the live site is broken, find the last **Ready** deployment in the list. Use the menu for that deployment (the three dots, or the **Promote** or **Rollback** option) to make it live again. Confirm the site works. Then ask the developer to find the cause.
+4. If the live site is broken, roll back to the last working version:
+   - **Option A (from the overview):** On the project overview page, find the **Production Deployment** tile and click **Instant Rollback**. Choose the previous deployment, click **Continue**, check the domain names, then click **Confirm Rollback**.
+   - **Option B (from the list):** In **Deployments** (filtered to `main`), click the ⋮ menu next to the working deployment and choose **Instant Rollback**.
+5. Confirm the site works in a private browser window.
+6. Tell the developer (or Claude) what happened. Do not change code yourself.
+7. A rollback stops new updates from going live automatically. To restore normal updates, open the production tile and click **Manage**, select the deployment you want, and click **Confirm**. Only do this after the developer confirms the fix.
 
 **Deployment protection** is currently **off**, so the site is public. Do not turn it on unless you want to restrict access. If you do turn it on, visitors will be asked to log in.
 
