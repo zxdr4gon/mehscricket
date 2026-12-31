@@ -1,0 +1,12 @@
+{
+  "name": "Blue Demon Cricket",
+  "short_name": "Blue Demon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050f1e",
+  "theme_color": "#050f1e",
+  "icons": [
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

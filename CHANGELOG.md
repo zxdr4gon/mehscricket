@@ -4,6 +4,13 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Launch checks: app icon, manifest, papaparse security fix (2026-12-30; branch `release/launch-checks`)
+- Added 512×512 app icon (`public/brand/icon-512.png`, upscaled from the 160×160 logo, so it is soft) and a 180×180 Apple touch icon.
+- Added `public/manifest.webmanifest` (name, colours, icons only; offline and install behaviour are still Phase 6).
+- Upgraded papaparse 5.4.1 → 5.7.2 (exact pin) to fix a high-severity CSV denial-of-service advisory.
+- Remaining npm audit items (8) are in dev and test tools only (vitest, vite, esbuild, jsdom, tinypool); fixing them needs a breaking major upgrade, planned separately.
+- Checks: typecheck, lint, 313 unit tests, 86 browser tests, and build all pass.
+
 ### Player card: Night Pitch implementation (2026-12-30; branch `feature/rating-player-card`)
 - Rating model implemented per `docs/15-rating-system.md`, with internal validation flags.
 - Card redrawn to approved Concept A (720 × 1000): real photo or initials fallback, two-line wrap for long names, All-Rounder / Batter / Bowler selector, PNG export.
