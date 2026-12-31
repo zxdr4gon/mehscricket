@@ -70,24 +70,24 @@ Do not claim real-device testing if only viewport emulation was performed. State
 
 ## Launch checklist
 
-- [ ] All five pages implemented.
-- [ ] Both themes complete.
-- [ ] Team logo and palette approved.
-- [ ] All six CSV sources configured.
-- [ ] Notes excluded from application mapping.
-- [ ] Season selector updates all season-dependent content.
-- [ ] Player initials avatars work.
-- [ ] Cricket overs logic verified.
-- [ ] Score parsing and result mapping verified.
-- [ ] Tables, filters, and comparisons verified.
+- [x] All five pages implemented.
+- [x] Both themes complete.
+- [x] Team logo and palette approved.
+- [x] All six CSV sources configured.
+- [x] Notes excluded from application mapping.
+- [x] Season selector updates all season-dependent content.
+- [x] Player initials avatars work.
+- [x] Cricket overs logic verified.
+- [x] Score parsing and result mapping verified.
+- [x] Tables, filters, and comparisons verified.
 - [ ] Refresh failure preserves prior dataset.
-- [ ] Mobile and desktop layouts checked.
+- [x] Mobile and desktop layouts checked (emulated viewports and owner live check; Safari and Firefox not tested).
 - [ ] Accessibility basics checked.
 - [ ] PWA manifest/icons validated.
-- [ ] No offline statistics feature.
-- [ ] TypeScript checks pass.
-- [ ] ESLint passes.
-- [ ] Unit/component/E2E tests pass.
-- [ ] Production build succeeds.
-- [ ] Vercel deployment succeeds.
+- [x] No offline statistics feature.
+- [x] TypeScript checks pass.
+- [x] ESLint passes.
+- [x] Unit/component/E2E tests pass.
+- [x] Production build succeeds.
+- [x] Vercel deployment succeeds.
 - [ ] Owner receives maintenance and troubleshooting instructions.

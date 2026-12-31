@@ -57,7 +57,7 @@ The homepage uses a team hero, season overview, top run scorers, top wicket take
 ## 5. Visual direction
 
 - Deep navy, near-black, and charcoal foundation.
-- Navy-blue accent informed by the actual team palette (proposed palette pending owner approval; see docs/03).
+- Navy-blue accent informed by the actual team palette (palette approved 2026-12-28; see docs/03).
 - Crisp, readable typography and strong information hierarchy.
 - Precise spacing and restrained transitions.
 - Dark theme is the default.

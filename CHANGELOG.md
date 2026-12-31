@@ -4,6 +4,14 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Public launch (2026-12-30; PR #10 merged to `main` as `05c9731`)
+- Production READY on `05c9731` (`dpl_6i4GJ54awGW2NF5JYte3bL6aNTAx`), served at `https://mehscricket.vercel.app`.
+- Vercel deployment protection disabled (verified 2026-12-30).
+- Owner checked live Google Sheets data and player photos on 2026-12-30.
+- Launch checks merged: 512×512 and 180×180 app icons, web manifest, papaparse 5.4.1 → 5.7.2.
+- Documentation closeout: status, roadmap, checklist, and rating status updated to match `main`.
+- Known remaining items are listed under Deferred work in `PROJECT_STATUS.md`.
+
 ### Launch checks: app icon, manifest, papaparse security fix (2026-12-30; branch `release/launch-checks`)
 - Added 512×512 app icon (`public/brand/icon-512.png`, upscaled from the 160×160 logo, so it is soft) and a 180×180 Apple touch icon.
 - Added `public/manifest.webmanifest` (name, colours, icons only; offline and install behaviour are still Phase 6).
@@ -16,7 +24,7 @@ A chronological record of meaningful project changes. Add new entries at the top
 - Card redrawn to approved Concept A (720 × 1000): real photo or initials fallback, two-line wrap for long names, All-Rounder / Batter / Bowler selector, PNG export.
 - Automatic cards from the season's sheets; manual cards from typed figures only (never saved or written to the sheets).
 - Tests: rating math against all 17 real records; card model and layout; browser tests for desktop and phone.
-- Not merged. PR #8 (`player-card`) is unchanged.
+- Merged to `main` via PR #9 (`3a6c84f`). PR #8 (`player-card`) was closed without merging.
 
 ### Rating system specification (2026-12-30; branch `docs/rating-system-spec`)
 - Added `docs/15-rating-system.md`: the approved mathematics for BAT, POW, TEMPO, BOWL and OVR, with frozen club constants, edge cases, and the recalculated 17-record table.

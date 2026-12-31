@@ -12,7 +12,7 @@ A premium but restrained sports analytics interface. It should feel deliberate, 
 - Dark theme is default.
 - Light theme is designed intentionally, with its own surfaces, borders, text hierarchy, and chart palette.
 
-Proposed palette (2026-12-28): the navy and blue values from the original Blue Demon Cricket site, as tokens in `src/styles/global.css`. Pending owner approval; not locked.
+Palette (approved by the owner on 2026-12-28): the navy and blue values from the original Blue Demon Cricket site, as tokens in `src/styles/global.css`.
 
 Do not finalize exact hex values until the owner provides the team logo and any official color codes. Claude may inspect the logo and propose a palette, but must show the proposed palette to the owner for approval before locking it in.
 

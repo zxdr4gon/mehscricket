@@ -84,7 +84,7 @@ The detailed specifications remain the primary source for implementation require
 ## 2026-12-28 — Visual redesign and homepage (owner request)
 
 - Owner asked for the original Blue Demon Cricket site's visual identity (navy gradients, glass header and tab bar, richer cards) to return. This revises the spec's visual direction (docs/00 §5) for hero bands, the header, the phone tab bar and the modal backdrop. Gradients stay off chart data.
-- The palette is a proposal taken from the original site and is pending owner approval (docs/03). Exact values are tokens and can change.
+- The palette was taken from the original site and approved by the owner on 2026-12-28 (docs/03). Exact values are tokens and can change.
 - The homepage is pulled forward from Phase 4 at the owner's request. It uses only data already in the pipeline: team totals, match results from the Result column, top run scorers and wicket takers, recent results, and season records computed by the existing rules. Match detail pages and player profiles remain Phase 4.
 - The homepage hero is a substantial navy band, which revises the "no oversized hero" rule in docs/00 §4.
 - Official team name confirmed by the owner (2026-12-28): Blue Demon Cricket. Used in `src/config/team.ts`, the page title and the UI.
@@ -174,4 +174,4 @@ Superseded in part by the 2026-12-30 decisions below. Superseded items: "no over
 - Spreadsheet statistics remain authoritative. BAT uses the sheet's Average directly when D ≥ 1; the Runs-based formula applies only when D = 0 (not-outs).
 - Club medians and σ are frozen (v1). Benchmarks come only from club data. No T20 or external population is used. Bowling is 10-over cricket.
 - No bowling cap is assumed. Calculations use observed sample sizes only. Competition-rule confirmation remains a separate open item.
-- Visual design: Concept A ("Night Pitch") approved 2026-12-30. Implemented on `feature/rating-player-card`, pending owner review. Not merged.
+- Visual design: Concept A ("Night Pitch") approved 2026-12-30. Implemented on `feature/rating-player-card` and merged to `main` via PR #9 (`3a6c84f`). Live on production as of 2026-12-30.

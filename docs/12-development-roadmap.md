@@ -4,6 +4,8 @@ Build incrementally. Each phase must be checked before moving to the next. Avoid
 
 ## Phase 0 — Inputs and project setup
 
+**Status:** Complete.
+
 Owner supplies or completes:
 - Team name.
 - Existing logo file.
@@ -16,6 +18,8 @@ Claude must inspect the logo and propose a palette for owner approval. Claude mu
 
 ## Phase 1 — Foundation
 
+**Status:** Complete.
+
 - Initialize Vite + React + TypeScript.
 - Set up linting and tests.
 - Create global layout and navigation.
@@ -26,6 +30,8 @@ Claude must inspect the logo and propose a palette for owner approval. Claude mu
 Acceptance: project builds, navigation works, theme toggle works, season selector is present and correctly configured.
 
 ## Phase 2 — Data pipeline
+
+**Status:** Complete. Data anomalies are listed in `PROJECT_STATUS.md`.
 
 - Implement typed data models.
 - Fetch published CSVs.
@@ -39,6 +45,8 @@ Acceptance: all six CSVs parse correctly; invalid data does not crash app; tests
 
 ## Phase 3 — Statistics pages
 
+**Status:** Complete (PR #3).
+
 - Batting overview, leaderboards, full table, charts.
 - Bowling overview, leaderboards, full table, charts.
 - Sorting and missing-value behavior.
@@ -46,6 +54,8 @@ Acceptance: all six CSVs parse correctly; invalid data does not crash app; tests
 Acceptance: figures match source values; sorting and chart logic verified.
 
 ## Phase 4 — Matches, players and homepage (revised 2026-12-28)
+
+**Status:** Complete (PR #4).
 
 - Match cards, filters, reverse-order control.
 - Match detail pages (team totals; no individual scorecards: not in the sources).
@@ -56,6 +66,8 @@ Acceptance: figures match source values; sorting and chart logic verified.
 Acceptance: result labels and score/overs match the specification; selected-season data only; no player comparisons.
 
 ## Phase 5 — Player comparison
+
+**Status:** Complete (PR #6).
 
 - Two-player comparison at `/compare?a=&b=`, with entry from the Players page and each profile (no new navigation tab).
 - Batting, Bowling and Fielding (Catches) sections; no charts.
@@ -68,6 +80,8 @@ Acceptance: selected-season data only; comparison behavior tested, including mis
 
 ## Phase 6 — PWA and polish
 
+**Status:** Partly complete. Manifest and icons added (PR #10). Not formally audited: installability in each browser, accessibility, performance, and browser coverage beyond Chromium. No offline statistics, by decision.
+
 - Manifest and icons.
 - Responsive refinements.
 - Accessibility checks.
@@ -77,6 +91,8 @@ Acceptance: selected-season data only; comparison behavior tested, including mis
 Acceptance: installability works where supported; no offline statistics caching.
 
 ## Phase 7 — Release
+
+**Status:** Complete for public launch on 2026-12-30 (PR #10 merged; production READY; deployment protection off; owner live checks passed). Still outstanding: the owner maintenance instructions required by `13-claude-implementation-guide.md`.
 
 - Full test suite.
 - Production build.

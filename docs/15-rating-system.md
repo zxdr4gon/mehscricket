@@ -1,6 +1,6 @@
 # 15 — Player Rating System (approved specification)
 
-**Status:** Approved by the owner on 2026-12-30, with conditions recorded in `DECISIONS.md`. Implemented on branch `feature/rating-player-card` (pending owner review; not merged).
+**Status:** Approved by the owner on 2026-12-30, with conditions recorded in `DECISIONS.md`. Implemented on branch `feature/rating-player-card` and merged to `main` via PR #9 (`3a6c84f`).
 **Scope:** The mathematics for the four card attributes (BAT, POW, TEMPO, BOWL) and the overall rating (OVR). This document does not cover visual design or implementation. Visual concepts are a separate step that needs owner approval.
 
 ## 1. Principles

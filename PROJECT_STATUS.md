@@ -4,15 +4,13 @@
 
 ## Current stage
 
-**Stage:** Phases 1–4 are complete and merged into `main`. Phase 3 was merged via PR #3 (merge commit `49c5721`), and the owner approved the Phase 3 visual redesign and palette on 2026-12-28. Phase 4 was merged via PR #4 (merge commit `b2c148a`); production deployment `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` is READY.
+**Stage:** Public launch complete (2026-12-30). Phases 1–5 and Phase 7 (release) are complete. Phase 6 (PWA) is partly complete; see Deferred work.
 
-UI copy cleanup (two passes) was merged to `main` as `925c575` (PR #5).
+**Production:** https://mehscricket.vercel.app. Deployment `dpl_6i4GJ54awGW2NF5JYte3bL6aNTAx` is READY, serving `main` at `05c9731` (PR #10). Vercel deployment protection is off (verified 2026-12-30). The owner checked live Google Sheets data and player photos on 2026-12-30.
 
-Phase 5 (player comparison) is **merged** to `main` via PR #6 (merge commit `26a3212`), owner-approved. Production deployment `dpl_Fgk1nBAvR77nrWCyWZdEZvfuKu6s` reported READY. Production behaviour was not checked from the sandbox, which cannot reach `mehscricket.vercel.app`.
+**Merged to `main`, in order:** Phases 1–4 (PR #1–#4); UI copy cleanup (PR #5, `925c575`); documentation (PR #7, `4642c99`); Phase 5 player comparison (PR #6, `26a3212`); player card and rating system (PR #9, `3a6c84f`); launch checks (PR #10, `05c9731`). PR #8 was closed without merging, because PR #9 superseded it.
 
-Rating system: mathematics approved by the owner on 2026-12-30 and written up in `docs/15-rating-system.md` on branch `docs/rating-system-spec` (documentation only). Concept A ("Night Pitch") is approved and implemented on branch `feature/rating-player-card` (pending owner review; not merged). PR #8 (player card) is unchanged and unmerged.
-
-Tests on the PR #6 head (`5d8c487`): 258 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
+**Last verified checks** (on `release/launch-checks`, `226e5fc`, which is the same code as `main` at `05c9731`): typecheck, lint, 313 unit/component tests, 86 Playwright tests (desktop and phone viewport), and production build all pass.
 
 ## Project summary
 
@@ -60,12 +58,12 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - [x] Official team name confirmed: Blue Demon Cricket (2026-12-28)
 - [x] Real published CSVs supplied as files for Phase 2 verification (used as test fixtures only; the live site still reads the Google Sheets URLs)
 - [x] Team palette and visual redesign approved (2026-12-28)
-- [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below)
+- [ ] Owner to check the two Lake Park / Niles West conflicts and the other anomalies listed under Phase 2 (see below). Not blocking launch; the page does not show them.
 - [ ] Meaning of the MatchHistory/Batting `10s` column confirmed (needed before any combined boundaries metric; see spec §6)
 - [x] Larger logo: only 160×160 px available; a 512×512 icon was generated from it (soft). Owner should supply a true 512×512 original.
 - [ ] Optional: official colour codes, player photos
 - [x] Phase 4 reviewed and merged (PR #4, merge commit `b2c148a`, 2026-12-28)
-- [ ] Owner review and merge decision for PR #5 (UI copy cleanup)
+- [x] Owner review and merge decision for PR #5 (UI copy cleanup): merged as `925c575`
 
 ## Current progress
 
@@ -128,29 +126,48 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 - Main bundle: about 194 KB (63 KB gzip), down from 210 KB before lazy-loading the Matches, Match detail and Players pages. Recharts code loads only on the stats pages and homepage charts.
 - Not done (intentional): no per-match player figures (not in the sources); no scorecards; no player comparison (Phase 5).
 
-### Not yet done
-- UI copy cleanup review and merge decision (PR #5).
-- Phase 5 — Player comparison (PR open, not merged).
-- Rating system: visual concepts, then implementation (both pending owner approval).
-- Phase 6 — PWA offline support and installation behaviour (icons and manifest added on `release/launch-checks`).
+### Player comparison (Phase 5) — complete; merged via PR #6 (`26a3212`)
+- Two-player comparison at `/compare`, with entry from the Players page and profiles.
 
-### Tests and checks (latest run, branch `ui-copy-cleanup`)
-- `npx tsc --noEmit -p tsconfig.json`: pass.
-- `npx eslint src e2e`: pass.
-- `npx vitest run`: 226 tests pass (20 files, including the explanatory-copy scan).
-- `npx playwright test`: 56 tests pass on desktop Chromium and the phone viewport.
+### Player card and rating system — complete; merged via PR #9 (`3a6c84f`)
+- Night Pitch card (Concept A), rating model per `docs/15-rating-system.md`, PNG download, and manual entry. Manual entries are never saved or written to the spreadsheet data.
+- PR #8 (earlier player-card implementation) was closed without merging.
+
+### Launch checks — complete; merged via PR #10 (`05c9731`)
+- 512×512 and 180×180 app icons, web manifest, and papaparse upgraded to 5.7.2 (security fix).
+
+### Public launch — complete (2026-12-30)
+- Production READY; deployment protection disabled; owner live checks passed.
+
+### Deferred work (not launch blockers)
+- **Owner maintenance instructions are not yet written.** Required by `docs/13` (completion definition) and by the launch checklist in `docs/11`. Covers: updating CSV data, adding a season, replacing assets, and troubleshooting.
+- **Phase 6 installability:** manifest and icons are in place. No service worker, so browsers may not offer a full install prompt. Offline statistics are permanently excluded (not a deferred feature).
+- **App icon quality:** the only logo source is 160×160 px. The 512×512 icon is upscaled and soft. A true 512×512 original would fix it.
+- **npm audit:** 8 dev/test-only vulnerabilities remain (see Known issues).
+- **Browser coverage:** Safari, Firefox, and real phones were not tested. Mobile results come from emulated viewports and the owner's live check.
+- **Refresh-after-success:** the failed-refresh behaviour (keep last valid data) is in the spec, but the browser test covers a failed first load, not a failed refresh after success. Add a test if desired.
+- **Owner decisions still open:** competition-rule confirmation of the bowling cap (`DECISIONS.md`); fate of the old `player-cards` page on the old site; meaning of the `10s` column; Lake Park 2026-03-23 and Niles West 2026-11-07 conflicts; Lake Park 2026-04-20 (lost although 55/5 in 8.2 overs beats 54/4 in 10 overs; possible rain/DLS, not inferred).
+- **Minor:** light-theme contrast of the "N of M players" count on the Players page; "-" vs "–" for unavailable values; delete old remote branches (`docs/rating-system-spec`, `feature/rating-player-card`, others).
+
+### Tests and checks (latest, `release/launch-checks` at `226e5fc`; same code as `main` at `05c9731`)
+- `npm run typecheck`: pass.
+- `npm run lint`: pass.
+- `npx vitest run`: 313 tests pass (25 files).
+- `npx playwright test`: 86 tests pass (desktop Chromium and Pixel 7 viewport).
 - `npm run build`: pass.
-- Not tested: real phones or Safari/Firefox. Mobile results are viewport emulation only.
+- Not tested: real phones, Safari, Firefox.
 
 ### Known issues and blockers
-- The live Google Sheets cannot be reached from the sandbox; live data has been checked by the owner's browser only.
+- Live Google Sheets data and player photos were checked by the owner on the live site (2026-12-30). The sandbox cannot reach either.
+- Player photos are hosted in the old repo `zx-dr4gon7/mecricket.github.io`. If that repo becomes private or is removed, photos fall back to initials. Keep it public, or move the photos into this project.
+- npm audit: 8 remaining vulnerabilities, all in dev/test tooling (vitest, vite, esbuild, jsdom, parse5, tinypool). None are in the production bundle. Fixing them needs breaking upgrades (vitest 5, vite 8, jsdom 31), planned as a separate task. The papaparse high-severity advisory is fixed (5.7.2).
 - Playwright is pinned to `1.63.0` (exact) to match the browser installed in the build environment.
-- npm audit reports 8 vulnerabilities in dev dependencies (3 moderate, 2 high, 3 critical). Not yet reviewed; to be addressed before release.
+- Data anomalies: see Deferred work above. None are shown on the site.
 
 ### Deployment status
 - Vercel project `mehscricket` is linked to `zxdr4gon/mehscricket`. Production serves `main`.
-- Latest production deployment: `dpl_BdAWBRDxN2emTJUQ3FyKwfWy1NUS` on `main` at `b2c148a`, READY.
-- Deployment protection (SSO) is **enabled** on the Vercel project. It must be disabled before public launch.
+- Latest production deployment: `dpl_6i4GJ54awGW2NF5JYte3bL6aNTAx` on `main` at `05c9731`, READY, aliased to `https://mehscricket.vercel.app` (verified 2026-12-30).
+- Deployment protection: **disabled** (`ssoProtection.enabled: false`, verified 2026-12-30).
 
 ## Development session handoff
 
@@ -167,4 +184,8 @@ See `DECISIONS.md`. Key points: one team; public read-only; no offline statistic
 ### Phase 4 handoff (merged; production READY)
 - **Branch:** `phase-4-matches-players` merged as `b2c148a`.
 - **What changed:** Matches list, match detail, players directory and overlay, photo display conversion, homepage charts, route context, lazy-loaded pages.
-- **Next step:** owner reviews PR #5 (UI copy cleanup). Phase 5 starts only after owner approval.
+- **Next step:** none. Superseded by the launch handoff below.
+
+### Launch handoff (2026-12-30)
+- **What changed:** PR #10 merged (icons, manifest, papaparse 5.7.2). Production READY. Deployment protection disabled. Owner live checks passed.
+- **Next step:** owner decides whether to ask for the maintenance instructions to be written (required by `docs/13` completion definition). Then the deferred items in Current progress can be taken one at a time.
