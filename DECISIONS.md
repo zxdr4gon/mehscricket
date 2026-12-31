@@ -160,4 +160,4 @@ The detailed specifications remain the primary source for implementation require
 - Spreadsheet statistics remain authoritative. BAT uses the sheet's Average directly when D ≥ 1; the Runs-based formula applies only when D = 0 (not-outs).
 - Club medians and σ are frozen (v1). Benchmarks come only from club data. No T20 or external population is used. Bowling is 10-over cricket.
 - No bowling cap is assumed. Calculations use observed sample sizes only. Competition-rule confirmation remains a separate open item.
-- Visual design and implementation are not approved yet. They need a separate owner approval.
+- Visual design: Concept A ("Night Pitch") approved 2026-12-30. Implemented on `feature/rating-player-card`, pending owner review. Not merged.

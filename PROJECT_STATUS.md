@@ -10,7 +10,7 @@ UI copy cleanup (two passes) was merged to `main` as `925c575` (PR #5).
 
 Phase 5 (player comparison) is implemented on branch `phase-5-comparison` (created from `main` at `925c575`). It is pending owner review of its Vercel preview and PR. It is **not merged**.
 
-Rating system: mathematics approved by the owner on 2026-12-30 and written up in `docs/15-rating-system.md` on branch `docs/rating-system-spec` (documentation only). Visual concepts and implementation are **not started** and need separate approval. PR #8 (player card) is unchanged and unmerged.
+Rating system: mathematics approved by the owner on 2026-12-30 and written up in `docs/15-rating-system.md` on branch `docs/rating-system-spec` (documentation only). Concept A ("Night Pitch") is approved and implemented on branch `feature/rating-player-card` (pending owner review; not merged). PR #8 (player card) is unchanged and unmerged.
 
 Tests on `phase-5-comparison`: 258 unit/component tests and 70 Playwright tests pass. Typecheck, lint and the production build pass.
 

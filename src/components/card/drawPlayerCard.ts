@@ -254,17 +254,34 @@ function drawOverall(ctx: CanvasRenderingContext2D, ovr: number): void {
 }
 
 /**
- * Name fitting, in order: full letter spacing at the largest size; then tighter spacing at smaller
- * sizes; only then truncation. Most names therefore stay whole.
+ * Name fitting. Normal names stay on one line at the largest size that fits, with the usual
+ * spacing. A name that does not fit on one line at any size wraps onto two lines, split at a space
+ * or hyphen so no word is cut. Only a name too long even for two lines is truncated.
  */
-const NAME_STEPS: readonly { spacing: number; min: number }[] = [
-  { spacing: 10, min: NAME.minSize },
-  { spacing: 4, min: 34 },
-  { spacing: 0, min: 28 },
+const NAME_STEPS: readonly { spacing: number; min: number; max: number }[] = [
+  { spacing: 10, min: NAME.minSize, max: NAME.maxSize },
+  { spacing: 4, min: 34, max: NAME.minSize },
+  { spacing: 0, min: 28, max: 34 },
 ];
+
+/** Splits a name at its most balanced space or hyphen, so each line stays readable. */
+function balancedSplit(ctx: CanvasRenderingContext2D, text: string, size: number, spacing: number): [string, string] | null {
+  const breaks = [...text.matchAll(/[ -]/g)].map((m) => (m.index ?? 0) + (m[0] === '-' ? 1 : 0));
+  let best: { lines: [string, string]; widest: number } | null = null;
+  for (const at of breaks) {
+    if (at <= 0 || at >= text.length) continue;
+    const first = text.slice(0, at).trimEnd();
+    const second = text.slice(at).trimStart();
+    font(ctx, 900, size);
+    const widest = Math.max(spacedWidth(ctx, first, spacing), spacedWidth(ctx, second, spacing));
+    if (!best || widest < best.widest) best = { lines: [first, second], widest };
+  }
+  return best ? best.lines : null;
+}
 
 function drawName(ctx: CanvasRenderingContext2D, name: string): void {
   const text = name.trim().toUpperCase() || ' ';
+
   for (const step of NAME_STEPS) {
     const size = fitFontSize(
       (s) => {
@@ -272,17 +289,38 @@ function drawName(ctx: CanvasRenderingContext2D, name: string): void {
         return spacedWidth(ctx, text, step.spacing);
       },
       NAME.maxWidth,
-      step.spacing === NAME_STEPS[0].spacing ? NAME.maxSize : NAME_STEPS[NAME_STEPS.indexOf(step) - 1].min,
+      step.max,
       step.min,
     );
     font(ctx, 900, size);
-    if (spacedWidth(ctx, text, step.spacing) <= NAME.maxWidth || step === NAME_STEPS[NAME_STEPS.length - 1]) {
-      const fitted = truncateToWidth((t) => spacedWidth(ctx, t, step.spacing), text, NAME.maxWidth);
+    if (spacedWidth(ctx, text, step.spacing) <= NAME.maxWidth) {
       ctx.fillStyle = COLOR.text;
-      drawSpaced(ctx, fitted, NAME.centerX, NAME.baseline, step.spacing, 'center');
+      drawSpaced(ctx, text, NAME.centerX, NAME.baseline, step.spacing, 'center');
       return;
     }
   }
+
+  // Too long for one line: wrap onto two lines at the largest size where both fit.
+  const { baselines, maxSize, minSize, spacing } = NAME.twoLine;
+  for (let size = maxSize; size >= minSize; size -= 1) {
+    const lines = balancedSplit(ctx, text, size, spacing);
+    if (!lines) break;
+    font(ctx, 900, size);
+    if (lines.every((line) => spacedWidth(ctx, line, spacing) <= NAME.maxWidth)) {
+      ctx.fillStyle = COLOR.text;
+      lines.forEach((line, index) => drawSpaced(ctx, line, NAME.centerX, baselines[index], spacing, 'center'));
+      return;
+    }
+  }
+
+  // Still too long even at the smallest two-line size: shorten the second line with an ellipsis.
+  const lines = balancedSplit(ctx, text, minSize, spacing) ?? [text, ''];
+  font(ctx, 900, minSize);
+  const [first, second] = lines;
+  ctx.fillStyle = COLOR.text;
+  drawSpaced(ctx, first, NAME.centerX, baselines[0], spacing, 'center');
+  const fittedSecond = truncateToWidth((t) => spacedWidth(ctx, t, spacing), second, NAME.maxWidth);
+  drawSpaced(ctx, fittedSecond, NAME.centerX, baselines[1], spacing, 'center');
 }
 
 function drawSubline(ctx: CanvasRenderingContext2D, seasonLabel: string, roleLabel: string | null): void {

@@ -1,6 +1,6 @@
 # 15 — Player Rating System (approved specification)
 
-**Status:** Approved by the owner on 2026-12-30, with conditions recorded in `DECISIONS.md`.
+**Status:** Approved by the owner on 2026-12-30, with conditions recorded in `DECISIONS.md`. Implemented on branch `feature/rating-player-card` (pending owner review; not merged).
 **Scope:** The mathematics for the four card attributes (BAT, POW, TEMPO, BOWL) and the overall rating (OVR). This document does not cover visual design or implementation. Visual concepts are a separate step that needs owner approval.
 
 ## 1. Principles
@@ -169,8 +169,24 @@ Differences are at most 1.2 points. The simulation does not decide k. The decisi
 - Simulation results are synthetic. They are reported separately from the real-data sensitivity results.
 - Benchmarks are not external. Club medians and σ are frozen at v1 and do not update automatically.
 
-## 11. Open items
+## 11. Implementation
+
+- Visual design: Concept A, "Night Pitch", approved 2026-12-30. Drawn on a 720 × 1000 canvas by `src/components/card/drawPlayerCard.ts`. Geometry is in `src/domain/cricket/playerCardLayout.ts`.
+- Rating math: `src/domain/cricket/rating.ts`. Sheet and typed-input adapters: `src/domain/cricket/ratingInputs.ts`. Card model: `src/domain/cricket/playerCard.ts`.
+- Automatic cards come from the season's sheets. Manual cards use only the figures typed on the page. Manual entries are never saved and never written to the sheets.
+- Card type (All-Rounder, Batter, Bowler) is chosen on the page and kept in the address. It changes only OVR.
+- Photos: the real player photo fills the portrait. If it cannot load or export, the card falls back to initials silently.
+- Names: a name that fits on one line stays on one line. A longer name wraps onto two lines, split at a space or hyphen. Only a name too long even for two lines is shortened.
+- PNG export: 720 × 1000, named `<name>-blue-demon-card.png`.
+- Internal validation flags are kept on the model and are never drawn or shown.
+
+### Verification
+
+- Unit tests (Vitest): the 17 real records match the approved table in §7, including every card type. Edge cases in §6 are covered. Card model and layout are tested.
+- Browser tests (Playwright, desktop and phone): card links, card type selection, automatic and manual export at 720 × 1000, a real photo drawn on the card, the initials fallback when the photo fails, an uploaded photo on a manual card, and no sideways scrolling.
+
+### Open items
 
 - Competition-rule confirmation of the bowling cap is separate and pending. It does not change any calculation here.
-- Visual concepts for the card are a separate step, pending owner approval.
-- Implementation has not started.
+- Real player photos are GitHub-hosted. Browser tests serve a test image in their place, because the sandbox cannot reach those hosts. The Vercel preview is the place to confirm the real photos.
+- Tier labels, the overall rating's display rules, and any further visual changes need owner review.

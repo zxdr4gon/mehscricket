@@ -50,6 +50,13 @@ export const NAME = {
   maxWidth: 560,
   maxSize: 92,
   minSize: 40,
+  /** Used only when a name does not fit on one line at any size above. */
+  twoLine: {
+    baselines: [512, 562] as const,
+    maxSize: 46,
+    minSize: 32,
+    spacing: 3,
+  },
 } as const;
 
 export const SUBLINE = {
