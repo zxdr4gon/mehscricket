@@ -4,6 +4,18 @@ A chronological record of meaningful project changes. Add new entries at the top
 
 ## [Unreleased]
 
+### Player card: Night Pitch implementation (2026-12-30; branch `feature/rating-player-card`)
+- Rating model implemented per `docs/15-rating-system.md`, with internal validation flags.
+- Card redrawn to approved Concept A (720 × 1000): real photo or initials fallback, two-line wrap for long names, All-Rounder / Batter / Bowler selector, PNG export.
+- Automatic cards from the season's sheets; manual cards from typed figures only (never saved or written to the sheets).
+- Tests: rating math against all 17 real records; card model and layout; browser tests for desktop and phone.
+- Not merged. PR #8 (`player-card`) is unchanged.
+
+### Rating system specification (2026-12-30; branch `docs/rating-system-spec`)
+- Added `docs/15-rating-system.md`: the approved mathematics for BAT, POW, TEMPO, BOWL and OVR, with frozen club constants, edge cases, and the recalculated 17-record table.
+- Recorded the approved decisions in `DECISIONS.md`, including the reversal of the earlier "no overall rating" card decision.
+- Documentation only. No application code changed. Visual concepts and implementation are not started.
+
 ### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, merged to `main` as `26a3212` via PR #6)
 - Comparison page at `/compare?a=<player>&b=<player>`, lazy-loaded. No new navigation tab. Entry points: a "Compare players" link on the Players page and a "Compare" action on each player profile.
 - Two selectors with swap and clear controls. The same player cannot fill both slots. Duplicate names get plain numbered labels ("Ali", "Ali 2").
