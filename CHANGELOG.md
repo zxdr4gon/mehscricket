@@ -16,7 +16,7 @@ A chronological record of meaningful project changes. Add new entries at the top
 - Recorded the approved decisions in `DECISIONS.md`, including the reversal of the earlier "no overall rating" card decision.
 - Documentation only. No application code changed. Visual concepts and implementation are not started.
 
-### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, PR open, not merged)
+### Phase 5 — Player comparison (2026-12-29; branch `phase-5-comparison`, merged to `main` as `26a3212` via PR #6)
 - Comparison page at `/compare?a=<player>&b=<player>`, lazy-loaded. No new navigation tab. Entry points: a "Compare players" link on the Players page and a "Compare" action on each player profile.
 - Two selectors with swap and clear controls. The same player cannot fill both slots. Duplicate names get plain numbered labels ("Ali", "Ali 2").
 - Sections: Batting, Bowling and Fielding (Catches). Desktop uses aligned columns with each statistic label between the values. Mobile stacks the selectors and keeps the values side by side.
@@ -24,6 +24,7 @@ A chronological record of meaningful project changes. Add new entries at the top
 - Statistics are the spreadsheet's supplied figures. The 10s column is not used. Bowling average and strike rate show "-" when no wickets were taken, as on the profile.
 - Role classification now uses meaningful recorded figures only. A row that is only blank or "-" (or only Matches) does not make a player a batter or bowler. A genuine zero counts. Players with no meaningful figures are labelled "Neither", which is not displayed. Profiles hide a discipline section that does not apply.
 - Season switching re-resolves both selections. A player absent from the new season clears their slot.
+- Follow-up CSS fix (PR #6 head `5d8c487`): Compare links no longer underlined, comparison cards equal height when one slot is empty, spacing added between "Compare players" and the player count.
 - Tests: 258 unit/component tests (32 new, including role classification, highlight rules, duplicate labels and selection rules); 70 Playwright tests (56 existing plus 14 new comparison tests on desktop and mobile).
 
 ### UI copy cleanup (2026-12-28; branch `ui-copy-cleanup`, PR #5, merged to `main` as `925c575`)

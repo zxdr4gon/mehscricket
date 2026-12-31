@@ -150,6 +150,20 @@ The detailed specifications remain the primary source for implementation require
 - Profiles show a Batting or Bowling section only when that discipline counts. Catches stay in the Fielding section for any player.
 - The "Neither" label is not shown on cards or profiles.
 
+## Player card (owner, 2026-12-29)
+
+Superseded in part by the 2026-12-30 decisions below. Superseded items: "no overall rating", the raw statistics sections on the card, and the "no helper text" wording as it applied to the earlier layout. Everything else here stays in force.
+
+- Owner-approved exception to "Do not reuse or replace features from the user's other cricket website": the player card is rebuilt inside this platform. The old `player-cards` page is kept on the old site until the new feature is verified; what happens to it afterwards is a separate owner decision.
+- The card has no overall rating or score of any kind, no "Estimate" or similar label, and no helper text, footnotes, or caveats.
+- Statistics come from the spreadsheet as displayed, or as typed in manual mode. Nothing is recalculated, and fours and sixes are never combined. The 10s column is not used.
+- Role uses the approved role classification rules.
+- The card keeps the Blue Demon Cricket logo and team name, and a 720 × 1000 canvas.
+- Two modes: automatic (from the current season's data) and manual (for players not in the spreadsheet). Both use the same card and PNG export.
+- Manual entries stay on the page. They are not saved, uploaded, or written into the spreadsheet data. Manual mode does not change the site's read-only data.
+- If a photo prevents PNG export, the card silently falls back to initials. No warning is shown.
+- Full specification: `docs/14-player-card.md`.
+
 ## Player rating system (owner, 2026-12-30)
 
 - Approved specification: `docs/15-rating-system.md`. It is the authoritative source for the rating mathematics.
