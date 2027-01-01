@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { PreferencesProvider } from './app/PreferencesProvider';
 import { matchIdFromPath } from './app/router';
 import { RouteContext } from './app/routeContext';
@@ -43,6 +44,7 @@ function AppShell() {
           </main>
           <Footer />
         </div>
+        <Analytics />
       </SeasonDataProvider>
     </RouteContext.Provider>
   );
