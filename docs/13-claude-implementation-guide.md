@@ -313,7 +313,7 @@ These are known and accepted. They are not launch blockers.
 
 **Website**
 - No offline statistics, by design. An internet connection is needed to see figures.
-- Adding the site to a phone's home screen may behave differently in each browser. There is no service worker, so the site does not work offline, and some browsers may not offer a full install prompt.
+- The site can be installed on an Android phone as a standalone app (no browser bars). It needs an internet connection: a minimal service worker is installed for installability only, and no statistics are stored on the device.
 - The app icon is soft. Its source logo is only 160 × 160 pixels. A true 512 × 512 original logo would fix this.
 - Tested on Chromium and phone-sized viewports only. Safari and Firefox have not been tested on real devices.
 - The website shows statistics only from the sheet and from manual entries. It does not validate match results against outside sources.
